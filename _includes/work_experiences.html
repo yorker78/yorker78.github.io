@@ -1,0 +1,22 @@
+<div id="work" class="container">
+{% for work_experience in site.work_experiences %}
+    {% assign remainder = forloop.index0 | modulo: 2 %}
+    {% assign length_odd = forloop.index0 | modulo: 2 %}
+    {% if remainder == 0 %}
+        <div class="row">
+        {% if forloop.last && length_odd == 1%}
+            <div class="col s12 m6 offset-m3">
+        {% else %}
+            <div class="col s12 m6">
+        {% endif %}
+                {{ work_experience }}
+            </div>
+    {% else %}
+        <div class="col s12 m6">
+            {{ work_experience }}
+        </div>
+        </div>
+    {% endif %}
+{% endfor %}
+</div>
+</div>

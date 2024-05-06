@@ -1,0 +1,62 @@
+<div class="card card-growable card-preview z-depth-1 hoverable {{ page.position }}" id="{{ page.html_id }}">
+    <div class="row valign-wrapper">
+        <div class="col s4" style="padding: 0.75rem 0.75rem 0.75rem 0.8rem">
+            <img src="/assets/images/{{ page.preview_image }}" alt="" class="circle responsive-img">
+        </div>
+        <div class="col s8 card-content">
+            <div class="row">
+                <div class="col s12">
+                    <span class="card-title center">{{ page.preview_title }}</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="card-content col s10 offset-s1" style=" justify-content: center;">
+                    <p class="grey-text text-darken-4">{{ page.preview_text }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row valign-wrapper">
+        <div class="col 4" style="padding: 0.75rem 0.75rem 0.75rem 1.25rem">
+            <a class="waves-effect waves-light btn red darken-4 z-depth-2 hoverable" href="{{ page.link }}">{{ page.link_text }} <i class="tiny material-icons" style="vertical-align: bottom">launch</i></a>
+        </div>
+        <div class="col s8">
+            <p class="grey-text text-darken-2 center">Tech Stack:
+                {% for tech in page.tech_stack %}
+                <i class="devicon-{{ tech }} colored"></i>
+                {% endfor %}
+            </p>
+        </div>
+    </div>
+</div>
+<div class="card huge card-growable card-shrunk z-depth-1 hoverable {{ page.position }} hide" id="{{ page.html_id }}-full">
+    <div class="row valign-wrapper">
+        <div class="col s4" style="padding: 0.75rem 0.75rem 0.75rem 0.8rem">
+            <img src="/assets/images/{{ page.image }}" alt="" class="circle responsive-img">
+        </div>
+        <div class="col s8 card-content">
+            <div class="row">
+                <div class="col s12">
+                    <span class="card-title center">{{ page.preview_title }}</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="card-content col s10 offset-s1" style=" justify-content: center;">
+                    <p class="grey-text text-darken-4">{{ page.preview_text }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row valign-wrapper">
+        <div class="col 4" style="padding: 0.75rem 0.75rem 0.75rem 1.25rem">
+            <a class="waves-effect waves-light btn red darken-4 z-depth-2 hoverable" href="{{ page.link }}">{{ page.link_text }} <i class="tiny material-icons" style="vertical-align: bottom">launch</i></a>
+        </div>
+        <div class="col s8">
+            <p class="grey-text text-darken-2 center">Tech Stack:
+                {% for tech in page.tech_stack %}
+                <i class="devicon-{{ tech }} colored"></i>
+                {% endfor %}
+            </p>
+        </div>
+    </div>
+</div>

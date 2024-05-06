@@ -4731,6 +4731,17 @@ small {
           transform: scale(1);
 }
 
+.scale-transition.scale-expand {
+  -webkit-transform-origin: top left;
+          transform-origin: top left;
+  -webkit-transform: scale(2, 4);
+          transform: scale(2, 4);
+  -webkit-transition: -webkit-transform .2s !important;
+  transition: -webkit-transform .2s !important;
+  transition: transform .2s !important;
+  transition: transform .2s, -webkit-transform .2s !important;
+}
+
 .card-panel {
   -webkit-transition: -webkit-box-shadow .25s;
   transition: -webkit-box-shadow .25s;
@@ -4964,6 +4975,91 @@ small {
 .card .card-reveal .card-title {
   cursor: pointer;
   display: block;
+}
+
+.card-growable {
+  -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.53, 0.01, 0.36, 1.63) !important;
+          transition: -webkit-transform 0.3s cubic-bezier(0.53, 0.01, 0.36, 1.63) !important;
+          transition: transform 0.3s cubic-bezier(0.53, 0.01, 0.36, 1.63) !important;
+          transition: transform 0.3s cubic-bezier(0.53, 0.01, 0.36, 1.63), -webkit-transform 0.3s cubic-bezier(0.53, 0.01, 0.36, 1.63) !important;
+  cursor: pointer;
+}
+
+.card-growable.top-left {
+  -webkit-transform-origin: top left;
+          transform-origin: top left;
+}
+
+.card-growable.top-right {
+  -webkit-transform-origin: top right;
+          transform-origin: top right;
+}
+
+.card-growable.center-left {
+  -webkit-transform-origin: center left;
+          transform-origin: center left;
+}
+
+.card-growable.center-right {
+  -webkit-transform-origin: center right;
+          transform-origin: center right;
+}
+
+.card-growable.bottom-left {
+  -webkit-transform-origin: bottom left;
+          transform-origin: bottom left;
+}
+
+.card-growable.bottom-right {
+  -webkit-transform-origin: bottom right;
+          transform-origin: bottom right;
+}
+
+
+.card-growable.bottom-center {
+  -webkit-transform-origin: bottom center;
+          transform-origin: bottom center;
+}
+
+.card-growable.card-hide {
+  -webkit-transform: scale(0);
+          transform: scale(0);
+  -webkit-transition: -webkit-transform .2s !important;
+          transition: -webkit-transform .2s !important;
+          transition: transform .2s !important;
+          transition: transform .2s, -webkit-transform .2s !important;
+}
+
+.card-growable.card-preview {
+  -webkit-transform: scale(1);
+          transform: scale(1);
+}
+
+.card-growable.card-extended {
+  -webkit-transform: scale(2, 4);
+          transform: scale(2, 4);
+  -webkit-transition: -webkit-transform .2s !important;
+          transition: -webkit-transform .2s !important;
+          transition: transform .2s !important;
+          transition: transform .2s, -webkit-transform .2s !important;
+}
+
+.card-growable.card-full {
+  -webkit-transform: scale(1, 1);
+  transform: scale(1, 1);
+  -webkit-transition: -webkit-transform .2s !important;
+  transition: -webkit-transform .2s !important;
+  transition: transform .2s !important;
+  transition: transform .2s, -webkit-transform .2s !important;
+}
+
+.card-growable.card-shrunk {
+  -webkit-transform: scale(0.5, 0.25);
+  transform: scale(0.5, 0.25);
+  -webkit-transition: -webkit-transform .2s !important;
+  transition: -webkit-transform .2s !important;
+  transition: transform .2s !important;
+  transition: transform .2s, -webkit-transform .2s !important;
 }
 
 #toast-container {

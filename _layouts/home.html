@@ -1,1 +1,14 @@
-{%- include temp_all.html -%}
+<!DOCTYPE html>
+    <html lang="en">
+        {% include head.html %}
+        <body>
+            {% include header.html %}
+            <main>
+                {% include about_me.html %}
+                {% include projects.html %}
+                {% include work_experiences.html %}
+                {% include resume.html %}
+            </main>
+        {% include footer.html %}
+    </body>
+</html>

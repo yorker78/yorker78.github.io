@@ -1,130 +1,34 @@
-title: My Portfolio
-name: Billy York
-email: william.walton.york@gmail.com
-description: Hi, I'm Billy York. I'm a Software Engineering Student at Milwaukee School of Engineering. My path has been less than traditional due to Covid-19, but I consider myself to be a strong Full Stack Developer with a preference towards the Backend.
+title: Billy York
 
 baseurl: ""
 #url: www.billyork.com
 url: localhost:4000/
 
-display_footer: inital  #change this to 'none' if you want to hide the footer copyright text
-
-parallax_image_one: assets/images/startup3.jpg # These are the images used for the parallax background
-parallax_image_two: assets/images/startup3.jpg
-
-project_one: Equifax OneView
-project_one_description: This was a React/Spring Boot project that I worked across the full stack, developing React modules and micro APIs to gather the necessary data from several sources of truth. My team was small at 3 developers and only had about 4 months to complete it.
-project_one_url: https://www.equifax.com/business/product/oneview/
-project_one_icon:
-
-project_two: MSOE Databases Project
-project_two_description: This was a project to compare relational and document databases with the same dataset. The databases used were MySQL and MongoDB with a code connection of Java using Hibernate and Mongo-Java-Sync. You can check it out using the link below.
-project_two_url:
-project_two_icon:
-
-
-project_three: MSOE Hunt the Xenomorph!
-project_three_description: This was a partnered project to develop an old school CLI game based on "Hunt The Wumpus!" My partner and I decided to theme our version around the movie Alien. I developed the portions around map movement implemented as graph traversal, as well as the console the player would interact with.
-project_three_url:
-project_three_icon:
-
-project_four: MSOE Design Thinking Project
-project_four_description: This was a group project to develop a theoretical product using the Design Thinking Process model. We started by interviewing members of our target audience, developing a persona based on their responses, creating a journey map to describe their use cases, making a wireframe prototype of the product, using the prototype to gather feedback from more potential users, and finishing by iterating new design ideas.
-project_four_url:
-project_four_icon:
-
-portfolio_heading: Portfolio
-portfolio_type: cards
-
-work_experience_one: ADT
-work_experience_one_position: IT App Developer
-work_experience_one_time: Apr 2021 - Dec 2023
-work_experience_one_description: I was on the API Integration team integrating the system with Google Home. We were in the process of switching to the Matter API when I left to finish my Bachelor's Degree.
-work_experience_one_tech:
-  - java
-  - spring-boot
-  - hibernate
-  - gcp
-  - docker
-
-work_experience_two: Equifax
-work_experience_two_position: Junior Software Developer
-work_experience_two_time: May 2020 - Jan 2021
-work_experience_two_description: I started out on the API Development team before quickly being put on a new team to develop a new product, OneView. I was one of 3 developers making the new product from scratch and I got a lot of good experience across the full stack. The area I probably left the biggest mark on was developing a "Rosetta Stone" to translate between the old, bitwise, pure mathematical C credit scores and a modern JSON API.
-work_experience_two_tech:
-  - java
-  - spring-boot
-  - hibernate
-  - gcp
-
-work_experience_three: Enova
-work_experience_three_position: Software Engineering Intern
-work_experience_three_time: May 2019 - Aug 2019
-work_experience_three_description: I worked on the UK Product team doing Full Stack with an emphasis on front end to create a new Account Home Page for the UK users to match the new design language of the US product. My Intern team finished the project with about 3 weeks left in our internships, so I was then tasked with developing a new microservice in Go, which was essentially complete by the time I left, if missing a few edge case coverages.
-work_experience_three_tech:
-  - ruby
-  - rails
-  - go
-  - postgresql
-
-work_experience_four: Interactive Intelligence
-work_experience_four_position: Software Engineering Intern
-work_experience_four_time: May 2018 - Aug 2018
-work_experience_four_description: I worked on the Quality Assurance Product Team, i.e. Quality Assurance workers were the customer. I did work on recovering "Orphaned" calls, keyword spotting within the call, and updating the QA's form customization.
-work_experience_four_tech:
-  - java
-  - emberjs
-
-work_experience_five: Rose-Hulman Ventures
-work_experience_five_position: Software Engineering Intern
-work_experience_five_time: May 2017 - Aug 2017
-work_experience_five_description: I worked on a "Smart Farming" Project covering the Computer Vision portion. My single largest accomplishment was moving from processing a single image at a time to being able to process streams of images provided by watching the file system as the robot gathered more data.
-work_experience_five_tech:
-  - c++
-  - opencv
-
-
-syntax_highlighting: true
-# Skill icons from https://konpa.github.io/devicon/
-
-skills:
-  - name: amazonwebservices
-  - name: android
-  - name: c
-  - name: cplusplus
-  - name: css3
-  - name: cucumber
-  - name: git
-  - name: go
-  - name: html5
-  - name: java
-  - name: javascript
-  - name: linux
-  - name: mongodb
-  - name: mysql
-  - name: nginx
-  - name: nodejs
-  - name: postgresql
-  - name: python
-  - name: rails
-  - name: react
-  - name: ruby
-  - name: ssh
-  - name: tomcat
-  - name: ubuntu
-  - name: vim
-
-icon_size: 50 # font-size of icons in px
-colored: colored # Leave blank for black and white icons
-
-project_button: Github
+collections_dir: collections
+collections:
+  projects:
+    output: false
+    order:
+      - oneview.md
+      - databases.md
+      - jekyll.md
+      - uxd.md
+  work_experiences:
+    output: true
+    order:
+      - adt.md
+      - equifax.md
+      - enova.md
+      - interactive_intelligence.md
+      - rh_ventures.md
+  posts:
+    output: false
+  drafts:
+    output: false
 
 resume: /assets/resume.pdf
 
 github: https://github.com/yorkwmsoe
-
-#baseurl: # if your site is located at /blog or /home, enter it here, otherwise leave it empty
-#url: http://localhost:4000/ #the url of your site
 
 # Google tracking, if both are filled, tag manager will prevail. Set up GA through GTM in that case
 tag_manager_id: # This looks something like GTM-XXXXXXX
