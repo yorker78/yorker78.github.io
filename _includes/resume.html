@@ -1,9 +1,29 @@
-<div class="row">
-    <div class="col s12">
-        <div class="card huge">
-            <div class="card-content">
-                <embed src="{{ site.resume | relative_url }}" id="resume" type="application/pdf">
+<div id="resume_embed" class="container">
+    <div class="row valign-wrapper">
+        <div class="col s6 left"><span class="grey-text darken-4"><span style="font-weight: bolder">Last Updated:</span> Spring 2024</span></div>
+        <div class="col s6 right right-align">
+            <a class="btn red darken-4 waves-light hoverable" href="/assets/resume.pdf" download="BillyYorkResume.pdf">Download <i class="material-icons" style="vertical-align: bottom !important;">download</i></a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col s12">
+            <div class="card">
+                <div class="row">
+                    <div class="col s12" style="align-content: center !important;">
+                        <div id="adobe-dc-view" style="width: auto; margin: auto"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
+<script src="https://acrobatservices.adobe.com/view-sdk/viewer.js"></script>
+<script type="text/javascript">
+    document.addEventListener("adobe_dc_view_sdk.ready", function(){
+        var adobeDCView = new AdobeDC.View({clientId: "a36b76507eb34773a2b006fda7862d78", divId: "adobe-dc-view"});
+        adobeDCView.previewFile({
+            content:{location: {url: "/assets/resume.pdf"}},
+            metaData:{fileName: "BillyYorkResume.pdf"}
+        }, {embedMode: "IN_LINE"});
+    });
+</script>
