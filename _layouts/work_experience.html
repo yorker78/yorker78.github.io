@@ -24,7 +24,9 @@
             <div class="col s8">
                 <p class="grey-text text-darken-2 center">Tech Stack:
                     {% for tech in page.tech_stack %}
-                        <i class="devicon-{{ tech }} colored"></i>
+                        {% assign tech_text = tech | split: "-" %}
+                        {% assign tech_word = tech_text | slice: 0 %}
+                        <i class="devicon-{{ tech }} colored tooltipped" data-position="bottom" data-tooltip="{{ tech_word }}"></i>
                     {% endfor %}
                 </p>
             </div>

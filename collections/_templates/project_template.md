@@ -16,10 +16,10 @@ person_count:
 role:
 summary:
 analysis_image:
-good_image:
-learned_image:
 improvement_image:
 analysis_good:
-analysis_learned:
 analysis_improvement:
+analysis_learned:
+analysis_learned_icons:
+  - java-plain
 ---

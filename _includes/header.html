@@ -1,17 +1,25 @@
 <header>
     <nav class="nav-extended navbar-fixed red darken-4">
         <div class="nav-wrapper">
-            <a href="#" class="brand-logo center">BILLY YORK</a>
+            <a href="#" class="sidenav-trigger" data-target="mobile-sidenav"><i class="material-icons">menu</i></a>
+            <a href="#!" class="brand-logo center">BILLY YORK</a>
         </div>
-        <div class="nav-content">
+        <div class="nav-content hide-on-med-and-down">
             <div class="row">
                 <ul class="tabs tabs-transparent">
-                    <li class="tab col s3"><a href="#about_me">About Me</a></li>
-                    <li class="tab col s3"><a href="#projects">Projects</a></li>
-                    <li class="tab col s3"><a href="#work">Work Experience</a></li>
-                    <li class="tab col s3"><a href="#resume_embed">Resume</a></li>
+                    <li class="tab col s3"><a id="about_me-anchor" class="nav-anchor" href="#about_me">About Me</a></li>
+                    <li class="tab col s3"><a id="projects-anchor" class="nav-anchor" href="#projects">Projects</a></li>
+                    <li class="tab col s3"><a id="work-anchor" class="nav-anchor" href="#work">Work Experience</a></li>
+                    <li class="tab col s3"><a id="resume_embed-anchor" class="nav-anchor" href="#resume_embed">Resume</a></li>
                 </ul>
             </div>
         </div>
     </nav>
+    <div class="hide-on-large-only hide-on-extra-large-only" style="margin-bottom: 20px"></div>
+    <ul class="sidenav" id="mobile-sidenav">
+        <li class="tab"><a id="sidenav-about_me-anchor" class="red-text darken-4 sidenav-anchor" href="#about_me">About Me</a></li>
+        <li class="tab"><a id="sidenav-projects-anchor" class="red-text darken-4 sidenav-anchor" href="#projects">Projects</a></li>
+        <li class="tab"><a id="sidenav-work-anchor" class="red-text darken-4 sidenav-anchor" href="#work">Work Experience</a></li>
+        <li class="tab"><a id="sidenav-resume_embed-anchor" class="red-text darken-4 sidenav-anchor" href="#resume_embed">Resume</a></li>
+    </ul>
 </header>
