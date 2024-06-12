@@ -12,8 +12,8 @@ tech_stack:
   - postgresql-plain
   - go-plain
 modal_title: Enova Internship
-start_date: May 2019
-end_date: Aug 2019
+start_date: May 2017
+end_date: Aug 2017
 team: UK Product Team
 role: Software Engineering Intern
 ---

@@ -11,8 +11,8 @@ tech_stack:
   - opencv-plain
   - debian-plain
 modal_title: Rose-Hulman Ventures Internship
-start_date: May 2017
-end_date: Aug 2017
+start_date: May 2015
+end_date: Aug 2015
 team: Computer Vision for Smart Farming
 role: Software Engineering Intern
 ---

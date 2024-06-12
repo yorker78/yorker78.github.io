@@ -13,7 +13,7 @@ tech_stack:
   - docker-plain
 modal_title: ADT Full Time
 start_date: April 2021
-end_date: December 2023
+end_date: December 2022
 team: Platform Integration
 role: It App Developer
 ---

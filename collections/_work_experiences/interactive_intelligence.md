@@ -11,8 +11,8 @@ tech_stack:
   - spring-original
   - ember-plain
 modal_title: Interactive Intelligence Internship
-start_date: May 2018
-end_date: Aug 2018
+start_date: May 2016
+end_date: Aug 2016
 team: Quality Assurance Product Team
 role: Software Engineering Intern
 ---
