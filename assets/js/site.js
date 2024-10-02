@@ -37,9 +37,9 @@ $('.sidenav-anchor').click(function () {
 });
 
 function whichTransitionEvent(){
-    var t;
-    var el = document.createElement('fakeelement');
-    var transitions = {
+    let t;
+    const el = document.createElement('fakeelement');
+    const transitions = {
         'transition':'transitionend',
         'OTransition':'oTransitionEnd',
         'MozTransition':'transitionend',
