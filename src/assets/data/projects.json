@@ -1,0 +1,546 @@
+[
+    {
+        "name": "Home Sale Price Prediction Pipeline",
+        "subtitle": "End-to-End ML Production System",
+        "skills": [
+            {
+                "name": "Python",
+                "className": "devicon-python-plain"
+            },
+            {
+                "name": "Scikit-Learn",
+                "className": "devicon-scikitlearn-plain"
+            },
+            {
+                "name": "Docker",
+                "className": "devicon-docker-plain"
+            },
+            {
+                "name": "PostgreSQL",
+                "className": "devicon-postgresql-plain"
+            },
+            {
+                "name": "Flask",
+                "className": "devicon-flask-original"
+            },
+            {
+                "name": "Jupyter Notebook",
+                "className": "devicon-jupyter-plain-wordmark"
+            }
+        ],
+        "context": "Class Project",
+        "timeFrame": "1 Semester",
+        "teamSize": "Solo Project",
+        "role": "Solo Developer",
+        "summary": "A containerized MLOps pipeline for predicting home sale prices, built incrementally across seven projects for CSC 6605, Machine Learning Production Systems. A simulator generates synthetic home sale events into Postgres, with a flag to turn on data drift partway through a run; a cleaning and enrichment job runs on a schedule to validate the raw data and join in population and school data; a training job retrains a RandomForestRegressor daily and stores the model directly in the database; and two prediction services, one pinned to the first trained model and one always serving the most recent one, expose REST endpoints so the two can be compared. That static-versus-dynamic split was actually a requirement of the assignment, meant to prove the training pipeline produced something usable rather than just existing on paper. An evaluation pipeline scores live predictions against ground truth to track how each model performs over time.",
+        "analysis": "Running the static-versus-dynamic comparison did surface something I found genuinely interesting, even if the setup wasn't my idea: once I turned on the simulator's drift setting, the static model's MAPE, which had held fairly steady around 0.036 to 0.038, settled into a worse range, roughly 0.042 to 0.044, while the dynamic model kept retraining and its MAPE stayed closer to 0.039 to 0.041, more often than not. It's not a dramatic gap, and I'm going off graphs I remember rather than the VM itself since it's since been decommissioned, but it was satisfying to actually watch the number move the direction I expected instead of just assuming a retrained model would do better.",
+        "improvement": "Everything runs on a single Docker network with credentials passed in as plain environment variables, which I flagged myself in the README at the time - not because I found a bug, but because real secrets management just wasn't something the assignment required, so I never built it. If I picked this back up outside of a class, that's the first thing I'd fix.",
+        "learned": "The one part of this project I don't think I could have derived on my own going in was model storage. The serialized model, bundled together with its preprocessing as a single scikit-learn Pipeline object, turned out to be larger than the default BLOB storage Postgres allows, and I had to trim features and cut back hyperparameters just to get it to fit. At the time I'd worked a lot more with Keras and PyTorch's Sequential models than with more traditional tools like scikit-learn, so what actually made the Pipeline object click for me was realizing it's the same basic idea - one object holding every step of the process - which made the rest of the storage problem easier to reason about once I saw it that way.",
+        "img": "../assets/img/mlops.png",
+        "img_analysis": "../assets/img/mlprod_graph.png",
+        "img_improvement": "../assets/img/batch_v_stream_3.png",
+        "img_learned": "../assets/img/pipeline.png",
+        "linkText": "",
+        "linkURL": ""
+    },
+    {
+        "name": "Airbnb Price Predictions",
+        "subtitle": "Using Machine Learning to Predict Prices of Airbnbs in NYC",
+        "skills": [
+            {
+                "name": "Python",
+                "className": "devicon-python-plain"
+            },
+            {
+                "name": "Scikit-Learn",
+                "className": "devicon-scikitlearn-plain"
+            },
+            {
+                "name": "Pandas",
+                "className": "devicon-pandas-plain"
+            },
+            {
+                "name": "NumPy",
+                "className": "devicon-numpy-plain"
+            },
+            {
+                "name": "MatPlotLib",
+                "className": "devicon-matplotlib-plain"
+            },
+            {
+                "name": "Jupyter Notebook",
+                "className": "devicon-jupyter-plain-wordmark"
+            }
+        ],
+        "context": "Class Project",
+        "timeFrame": "",
+        "teamSize": "3 People",
+        "role": "Feature Engineer",
+        "summary": "A project to predict Airbnb listing prices in New York City from public listings data. After cleaning the raw dataset and building a baseline model, my focus as feature engineer was turning raw location data into something more predictive - converting latitude/longitude into polar coordinates relative to both the city center and each listing's neighborhood center, and calculating a reviews-per-stay metric from the existing review fields. We also pulled in two outside datasets, NYPD complaint data as a rough proxy for neighborhood safety and EPA walkability metrics, and tested which of those features actually helped before keeping them.",
+        "analysis": "We tested SGD, Decision Tree, Random Forest, and MLP regressors, and Random Forest won clearly on every metric. After grid-searching its hyperparameters and folding in the engineered and external features, our best model reached an R\u00b2 of 0.54 with a MAPE of about 31% and a mean absolute error of roughly $58 - a solid improvement over the baseline model's R\u00b2 of 0.41. The engineered polar-coordinate features ended up mattering more than either external dataset.",
+        "improvement": "The NYPD complaint and walkability data added less than I expected going in - some of the walkability metrics barely moved the needle at all. If I did this again I'd spend less time integrating external datasets up front and validate each one's marginal contribution earlier, before doing the work of joining it geospatially.",
+        "learned": "The clearest lesson was that feature engineering beat throwing more data at the problem. Our polar-coordinate transforms - essentially reframing 'where is this listing' as 'how far from the center and in what direction' - had more predictive power than either outside dataset we added. We also pruned the least useful features afterward and found we could remove several of them for only about a 1% cost in MAPE, which was a good lesson in not confusing 'more features' with 'better model'.",
+        "img": "../assets/img/airbnb.svg",
+        "img_analysis": "../assets/img/rfr_diagram.png",
+        "img_improvement": "../assets/img/walkable.png",
+        "img_learned": "../assets/img/feature_engineering.png",
+        "linkText": "",
+        "linkURL": ""
+    },
+    {
+        "name": "Trivial Neural Network Library",
+        "subtitle": "A Basic Library for Learning How Neural Networks Work",
+        "skills": [
+            {
+                "name": "Python",
+                "className": "devicon-python-plain"
+            },
+            {
+                "name": "PyTorch",
+                "className": "devicon-pytorch-original"
+            },
+            {
+                "name": "NumPy",
+                "className": "devicon-numpy-plain"
+            },
+            {
+                "name": "Jupyter Notebook",
+                "className": "devicon-jupyter-plain-wordmark"
+            }
+        ],
+        "context": "Class Project",
+        "timeFrame": "3 Months",
+        "teamSize": "1 Person",
+        "role": "Solo Developer",
+        "summary": "A from-scratch neural network library built directly on top of PyTorch tensors - no autograd, no nn.Module, just manually implemented forward and backward passes for each layer type. Over the course of the semester I built out Linear, ReLU, MSE Loss, L2 Regularization, and a combined Softmax/Cross-Entropy layer, then a final batch training job that assembles them into an end-to-end trainable network with its own manual gradient accumulation and SGD step logic.",
+        "analysis": "Implementing backpropagation by hand instead of relying on autograd made it obvious exactly where the math in a neural network actually lives - writing out the gradient of a combined softmax and cross-entropy loss by hand made the derivation click in a way that just calling loss.backward() never had.",
+        "improvement": "I found a real bug in my Softmax layer while revisiting this: the log-sum-exp denominator in the forward pass was being summed across the batch dimension instead of across classes, which happened to slip past my own test suite because my one multi-sample test used label data that was symmetric across the batch. It's fixed now, but it's a good reminder that a passing test suite only proves what it actually exercises - I'd want more varied test fixtures if I revisited this.",
+        "learned": "The biggest lesson was about testing itself, not neural networks - a test suite can pass completely and still hide a real bug if your test data happens to be symmetric or trivial in exactly the dimension where the bug lives. I'm now much more deliberate about using asymmetric, 'ugly' test data specifically to break implementations rather than just confirm they work on convenient inputs.",
+        "img": "../assets/img/pytorch.svg",
+        "img_analysis": "../assets/img/backprop.png",
+        "img_improvement": "../assets/img/softmax.png",
+        "img_learned": "../assets/img/deeplearning.jpg",
+        "linkText": "",
+        "linkURL": ""
+    },
+    {
+        "name": "OneView",
+        "subtitle": "Equifax Modular Credit Report",
+        "skills": [
+            {
+                "name": "Java",
+                "className": "devicon-java-plain"
+            },
+            {
+                "name": "Spring Boot",
+                "className": "devicon-spring-original"
+            },
+            {
+                "name": "React",
+                "className": "devicon-react-original"
+            },
+            {
+                "name": "Storybook",
+                "className": "devicon-storybook-plain"
+            }
+        ],
+        "context": "Professional Project",
+        "timeFrame": "6 Months",
+        "teamSize": "3 People",
+        "role": "API & React Developer",
+        "summary": "After working at Equifax for a couple of months, my team lead tapped me to join a new team being spun up to create a new product. Despite being the newest member to the team, I was the only person on the API team with any experience in front-end development. We were tasked to make a \"Customizable Consumer Credit Report\" by letting the user drag and drop different sections of the credit report in different orders. We started by working on 3 separate parts. The other Backend Developer started the API the front-end would use, the Front End Developer started making the drag-and-drop framework so by the time we finished the backend we could contribute by implementing individual modules for the credit report, and I was working on a translation layer for the data models coming from the old C mainframe. With those initial parts completed, everyone on the team was working on finishing each of the modules. The final portion required was the creation of a \"pretty-printed\" PDF of the report so the customer could print it out to see if they liked how it looked on paper. We did this by spinning up a new micro API that took in the ordering system of the modules, rendered it on a headless Chromium Browser, and sent back the print view of the page as a PDF. This guaranteed all PDFs would look the same regardless of the customer's browser.",
+        "analysis": "This is the project I'm most proud of being a part of. We had a small team, formed and stormed fairly quickly and moved onto performing for the majority of the project's run time. We were able to push multiple builds per day, essentially as soon as we had QA'ed another's work we would get it out so it could be integrated with the cloud platform as soon as possible. The faster we could move to get pieces into the platform, the faster that team could start running full integration simulations and usability tests.",
+        "improvement": "The original primary front-end developer left midway through due to getting a better offer elsewhere and we needed to hire a new person in the interim. Getting them up to speed while I was still learning was a challenge. This experience has lead me to try and grok more than just the immediate codebase I'm working in and document what I do so I can keep my bus factor low. This proved useful when it came time to train my team's replacements once we had completed the product.",
+        "learned": "I learned a lot on this project. Prior to this I had only done minimal enterprise-level API work with Java, and my front-end experience was very patchy in that I always was learning just enough to complete the project and I decided to dedicate myself to fully learning react for the duration of the project and further. Storybook was also a very interesting live-testing framework we used to be able to mock and stub out unfinished sections so we could give the product team an idea of how the project was coming.",
+        "img": "../assets/img/oneview.png",
+        "img_analysis": "../assets/img/oneview_analysis.png",
+        "img_improvement": "../assets/img/oneview_improvement.png",
+        "img_learned": "../assets/img/oneview_learned.jpg",
+        "linkText": "Equifax",
+        "linkURL": "https://www.equifax.com/business/product/oneview/"
+    },
+    {
+        "name": "Hello, Audrey!",
+        "subtitle": "Speech Therapy Browser Game",
+        "skills": [
+            {
+                "name": "Phaser",
+                "className": "ndevicon-phaser-original"
+            },
+            {
+                "name": "React",
+                "className": "devicon-react-original"
+            },
+            {
+                "name": "Storybook",
+                "className": "devicon-storybook-plain"
+            },
+            {
+                "name": "ESLint",
+                "className": "devicon-eslint-plain"
+            },
+            {
+                "name": "Prettier",
+                "className": "ndevicon-prettier-plain"
+            },
+            {
+                "name": "npm",
+                "className": "devicon-npm-plain"
+            },
+            {
+                "name": "Python",
+                "className": "devicon-python-plain"
+            },
+            {
+                "name": "FastAPI",
+                "className": "devicon-fastapi-plain"
+            },
+            {
+                "name": "PyTest",
+                "className": "devicon-pytest-plain"
+            },
+            {
+                "name": "Ruff",
+                "className": "ndevicon-ruff-plain"
+            },
+            {
+                "name": "Docker",
+                "className": "devicon-docker-plain"
+            },
+            {
+                "name": "MySQL",
+                "className": "devicon-mysql-original"
+            },
+            {
+                "name": "Kubernetes",
+                "className": "devicon-kubernetes-plain"
+            },
+            {
+                "name": "GitLab CI",
+                "className": "devicon-gitlab-plain"
+            },
+            {
+                "name": "TailScale",
+                "className": "ndevicon-tailscale-original"
+            }
+        ],
+        "context": "Multi-Class Project",
+        "timeFrame": "1 Year",
+        "teamSize": "5 People",
+        "role": "Architect & DevOps Engineer",
+        "summary": "A speech therapy browser game where a student explores a procedurally generated dungeon and practices speech exercises with a character named Audrey. As architect and DevOps engineer, I designed the system around three separate portals - a student game view, a therapist hub for reviewing sessions, and a guardian portal for parents - and built the infrastructure to support all three: Kubernetes for deployment, TailScale to network our self-hosted environment, and a GitLab CI pipeline so the team could ship changes without me being a bottleneck. I also worked with our sponsor directly across several requirements sessions to make sure what we were building actually matched what a speech therapist would need in practice.",
+        "analysis": "The part of the architecture I'm happiest with is how cleanly the three roles are separated - a therapist building a learning plan, a student playing through it, and a guardian checking in on progress are genuinely different interfaces built from a shared backend, rather than one view with permissions bolted on. That made it much easier for four other people to work on their pieces without stepping on each other.",
+        "improvement": "We shipped with two known bugs I'd have liked more time to fix: the dungeon screen would flicker due to how Phaser handled pixel scaling, and the game couldn't reliably accept touch and mouse input at the same time. Both were rooted in how Phaser reports input and render events, and with more time I'd have wanted to dig into the engine's internals rather than working around them at the application level.",
+        "learned": "This was my first time architecting a system with genuinely different user roles from day one rather than retrofitting permissions later, and it changed how I think about early technical decisions on a team project - the room-generation and role-separation choices we made in the first few weeks were the ones the rest of the team built on for the full year, so getting them right early mattered more than I expected going in.",
+        "img": "../assets/img/trt.svg",
+        "img_analysis": "../assets/img/",
+        "img_improvement": "../assets/img/",
+        "img_learned": "../assets/img/",
+        "linkText": "",
+        "linkURL": ""
+    },
+    {
+        "name": "Canvas Capture",
+        "subtitle": "Academic Report Generator",
+        "skills": [
+            {
+                "name": "Electron",
+                "className": "devicon-electron-original"
+            },
+            {
+                "name": "React",
+                "className": "devicon-react-original"
+            },
+            {
+                "name": "React Router",
+                "className": "devicon-reactrouter-plain"
+            },
+            {
+                "name": "TypeScript",
+                "className": "devicon-typescript-plain"
+            },
+            {
+                "name": "AntD",
+                "className": "devicon-antdesign-plain"
+            },
+            {
+                "name": "Vite",
+                "className": "devicon-vitejs-plain"
+            },
+            {
+                "name": "Vitest",
+                "className": "devicon-vitest-plain"
+            },
+            {
+                "name": "ESLint",
+                "className": "devicon-eslint-plain"
+            },
+            {
+                "name": "Prettier",
+                "className": "ndevicon-prettier-plain"
+            },
+            {
+                "name": "Stryker",
+                "className": "ndevicon-stryker-plain"
+            },
+            {
+                "name": "pnpm",
+                "className": "devicon-pnpm-plain"
+            },
+            {
+                "name": "Docker",
+                "className": "devicon-docker-plain"
+            },
+            {
+                "name": "Prisma",
+                "className": "devicon-prisma-original"
+            },
+            {
+                "name": "GraphQL",
+                "className": "devicon-graphql-plain"
+            },
+            {
+                "name": "PostgreSQL",
+                "className": "devicon-postgresql-plain"
+            },
+            {
+                "name": "GitLab CI",
+                "className": "devicon-gitlab-plain"
+            },
+            {
+                "name": "Travis CI",
+                "className": "devicon-travis-plain"
+            }
+        ],
+        "context": "Multi-Class Project",
+        "timeFrame": "1 Year",
+        "teamSize": "4 People",
+        "role": "DevOps Engineer & Backend Developer",
+        "summary": "A cross-platform Electron desktop app that generates polished report documents (PDF and editable markdown) from Canvas LMS assignment and quiz data, used by faculty to archive coursework outside of Canvas. I joined an existing multi-year student team as a DevOps engineer and backend developer, working primarily on the event-handler service - an Express and PostgreSQL backend, with its own migrations, that the desktop app talks to - and on the shared canvas-capture library that wraps the Canvas and GitHub APIs and handles the markdown generation and quiz-organization logic the rest of the app depends on. I also built out our GitLab CI pipeline so every merge was automatically tested and built into a distributable desktop app.",
+        "analysis": "I'm proud of how much this app grew from what I inherited - by the time I joined, it needed to become a genuinely production-shaped tool, and by the end it had a full setup/selection/generation flow, a GUI markdown editor with an editable table view, and mutation testing (via Stryker) on the core library to make sure our test suite was actually catching regressions, not just running.",
+        "improvement": "The shared canvas-capture library ended up as the dependency for nearly every other part of the app, which made sense given how central it is, but also meant changes to it needed a lot of care - a cleaner internal API boundary between the Canvas/GitHub API wrappers and the markdown-generation logic would have made it safer for five people to work in that package at once.",
+        "learned": "This was my first time joining a codebase I didn't start, on a team that had already been running for a year - the biggest adjustment was learning the existing architecture and conventions before contributing, rather than making my own early decisions like on other team projects. It also gave me real experience with the Canvas API itself and with using mutation testing to actually validate test quality rather than just test coverage.",
+        "img": "../assets/img/canvascapture.png",
+        "img_analysis": "../assets/img/",
+        "img_improvement": "../assets/img/",
+        "img_learned": "../assets/img/",
+        "linkText": "",
+        "linkURL": ""
+    },
+    {
+        "name": "Fill My Fridge",
+        "subtitle": "Software Requirements Specification for Theoretical Mobile App",
+        "skills": [
+            {
+                "name": "React Native",
+                "className": "devicon-reactnative-original"
+            },
+            {
+                "name": "SQLite",
+                "className": "devicon-sqlite-plain"
+            },
+            {
+                "name": "Expo Router",
+                "className": "devicon-expo-original"
+            },
+            {
+                "name": "TypeScript",
+                "className": "devicon-typescript-plain"
+            }
+        ],
+        "context": "Class Project",
+        "timeFrame": "3 Months",
+        "teamSize": "4 People",
+        "role": "Technical Writer & Software Developer",
+        "summary": "A recipe storage, shopping, and meal-planning app for a requirements engineering course, done with a 3-person team. The class was requirements-first: we ran user interviews, built personas, and wrote a full Vision and Scope document and Software Requirements Specification before writing any application code. In the final two or three weeks, we taught ourselves React Native and built a prototype against our own SRS - my role spanned both sides, from writing the requirements documentation to implementing part of the app.",
+        "analysis": "Having already written the SRS before touching any code made even a short, self-taught implementation phase go more smoothly than it otherwise would have - when a question came up about expected behavior, we had an actual requirements document with interview-backed reasoning to point to instead of guessing or relitigating the decision.",
+        "improvement": "With only two or three weeks to learn React Native from scratch and build against our own SRS, the app itself only ended up as a barely-functional prototype - it can add and view recipes using browser local storage rather than a real database, and features like importing recipes were never implemented. If I were prioritizing the same timeline again, I'd scope the prototype down even further up front rather than aiming for close to the SRS's full scope.",
+        "learned": "This project made the gap between requirements and implementation very concrete: writing a thorough SRS is one skill, and building against it under a tight, self-taught timeline is a completely different one. It gave me a real appreciation for how much a good requirements process narrows down the decisions you have to make once you actually start writing code, especially when the time to write that code is short.",
+        "img": "../assets/img/nutrition.jpg",
+        "img_analysis": "../assets/img/",
+        "img_improvement": "../assets/img/",
+        "img_learned": "../assets/img/",
+        "linkText": "",
+        "linkURL": ""
+    },
+    {
+        "name": "MySQL vs. MongoDB",
+        "subtitle": "SQL vs. NoSQL Database Performance",
+        "skills": [
+            {
+                "name": "Java",
+                "className": "devicon-java-plain"
+            },
+            {
+                "name": "MySQL",
+                "className": "devicon-mysql-original"
+            },
+            {
+                "name": "MongoDB",
+                "className": "devicon-mongodb-plain"
+            },
+            {
+                "name": "Spring Boot",
+                "className": "devicon-spring-original"
+            }
+        ],
+        "context": "Class Project",
+        "timeFrame": "1 Month",
+        "teamSize": "1 Person",
+        "role": "Solo Developer",
+        "summary": "This was a class project at MSOE for my Databases course to compare speed and data complexity of SQL and NoSQL Databases. We were required to create a MySQL instance, load it with the given dataset, and create queries to answer specific questions about the dataset, then repeat the process for MongoDB. My solution showed the expected results, it's possible to get both to be efficient with timings under a tenth of a second, but the SQL solution will be much faster until the dataset requires horizontal scaling for processing. We were not working with a dataset that large so SQL was the clear winner with timings under a hundredth of a second with less complex queries. The biggest challenge of the project was learning the Aggregate Function Pipeline for MongoDB. The instructions for the project were a little out of date, giving tips for how to use MongoDB's now deprecated Map/Reduce framework.",
+        "analysis": "The MySQL portion of this felt incredibly easy, and it's mostly supposed to be simple given that the purpose of the project is for comparison of two systems rather than fully testing our knowledge of how to write the queries. There was a small \"gotcha\" so students wouldn't just implement the first idea that came to mind, and I luckily thought ahead to account for the case that a director can also be an actor and so the entity to make was a \"person\" who has a \"role\" in a movie, rather than \"actor\" and \"director\" entities.",
+        "improvement": "I struggled to fully understand what the Aggregate Function Pipeline was, how to use it, and why the Map/Reduce API was deprecated. I needed to pivot my thinking sooner on this project and accept that the information I was given was a little out of date and that I would need to adapt in order to do well with the project.",
+        "learned": "While I've had some experience with NoSQL Databases before this project, I had not delved into the world of MongoDB yet and the Aggregation Function Pipeline used to build queries for it was easily the most fascinating part of this project. I was surprised at how much faster the database worked when using the pipeline, however there is a part of me that also wonders if a less obtuse API could be developed to achieve a lot of the same functionality without necessarily creating a DSL.",
+        "img": "../assets/img/databases.jpg",
+        "img_analysis": "../assets/img/mysql.png",
+        "img_improvement": "../assets/img/mongodb.png",
+        "img_learned": "",
+        "linkText": "GitHub",
+        "linkURL": "https://github.com/yorkwmsoe/db-final-project"
+    },
+    {
+        "name": "B-Tree",
+        "subtitle": "On-Disk Storage Engine",
+        "skills": [
+            {
+                "name": "C++",
+                "className": "devicon-cplusplus-plain"
+            },
+            {
+                "name": "CMake",
+                "className": "devicon-cmake-plain"
+            },
+            {
+                "name": "GTest",
+                "className": "devicon-google-plain"
+            },
+            {
+                "name": "CLion",
+                "className": "devicon-clion-plain"
+            }
+        ],
+        "context": "Class Project",
+        "timeFrame": "13 Weeks",
+        "teamSize": "1 Person",
+        "role": "Solo Developer",
+        "summary": "An on-disk B-Tree storage engine written in C++. This project went through more iterations than I expected: I started with an in-memory B-Tree in C++, then moved to Java when I was struggling to get the binary file format right, and finally rewrote it in C++ again once I found that forcing the JVM to flush writes to disk for accurate performance testing was pushing write-test runs past two hours. The final version supports configurable page size and node width from the command line, has a full unit test suite with GTest, and can export the tree structure to GraphViz for visual inspection.",
+        "analysis": "I'm most proud of the performance testing harness. Reads and writes were benchmarked from 100 up to 1,000,000 operations, across two page sizes, with a full system restart between the write and read passes of each trial to make sure the OS disk cache wasn't quietly making my numbers look better than they'd be in practice. That discipline made the results something I actually trust.",
+        "improvement": "The GraphViz export is only useful at small scale - once the tree holds more than a few thousand values, GraphViz downscales the image until individual nodes are a handful of pixels wide, which makes it useless for inspecting a realistically sized tree. If I revisited this, I'd build a way to inspect just a subtree or a specific path instead of always rendering the whole structure.",
+        "learned": "The biggest lesson had nothing to do with B-Trees directly: it was that a language's runtime behavior can quietly invalidate a systems-level benchmark. The JVM's handling of disk writes made my Java version unusable for the kind of precise performance testing this project needed, and switching back to C++ was the only way to get numbers I could trust. I now think about that kind of runtime overhead much earlier when a project's whole point is measuring performance.",
+        "img": "../assets/img/btree.png",
+        "img_analysis": "../assets/img/btree-analysis.png",
+        "img_improvement": "../assets/img/c++.svg",
+        "img_learned": "../assets/img/",
+        "linkText": "GitHub",
+        "linkURL": ""
+    },
+    {
+        "name": "Hunt the Xenomorph",
+        "subtitle": "CLI Game Hunting the Alien instead of the Wumpus",
+        "skills": [
+            {
+                "name": "C++",
+                "className": "devicon-cplusplus-plain"
+            },
+            {
+                "name": "CMake",
+                "className": "devicon-cmake-plain"
+            },
+            {
+                "name": "CLion",
+                "className": "devicon-clion-plain"
+            }
+        ],
+        "context": "Class Project",
+        "timeFrame": "3 Weeks",
+        "teamSize": "2 People",
+        "role": "Character & Controller Developer",
+        "summary": "A two-person take on the classic 'Hunt the Wumpus' game, reskinned around the Alien movies: you play Ripley, exploring a randomly generated cave system to hunt a Xenomorph while avoiding hazards, using items like a flamethrower, a loader suit, and a tracker. The assignment required heavy use of inheritance - we built out class hierarchies for hazards and for usable items so that adding a new hazard or weapon type meant writing one new subclass, not touching existing code.",
+        "analysis": "I focused on the Character and GameController classes - the core loop that tracks Ripley's position, the Alien's pathing toward the player, and dispatches player commands. Structuring the Alien's movement as its own subclass of Character (with its own room-tracking and pathing logic) made it straightforward to give the alien differently-behaved AI without duplicating the movement code Ripley uses.",
+        "improvement": "Being a from-scratch C++ project with raw pointers for all game objects (a requirement of the assignment), memory management took real discipline - if I did this again outside of an academic setting I'd reach for smart pointers instead of manually pairing every new with a delete.",
+        "learned": "This was one of my first real experiences designing a class hierarchy before writing implementation code, rather than growing structure organically - the assignment required a UML diagram before any code, and having that up front made dividing work between two people much cleaner than it would have been otherwise.",
+        "img": "../assets/img/xeno.png",
+        "img_analysis": "../assets/img/",
+        "img_improvement": "../assets/img/",
+        "img_learned": "../assets/img/",
+        "linkText": "",
+        "linkURL": ""
+    },
+    {
+        "name": "AWS Prime Number Checker",
+        "subtitle": "Trivial Tool to Showcase AWS Knowledge",
+        "skills": [
+            {
+                "name": "Java",
+                "className": "devicon-java-plain"
+            },
+            {
+                "name": "AWS",
+                "className": "devicon-amazonwebservices-plain-wordmark"
+            },
+            {
+                "name": "DynamoDB",
+                "className": "devicon-dynamodb-plain"
+            },
+            {
+                "name": "Maven",
+                "className": "devicon-maven-plain"
+            },
+            {
+                "name": "Postman",
+                "className": "devicon-postman-plain"
+            }
+        ],
+        "context": "Class Assignment",
+        "timeFrame": "1 Week",
+        "teamSize": "1 Person",
+        "role": "Solo Developer",
+        "summary": "A serverless pipeline on AWS Lambda for checking whether numbers are prime: one Lambda queues candidate numbers via SQS, a second checks primality and writes results to DynamoDB, and a third dumps the results back out. I split shared code into a Common Maven module so each Lambda's deployment package stayed small, and tested the whole flow end-to-end with a Postman collection.",
+        "analysis": "I'm most satisfied with using the multi-module Maven setup specifically to compare cold-start time between a lean, single-purpose deployment package and a fatter one bundling the whole application - a real, measurable AWS Lambda tradeoff rather than just a code organization exercise.",
+        "improvement": "My own project reflection at the time noted that BigInteger and Maven were both fairly unfamiliar going in, coming from an IDE-managed dependency background - if I revisited this, I'd want an earlier, smaller exercise with both before diving into a full Lambda pipeline that also introduces SQS and DynamoDB at the same time.",
+        "learned": "Between candidate numbers not always being ready by the time results were queried, I got a concrete, hands-on feel for eventual consistency and asynchronous processing in distributed systems - a concept that's easy to state abstractly but that testing this pipeline made viscerally clear.",
+        "img": "../assets/img/aws.svg",
+        "img_analysis": "../assets/img/",
+        "img_improvement": "../assets/img/",
+        "img_learned": "../assets/img/",
+        "linkText": "GitHub",
+        "linkURL": ""
+    },
+    {
+        "name": "React Menu Filter",
+        "subtitle": "Filtering Menu for Allergens",
+        "skills": [
+            {
+                "name": "React",
+                "className": "devicon-react-original"
+            },
+            {
+                "name": "Vite",
+                "className": "devicon-vitejs-plain"
+            },
+            {
+                "name": "Bootstrap",
+                "className": "devicon-bootstrap-plain"
+            },
+            {
+                "name": "npm",
+                "className": "devicon-npm-plain"
+            }
+        ],
+        "context": "Class Assignment",
+        "timeFrame": "1 Week",
+        "teamSize": "1 Person",
+        "role": "Solo Developer",
+        "summary": "A front-end-only React app that filters a restaurant menu in real time by name search, food type, and food allergens, with no submit button - every keystroke and toggle updates the results immediately. Built around a small tree of components (FilterBar, SearchBar, TypeSelect, AllergenSelect, MenuGrid, MenuItem) that all derive from a single piece of state in the parent App component.",
+        "analysis": "The allergen filtering was the most interesting part - toggling a set of allergen switches and having the grid update instantly meant getting the state shape right up front, since every filter control needed to read and update the same source of truth without stepping on the others.",
+        "improvement": "I initially reached for a map/object literal to track which allergens were toggled, which turned out to interact badly with useEffect - it took longer than it should have to realize an array-based state shape would have avoided the problem entirely. That's the kind of state-shape decision I'd get right faster now.",
+        "learned": "This was where useEffect actually clicked for me - realizing partway through that I needed it at all, and then working through why my first state shape didn't play well with it, taught me more about React's rendering and effect model than assignments where the pattern was already spelled out.",
+        "img": "../assets/img/filter.svg",
+        "img_analysis": "../assets/img/",
+        "img_improvement": "../assets/img/",
+        "img_learned": "../assets/img/",
+        "linkText": "GitHub",
+        "linkURL": ""
+    }
+]

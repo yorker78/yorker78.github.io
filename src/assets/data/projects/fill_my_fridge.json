@@ -1,0 +1,36 @@
+{
+    "name": "Fill My Fridge",
+    "subtitle": "Software Requirements Specification for Theoretical Mobile App",
+    "skills": [
+        {
+            "name": "React Native",
+            "className": "devicon-"
+        },
+        {
+            "name": "SQLite",
+            "className": "devicon-"
+        },
+        {
+            "name": "Expo Router",
+            "className": "devicon-"
+        },
+        {
+            "name": "TypeScript",
+            "className": "devicon-"
+        }
+    ],
+    "context": "Class Project",
+    "timeFrame": "3 Months",
+    "teamSize": "4 People",
+    "role": "Technical Writer & Software Developer",
+    "summary": "",
+    "analysis": "",
+    "improvement": "",
+    "learned": "",
+    "img": "../assets/img/",
+    "img_analysis": "../assets/img/",
+    "img_improvement": "../assets/img/",
+    "img_learned": "../assets/img/",
+    "linkText": "",
+    "linkURL": ""
+}

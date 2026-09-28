@@ -1,0 +1,38 @@
+article.extra-large {
+    block-size: 48rem;
+}
+
+i.ndevicon-phaser-original.colored {
+    background-image: url('../assets/img/phaser.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-prettier-plain.colored {
+    background-image: url('../assets/img/prettier.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-ruff-plain.colored {
+    background-image:url('../assets/img/ruff.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-stryker-plain.colored {
+    background-image: url('../assets/img/stryker.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-tailscale-original.colored {
+    background-image: url('../assets/img/tailscale.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}

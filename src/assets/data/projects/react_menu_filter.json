@@ -1,0 +1,36 @@
+{
+    "name": "React Menu Filter",
+    "subtitle": "Filtering Menu for Allergens",
+    "skills": [
+        {
+            "name": "React",
+            "className": "devicon-react-original"
+        },
+        {
+            "name": "Vite",
+            "className": "devicon-vitejs-plain"
+        },
+        {
+            "name": "Bootstrap",
+            "className": "devicon-bootstrap-plain"
+        },
+        {
+            "name": "npm",
+            "className": "devicon-npm-plain"
+        }
+    ],
+    "context": "Class Assignment",
+    "timeFrame": "1 Week",
+    "teamSize": "1 Person",
+    "role": "Solo Developer",
+    "summary": "",
+    "analysis": "",
+    "improvement": "",
+    "learned": "",
+    "img": "../assets/img/",
+    "img_analysis": "../assets/img/",
+    "img_improvement": "../assets/img/",
+    "img_learned": "../assets/img/",
+    "linkText": "GitHib",
+    "linkURL": ""
+}

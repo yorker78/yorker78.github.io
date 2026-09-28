@@ -1,0 +1,36 @@
+{
+    "name": "React Menu Filter",
+    "subtitle": "Filtering Menu for Allergens",
+    "skills": [
+        {
+            "name": "React",
+            "className": "devicon-react-original"
+        },
+        {
+            "name": "Vite",
+            "className": "devicon-vitejs-plain"
+        },
+        {
+            "name": "Bootstrap",
+            "className": "devicon-bootstrap-plain"
+        },
+        {
+            "name": "npm",
+            "className": "devicon-npm-plain"
+        }
+    ],
+    "context": "Class Assignment",
+    "timeFrame": "1 Week",
+    "teamSize": "1 Person",
+    "role": "Solo Developer",
+    "summary": "A front-end-only React app that filters a restaurant menu in real time by name search, food type, and food allergens, with no submit button - every keystroke and toggle updates the results immediately. Built around a small tree of components (FilterBar, SearchBar, TypeSelect, AllergenSelect, MenuGrid, MenuItem) that all derive from a single piece of state in the parent App component.",
+    "analysis": "The allergen filtering was the most interesting part - toggling a set of allergen switches and having the grid update instantly meant getting the state shape right up front, since every filter control needed to read and update the same source of truth without stepping on the others.",
+    "improvement": "I initially reached for a map/object literal to track which allergens were toggled, which turned out to interact badly with useEffect - it took longer than it should have to realize an array-based state shape would have avoided the problem entirely. That's the kind of state-shape decision I'd get right faster now.",
+    "learned": "This was where useEffect actually clicked for me - realizing partway through that I needed it at all, and then working through why my first state shape didn't play well with it, taught me more about React's rendering and effect model than assignments where the pattern was already spelled out.",
+    "img": "../assets/img/",
+    "img_analysis": "../assets/img/",
+    "img_improvement": "../assets/img/",
+    "img_learned": "../assets/img/",
+    "linkText": "GitHib",
+    "linkURL": ""
+}

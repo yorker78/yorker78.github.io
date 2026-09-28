@@ -1,0 +1,36 @@
+{
+    "name": "B-Tree",
+    "subtitle": "On-Disk Storage Engine",
+    "skills": [
+        {
+            "name": "C++",
+            "className": "devicon-"
+        },
+        {
+            "name": "CMake",
+            "className": "devicon-"
+        },
+        {
+            "name": "GTest",
+            "className": "devicon-"
+        },
+        {
+            "name": "CLion",
+            "className": "devicon-"
+        }
+    ],
+    "context": "Class Project",
+    "timeFrame": "",
+    "teamSize": "1 Person",
+    "role": "Solo Developer",
+    "summary": "An on-disk B-Tree storage engine written in C++. This project went through more iterations than I expected: I started with an in-memory B-Tree in C++, then moved to Java when I was struggling to get the binary file format right, and finally rewrote it in C++ again once I found that forcing the JVM to flush writes to disk for accurate performance testing was pushing write-test runs past two hours. The final version supports configurable page size and node width from the command line, has a full unit test suite with GTest, and can export the tree structure to GraphViz for visual inspection.",
+    "analysis": "I'm most proud of the performance testing harness. Reads and writes were benchmarked from 100 up to 1,000,000 operations, across two page sizes, with a full system restart between the write and read passes of each trial to make sure the OS disk cache wasn't quietly making my numbers look better than they'd be in practice. That discipline made the results something I actually trust.",
+    "improvement": "The GraphViz export is only useful at small scale - once the tree holds more than a few thousand values, GraphViz downscales the image until individual nodes are a handful of pixels wide, which makes it useless for inspecting a realistically sized tree. If I revisited this, I'd build a way to inspect just a subtree or a specific path instead of always rendering the whole structure.",
+    "learned": "The biggest lesson had nothing to do with B-Trees directly: it was that a language's runtime behavior can quietly invalidate a systems-level benchmark. The JVM's handling of disk writes made my Java version unusable for the kind of precise performance testing this project needed, and switching back to C++ was the only way to get numbers I could trust. I now think about that kind of runtime overhead much earlier when a project's whole point is measuring performance.",
+    "img": "../assets/img/",
+    "img_analysis": "../assets/img/",
+    "img_improvement": "../assets/img/",
+    "img_learned": "../assets/img/",
+    "linkText": "",
+    "linkURL": ""
+}

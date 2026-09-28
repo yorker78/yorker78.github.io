@@ -1,0 +1,44 @@
+{
+    "name": "Home Sale Price Prediction Pipeline",
+    "subtitle": "End-to-End ML Production System",
+    "skills": [
+        {
+            "name": "Python",
+            "className": "devicon-"
+        },
+        {
+            "name": "scikit-learn",
+            "className": "devicon-"
+        },
+        {
+            "name": "Docker",
+            "className": "devicon-"
+        },
+        {
+            "name": "PostgreSQL",
+            "className": "devicon-"
+        },
+        {
+            "name": "REST APIs",
+            "className": "devicon-"
+        },
+        {
+            "name": "MLOps",
+            "className": "devicon-"
+        }
+    ],
+    "context": "Class Project (CSC 6605 - Machine Learning Production Systems)",
+    "timeFrame": "1 Semester",
+    "teamSize": "Solo Project",
+    "role": "ML Engineer",
+    "summary": "A containerized MLOps pipeline for predicting home sale prices, built incrementally across seven projects for CSC 6605, Machine Learning Production Systems. A simulator generates synthetic home sale events into Postgres, with a flag to turn on data drift partway through a run; a cleaning and enrichment job runs on a schedule to validate the raw data and join in population and school data; a training job retrains a RandomForestRegressor daily and stores the model directly in the database; and two prediction services, one pinned to the first trained model and one always serving the most recent one, expose REST endpoints so the two can be compared. That static-versus-dynamic split was actually a requirement of the assignment, meant to prove the training pipeline produced something usable rather than just existing on paper. An evaluation pipeline scores live predictions against ground truth to track how each model performs over time.",
+    "analysis": "Running the static-versus-dynamic comparison did surface something I found genuinely interesting, even if the setup wasn't my idea: once I turned on the simulator's drift setting, the static model's MAPE, which had held fairly steady around 0.036 to 0.038, settled into a worse range, roughly 0.042 to 0.044, while the dynamic model kept retraining and its MAPE stayed closer to 0.039 to 0.041, more often than not. It's not a dramatic gap, and I'm going off graphs I remember rather than the VM itself since it's since been decommissioned, but it was satisfying to actually watch the number move the direction I expected instead of just assuming a retrained model would do better.",
+    "improvement": "Everything runs on a single Docker network with credentials passed in as plain environment variables, which I flagged myself in the README at the time - not because I found a bug, but because real secrets management just wasn't something the assignment required, so I never built it. If I picked this back up outside of a class, that's the first thing I'd fix.",
+    "learned": "The one part of this project I don't think I could have derived on my own going in was model storage. The serialized model, bundled together with its preprocessing as a single scikit-learn Pipeline object, turned out to be larger than the default BLOB storage Postgres allows, and I had to trim features and cut back hyperparameters just to get it to fit. At the time I'd worked a lot more with Keras and PyTorch's Sequential models than with more traditional tools like scikit-learn, so what actually made the Pipeline object click for me was realizing it's the same basic idea - one object holding every step of the process - which made the rest of the storage problem easier to reason about once I saw it that way.",
+    "img": "../assets/img/",
+    "img_analysis": "../assets/img/",
+    "img_improvement": "../assets/img/",
+    "img_learned": "../assets/img/",
+    "linkText": "",
+    "linkURL": ""
+}

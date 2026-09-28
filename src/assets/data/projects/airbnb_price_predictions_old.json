@@ -1,0 +1,44 @@
+{
+    "name": "Airbnb Price Predictions",
+    "subtitle": "Using Machine Learning to Predict Prices of Airbnbs in NYC",
+    "skills": [
+        {
+            "name": "Python",
+            "className": "devicon-python-plain"
+        },
+        {
+            "name": "Scikit-Learn",
+            "className": "devicon-scikitlearn-plain"
+        },
+        {
+            "name": "Pandas",
+            "className": "devicon-pandas-plain"
+        },
+        {
+            "name": "NumPy",
+            "className": "devicon-numpy-plain"
+        },
+        {
+            "name": "MatPlotLib",
+            "className": "devicon-matplotlib-plain"
+        },
+        {
+            "name": "Jupyter Notebook",
+            "className": "devicon-jupyter-plain-wordmark"
+        }
+    ],
+    "context": "Class Project",
+    "timeFrame": "",
+    "teamSize": "3 People",
+    "role": "Feature Engineer",
+    "summary": "",
+    "analysis": "",
+    "improvement": "",
+    "learned": "",
+    "img": "../assets/img/",
+    "img_analysis": "../assets/img/",
+    "img_improvement": "../assets/img/",
+    "img_learned": "../assets/img/",
+    "linkText": "",
+    "linkURL": ""
+}

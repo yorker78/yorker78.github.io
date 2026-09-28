@@ -1,0 +1,52 @@
+{
+    "name": "This Portfolio Website",
+    "subtitle": "A Place to Display My Projects",
+    "skills": [
+        {
+            "name": "React",
+            "className": "devicon-"
+        },
+        {
+            "name": "BeerCSS",
+            "className": "devicon-"
+        },
+        {
+            "name": "TypeScript",
+            "className": "devicon-"
+        },
+        {
+            "name": "GitHub Actions",
+            "className": "devicon-"
+        },
+        {
+            "name": "ESLint",
+            "className": "devicon-"
+        },
+        {
+            "name": "Prettier",
+            "className": "devicon-"
+        },
+        {
+            "name": "Vite",
+            "className": "devicon-"
+        },
+        {
+            "name": "npm",
+            "className": "devicon-"
+        }
+    ],
+    "context": "Personal Project",
+    "timeFrame": "Ongoing",
+    "teamSize": "1 Person",
+    "role": "Solo Developer",
+    "summary": "",
+    "analysis": "",
+    "improvement": "",
+    "learned": "",
+    "img": "../assets/img/",
+    "img_analysis": "../assets/img/",
+    "img_improvement": "../assets/img/",
+    "img_learned": "../assets/img/",
+    "linkText": "",
+    "linkURL": ""
+}
