@@ -128,12 +128,20 @@
         "className": "devicon-pandas-plain"
     },
     {
+        "name": "Polars",
+        "className": "ndevicon-polars-plain"
+    },
+    {
         "name": "Scikit-Learn",
         "className": "devicon-scikitlearn-plain"
     },
     {
         "name": "PyTorch",
         "className": "devicon-pytorch-plain"
+    },
+    {
+        "name": "Keras",
+        "className": "devicon-keras-plain"
     },
     {
         "name": "MatPlotLib",
@@ -146,6 +154,10 @@
     {
         "name": "Ruff",
         "className": "ndevicon-ruff-plain"
+    },
+    {
+        "name": "Black",
+        "className": "ndevicon-black-plain"
     },
     {
         "name": "PostgreSQL",

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import SkillFilter from '../components/SkillFilter'
-import projects from '../assets/data/projects.json'
 import skills from '../assets/data/skills.json'
 import Project from '../components/Project'
+import { loadProjects } from '../utils/loadProjects'
+import type { ProjectSection } from '../utils/sections'
 
 interface ProjectProps {
     active: boolean
@@ -22,18 +23,15 @@ export interface ProjectData {
     timeFrame: string
     teamSize: string
     role: string
-    summary: string
-    analysis: string
-    improvement: string
-    learned: string
     img: string
-    img_analysis: string
-    img_improvement: string
-    img_learned: string
     linkText: string
     linkURL: string
+    intro: string
+    sections: ProjectSection[]
     active?: number
 }
+
+const projects: ProjectData[] = loadProjects()
 
 const Projects = (props: ProjectProps) => {
     const { active } = props

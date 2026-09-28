@@ -1,3 +1,4 @@
+import Prose from './Prose'
 import type { ProjectData, SkillData } from '../pages/Projects'
 
 interface ProjectProps {
@@ -45,9 +46,9 @@ const Project = (props: ProjectProps) => {
                     </div>
                     <ul>
                         {project.skills.map((skill, index) => {
-                            const skillActive = !!skillData.filter(
+                            const skillActive = !!skillData.find(
                                 (dataSkill) => dataSkill.name === skill.name
-                            )[0].active
+                            )?.active
                             const buttonClass = skillActive
                                 ? 'chip round tiny-margin fill'
                                 : 'chip round tiny-margin'
@@ -148,45 +149,23 @@ const Project = (props: ProjectProps) => {
                             </table>
                         </div>
                     </div>
-                    <div>
-                        <h6>Summary</h6>
-                        <p>{project.summary}</p>
-                    </div>
-                    <div>
-                        <aside className='right small-width small-height padding'>
-                            <img
-                                className='responsive'
-                                src={project.img_analysis}
+                    {project.intro && <Prose text={project.intro} />}
+                    {project.sections.map((section, index) => (
+                        <div
+                            key={`${project.name}-${section.heading}`}
+                            className='project-section'>
+                            <h6>{section.heading}</h6>
+                            <Prose
+                                text={section.body}
+                                imageSide={index % 2 ? 'right' : 'left'}
                             />
-                        </aside>
-                        <h6>Analysis</h6>
-                        <p>{project.analysis}</p>
-                    </div>
-                    <div>
-                        <aside className='left small-width small-height padding'>
-                            <img
-                                className='responsive'
-                                src={project.img_improvement}
-                            />
-                        </aside>
-                        <h6>Where I Could Improve</h6>
-                        <p>{project.improvement}</p>
-                    </div>
-                    <div>
-                        <aside className='right small-width small-height padding'>
-                            <img
-                                className='responsive'
-                                src={project.img_learned}
-                            />
-                        </aside>
-                        <h6>What I Learned</h6>
-                        <p>{project.learned}</p>
-                    </div>
+                        </div>
+                    ))}
                     <ul>
                         {project.skills.map((skill, index) => {
-                            const skillActive = !!skillData.filter(
+                            const skillActive = !!skillData.find(
                                 (dataSkill) => dataSkill.name === skill.name
-                            )[0].active
+                            )?.active
                             const buttonClass = skillActive
                                 ? 'chip round fill tiny-margin'
                                 : 'chip round tiny-margin'

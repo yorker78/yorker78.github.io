@@ -2,6 +2,11 @@ article.extra-large {
     block-size: 48rem;
 }
 
+/* keeps a section's floated image from spilling into the next section */
+.project-section {
+    display: flow-root;
+}
+
 i.ndevicon-phaser-original.colored {
     background-image: url('../assets/img/phaser.svg');
     background-color: transparent;
