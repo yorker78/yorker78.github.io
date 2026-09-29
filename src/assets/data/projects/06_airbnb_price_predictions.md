@@ -1,35 +1,41 @@
 ---
 name: 'Airbnb Price Predictions'
-subtitle: 'Using Machine Learning to Predict Prices of Airbnbs in NYC'
+subtitle: 'NYC Listing Price Regression'
 skills: [Python, Scikit-Learn, Pandas, NumPy, MatPlotLib, Jupyter Notebook]
 context: 'Class Project'
 timeFrame: '3 Weeks'
-teamSize: '3 Students'
+teamSize: '3 People'
 role: 'Feature Engineer'
 thumbnail: '../assets/img/airbnb.svg'
-linkText: 'GitHub'
+linkText: ''
 linkURL: ''
 draft: true
 ---
 
-## Summary
+## Project Overview
 
-A team project predicting Airbnb listing prices in New York City, split across three roles - Baseline (which also covered gathering external data), Feature Engineering, and Model Comparison. Feature engineering was mine specifically: I built polar-coordinate transforms, converting each listing's latitude and longitude into distance and angle from both the city's center and its borough's center (the borough-center version turned out measurably worse), along with a reviews-per-stay metric built from the existing review fields, though that one required enough assumptions that it wasn't a particularly strong feature. The external data - NYPD complaint data and EPA walkability metrics - was gathered by a teammate as part of the Baseline role, not something I engineered myself, and the final model comparison and metrics were a different teammate's work as well.
+This was the final project for my first machine learning course, predicting the nightly price of Airbnb listings in New York City from the data Airbnb publishes about them. The work was split across three roles: one teammate built the baseline model and gathered outside data, another compared model types and tuned the final model, and I did the feature engineering.
 
-## Analysis
+## Problem Statement
 
-![](../assets/img/rfr_diagram.png)
+Airbnb's rental market is young enough that pricing is still pretty inconsistent, so the question was how much of a listing's price can be predicted from where it is and how it's listed. The dataset is large even limited to New York City, and location is obviously a big part of price, but raw latitude and longitude aren't a very useful way to hand location to a model.
 
-The most interesting part had nothing to do with modeling, really - figuring out "the center of the city" turned into a genuine rabbit hole once I asked my roommate, who's from Brooklyn, where he thought Brooklyn's center was, and got a completely different answer than what I'd assumed. It was less an engineering problem and more an unexpected crash course in how disputed that kind of "obvious" geography actually is. This was also the first time my team had to manage a Jupyter notebook in version control, which was its own small adjustment - a lot of diffs were just re-running cells, not actual changes, and it took a while to get a feel for which commits mattered.
-
-## Where I Could Improve
-
-![](../assets/img/walkable.png)
-
-The reviews-per-stay feature I built required enough assumptions on my part that it never turned out to be a particularly strong feature, and the external datasets a teammate gathered - NYPD complaint data and EPA walkability metrics - added less than the team expected going in. If I revisited the feature engineering, I'd want to validate an assumption-heavy feature like that earlier, before it's baked into the pipeline.
-
-## What I Learned
+## Process & Solution
 
 ![](../assets/img/feature_engineering.png)
 
-Honestly, there wasn't much project-specific to learn here beyond proving I could apply what the class taught - it was a fairly direct extension of the homework we'd already done. What I actually got out of it was from the class as a whole: this was my first time touching machine learning at all, and it was taught well enough that I came out of it confident I could take on a traditional ML project on my own.
+My main idea was to convert each listing's coordinates into polar coordinates, a distance and an angle from the center of the city, so that "how far from the middle of things is this" becomes a single feature. That immediately raised the question of where the center of New York City actually is, which turned out to be a much more debated topic than I expected. The closest thing to an official answer puts it in Queens, at a point nobody seems to know the origin of. So I also tried a second version measured from the center of each borough instead, and for those I asked my roommate, who's from Brooklyn, where she'd put them. Her answers were the Concourse for the Bronx, Downtown Brooklyn, Times Square for Manhattan, Flushing for Queens, and New Dorp for Staten Island, and her answer for Brooklyn was completely different from what I'd assumed.
+
+I also built a reviews-per-stay feature, estimating how often a guest leaves a review by combining reviews per month with the listing's minimum stay. It required enough assumptions that I never fully trusted it.
+
+## Results
+
+![](../assets/img/rfr_diagram.png)
+
+None of my features moved the needle much. Against the linear regression baseline, which had an R² of 0.410, polar coordinates from the city's center actually made it slightly worse at 0.405, the borough-center version was slightly better at 0.415, and reviews per stay barely changed anything. The team's final model did a lot better, going from a mean absolute percentage error of about 63% down to 31% and an R² of 0.54, but most of that came from my teammates' work: switching to a tuned Random Forest and adding NYPD complaint data around each listing. Polar coordinates did look more useful once they were reintroduced alongside the Random Forest.
+
+## What Could Be Improved
+
+![](../assets/img/walkable.png)
+
+I tested every feature against the linear regression baseline, but the model we actually ended up using was a Random Forest, which can pick up on location in ways a linear model can't. Given more time, I'd have re-run the feature experiments against the final model type and tuned it alongside them. The reviews-per-stay feature is the other thing I'd revisit. It rested on enough assumptions that I should have validated it on its own before adding it to the combined feature set.

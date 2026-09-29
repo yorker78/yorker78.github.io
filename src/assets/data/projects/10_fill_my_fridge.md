@@ -1,29 +1,35 @@
 ---
 name: 'Fill My Fridge'
-subtitle: 'Software Requirements Specification for Theoretical Mobile App'
+subtitle: 'Requirements Engineering for a Meal-Planning App'
 skills: [React Native, SQLite, Expo Router, TypeScript]
 context: 'Class Project'
-timeFrame: '3 Months'
+timeFrame: '14 Weeks'
 teamSize: '4 People'
-role: 'Technical Writer & Software Developer'
+role: 'Requirements Engineer & Developer'
 thumbnail: '../assets/img/nutrition.jpg'
-linkText: 'GitHub'
+linkText: ''
 linkURL: ''
 draft: true
 ---
 
-## Summary
+## Project Overview
 
-A recipe storage, shopping, and meal-planning app for a requirements engineering course, done with a 3-person team. The class was requirements-first: we ran user interviews, built personas, and wrote a full Vision and Scope document and Software Requirements Specification before writing any application code. In the final two or three weeks, we taught ourselves React Native and built a prototype against our own SRS - my role spanned both sides, from writing the requirements documentation to implementing part of the app.
+Fill My Fridge is a recipe storage, meal planning, and grocery list app that my team of four specified from scratch for MSOE's software requirements course. The product idea was mine, though another teammate had a similar one that was more focused on sharing recipes than on planning meals. For most of the semester the deliverables were the requirements themselves: a vision and scope document, a software requirements specification, use cases and business rules, a data dictionary, and a design document, with a working prototype built against them at the very end.
 
-## Analysis
+## Problem Statement
 
-Having already written the SRS before touching any code made even a short, self-taught implementation phase go more smoothly than it otherwise would have - when a question came up about expected behavior, we had an actual requirements document with interview-backed reasoning to point to instead of guessing or relitigating the decision.
+The course was structured as a waterfall project, with every requirements artifact finished and approved before any code was written. We technically could have chosen an agile process instead, but then our first milestone would have had to go all the way to a working prototype and been graded as though we'd already been taught the entire course. The real goal was to describe the app well enough that someone who had never talked to us could build it.
 
-## Where I Could Improve
+## Process & Solution
 
-With only two or three weeks to learn React Native from scratch and build against our own SRS, the app itself only ended up as a barely-functional prototype - it can add and view recipes using browser local storage rather than a real database, and features like importing recipes were never implemented. If I were prioritizing the same timeline again, I'd scope the prototype down even further up front rather than aiming for close to the SRS's full scope.
+We started with elicitation, interviewing a professor acting as a stakeholder, for which I wrote the agenda, and building personas of the people who would use the app, including the private chef persona I wrote. From there, most of my work was on the data side of the specification. I built the data dictionary and the data diagrams, an entity relationship diagram, a logical data model, a data flow diagram, and a CRUD matrix, and I worked on revisions of the SRS and the design document. Writing requirements in a strict, templated format of "shall" statements was new to me, and so was module decomposition, which was a different way of looking at software architecture than anything I'd done before.
 
-## What I Learned
+A lot of the design came out of that process rather than being planned up front. The clearest example came during the workshops on quality attributes, when our professor asked whether we thought safety was something we needed to consider for a recipe app. We said no, and he asked about allergies, which none of us had thought of. It went from there into our requirements, and by the time we decomposed the app into modules, it had its own allergen identifier and allergen database.
 
-This project made the gap between requirements and implementation very concrete: writing a thorough SRS is one skill, and building against it under a tight, self-taught timeline is a completely different one. It gave me a real appreciation for how much a good requirements process narrows down the decisions you have to make once you actually start writing code, especially when the time to write that code is short.
+## Results
+
+Our vision and scope document and SRS were both approved. For the prototype, we had about two weeks, and we chose React Native with Expo on the reasoning that it's still essentially React, so how hard could it be? I set up the app and built the recipe form, including the ingredient and tag fields. We started out storing everything in SQLite, but ran into an issue with it late enough that we switched to the browser's local storage just to have a working prototype. By the end, it could add and view recipes, but features like importing recipes from websites never got built.
+
+## What Could Be Improved
+
+We should have built the prototype as a web app. React Native turned out to be different enough from React that learning it ate into the only two weeks we had for implementation, even though we ended up running it in a browser anyway. A web app would have let us spend that time building more of what we'd spent the semester specifying.

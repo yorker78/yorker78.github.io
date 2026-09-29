@@ -1,6 +1,6 @@
 ---
 name: 'Hunt the Xenomorph'
-subtitle: 'CLI Game Hunting the Alien instead of the Wumpus'
+subtitle: 'Alien-Themed Hunt the Wumpus in C++'
 skills: [C++, CMake, CLion]
 context: 'Class Project'
 timeFrame: '3 Weeks'
@@ -12,18 +12,24 @@ linkURL: ''
 draft: true
 ---
 
-## Summary
+## Project Overview
 
-A two-person take on the classic 'Hunt the Wumpus' game, reskinned around the Alien movies: you play Ripley, exploring a randomly generated cave system to hunt a Xenomorph while avoiding hazards, using items like a flamethrower, a loader suit, and a tracker. The assignment required heavy use of inheritance - we built out class hierarchies for hazards and for usable items so that adding a new hazard or weapon type meant writing one new subclass, not touching existing code.
+This is a text-based take on the classic Hunt the Wumpus, reskinned around the Alien movies, that a classmate and I built for MSOE's procedural and object-oriented C++ course. You play Ripley, working your way through a ship to track down a Xenomorph using clues from the rooms around you, with items like a flamethrower, a loader suit, and a motion tracker, and hazards like airlocks to avoid.
 
-## Analysis
+## Problem Statement
 
-I focused on the Character and GameController classes - the core loop that tracks Ripley's position, the Alien's pathing toward the player, and dispatches player commands. Structuring the Alien's movement as its own subclass of Character (with its own room-tracking and pathing logic) made it straightforward to give the alien differently-behaved AI without duplicating the movement code Ripley uses.
+The assignment had a lot of specific rules. The map had to have between 25 and 60 rooms without being a simple rectangle, the game had to be winnable through logic using clues from neighboring rooms rather than luck, and both the hazards and the weapons had to be built with inheritance. Every game object also had to be created and passed around through pointers, with exactly one `delete` for every `new`, to give us practice managing memory by hand.
 
-## Where I Could Improve
+## Process & Solution
 
-Being a from-scratch C++ project with raw pointers for all game objects (a requirement of the assignment), memory management took real discipline - if I did this again outside of an academic setting I'd reach for smart pointers instead of manually pairing every new with a delete.
+I wrote the characters, Ripley and the Alien, and the game controller that runs the turn loop, while my classmate built the rooms and items. The map was the hardest part to get right. We wanted it to be essentially a 5x5 square, but with each row offset from the ones next to it, so a room's neighbors aren't the ones you'd expect from a normal grid. Generating that turned out to be more difficult than it needed to be, and I think the way we framed it is a big part of why.
 
-## What I Learned
+For handling input, I used the command pattern. Every action the player can take, from moving in each direction to firing the flamethrower or opening an airlock, is its own command class, and the controller just figures out which one the player typed and runs it. That meant adding a new action was a matter of writing one new class rather than growing a giant conditional in the game loop.
 
-This was one of my first real experiences designing a class hierarchy before writing implementation code, rather than growing structure organically - the assignment required a UML diagram before any code, and having that up front made dividing work between two people much cleaner than it would have been otherwise.
+## Results
+
+The game worked, including the debug mode the assignment required, which shows the full map of the ship and updates it with every action. The Alien also moved toward the player every turn. The problem is that the spec said the monster wasn't supposed to move, and both of us missed that when we read it.
+
+## What Could Be Improved
+
+The moving Alien was the most fun part to build, and it was against the rules. I'd read the spec more carefully before building anything, and hold the cool ideas up against it before committing to them. 
