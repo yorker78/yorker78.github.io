@@ -12,6 +12,8 @@ linkURL: ''
 draft: true
 ---
 
+A speech therapy browser game built for a startup sponsor by a team of five. I designed the architecture and handled all of the deployment, a Kubernetes cluster on my own home server that deployed every merge to our development branch automatically.
+
 ## Project Overview
 
 Hello, Audrey! is a browser game meant to make speech therapy something kids want to do rather than something they have to do, letting them practice their speech exercises at home, at their own pace, instead of only during appointments. As someone who did speech therapy as a kid, I would have loved something like it. It was our senior design project for a startup sponsor, built by a team of five over two semesters, and I was the only software engineering student on a team of computer science students. I ended up as the team's architect and did all of the deployment work.

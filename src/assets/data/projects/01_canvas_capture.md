@@ -1,6 +1,6 @@
 ---
 name: 'Canvas Capture'
-subtitle: 'Academic Report Generator'
+subtitle: 'Canvas Course Reports, Rebuilt as Microservices'
 skills: [Electron, React, React Router, TypeScript, AntD, Vite, Vitest, ESLint, Prettier, Stryker, pnpm, Docker, Prisma, GraphQL, PostgreSQL, GitLab CI, Travis CI]
 context: 'Multi-Class Project'
 timeFrame: '1 Year'
@@ -11,6 +11,8 @@ linkText: 'GitHub'
 linkURL: 'https://github.com/canvas-capture-v2'
 draft: true
 ---
+
+A desktop app that turns a professor's Canvas course data into reports, used by a few MSOE professors. I was the team's DevOps engineer and Canvas API expert, then rebuilt its backend on my own as TypeScript microservices with GraphQL and PostgreSQL.
 
 ## Project Overview
 

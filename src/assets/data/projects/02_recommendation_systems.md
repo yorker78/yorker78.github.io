@@ -12,6 +12,8 @@ linkURL: 'https://github.com/yorkwmsoe/recommendation-systems'
 draft: true
 ---
 
+kNN and SVD recommenders built and evaluated on four rating datasets of up to 76 million ratings. Getting kNN to run at that scale meant tracking down a memory problem that reached 360GB on MSOE's supercomputer, which I eventually solved with batching.
+
 ## Project Overview
 
 This was a series of projects for MSOE's Recommendation Systems course, each one building a different kind of traditional recommender, as opposed to the deep learning ones that have taken over recently, and evaluating it on the same four rating datasets: MovieLens, the Netflix Prize, Yahoo! Music R2, and BoardGameGeek. Between them they range from about 160,000 to 470,000 users and from 19 to 76 million ratings. The projects started with non-personalized baselines, moved on to k-nearest neighbors collaborative filtering and then SVD, and were meant to finish with a content-based model for BoardGameGeek.

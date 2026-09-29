@@ -32,7 +32,7 @@ I also built a reviews-per-stay feature, estimating how often a guest leaves a r
 
 ![](../assets/img/rfr_diagram.png)
 
-None of my features moved the needle much. Against the linear regression baseline, which had an R² of 0.410, polar coordinates from the city's center actually made it slightly worse at 0.405, the borough-center version was slightly better at 0.415, and reviews per stay barely changed anything. The team's final model did a lot better, going from a mean absolute percentage error of about 63% down to 31% and an R² of 0.54, but most of that came from my teammates' work: switching to a tuned Random Forest and adding NYPD complaint data around each listing. Polar coordinates did look more useful once they were reintroduced alongside the Random Forest.
+The team's final model roughly halved the error of the baseline, going from a mean absolute percentage error of about 63% down to 31% and raising the R² from 0.41 to 0.54. Most of that came from my teammates' work, switching to a tuned Random Forest and adding NYPD complaint data around each listing. My own features added much less. Against the linear regression baseline, which had an R² of 0.410, polar coordinates from the city's center actually made it slightly worse at 0.405, the borough-center version was slightly better at 0.415, and reviews per stay barely changed anything. Polar coordinates did look more useful once they were reintroduced alongside the Random Forest.
 
 ## What Could Be Improved
 

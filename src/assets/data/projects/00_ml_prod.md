@@ -1,6 +1,6 @@
 ---
 name: 'Home Price ML Pipeline'
-subtitle: 'End-to-End ML Production System'
+subtitle: 'Self-Retraining Price Model with Drift Tracking'
 skills: [Python, Scikit-Learn, Docker, PostgreSQL, Flask, Jupyter Notebook]
 context: 'Class Project'
 timeFrame: '11 Weeks'
@@ -11,6 +11,8 @@ linkText: 'GitHub'
 linkURL: ''
 draft: true
 ---
+
+A home price prediction system that retrains itself on new data, built as a set of Docker services around PostgreSQL. When the simulated market shifted, the original model's error rose from about 3.7% to 4.3%, while the retrained model held steady near 4%.
 
 ## Project Overview
 

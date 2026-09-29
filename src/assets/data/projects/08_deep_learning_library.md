@@ -28,13 +28,13 @@ The point of the labs was to understand what autograd is doing by doing it yours
 
 I derived each layer's gradients by hand on paper first, then wrote the unit tests from those same derivations, which is why most of the tests use a single sample and small, easy numbers I could work out myself. The library stores samples as columns rather than rows, so every sum and mean has to run along the right axis, and the assignment combined softmax with cross-entropy into one layer, since their derivatives are much simpler together than apart.
 
-The rotation lab worked. The network's two weight matrices multiplied out to within a few thousandths of the actual rotation matrix. I tried to push it further by tuning hyperparameters, but the only thing that consistently helped was widening the hidden layer, which also scaled the result by 2, so I trained for many more epochs instead.
-
 ## Results
 
 ![](../assets/img/softmax.png)
 
-The image classifier didn't work. On CIFAR-10, the loss started around 5×10¹⁹ and the accuracy sat at exactly 100% for both training and testing across all 1,000 epochs, which isn't something a real model does. I already knew the softmax layer's forward pass was summing across the batch instead of across the classes when I turned it in, and I told my professor at the time. After the class was over, I went back through it with Claude, and it turned out the backward pass was wrong too. It used the raw inputs where it should have used the softmax probabilities, and my tests passed anyway because they came from the same hand derivation as the code. Both are fixed now, with the gradients checked against PyTorch's autograd.
+The library worked on the rotation lab. The network's two weight matrices multiplied out to within a few thousandths of the actual rotation matrix. I tried to push it further by tuning hyperparameters, but the only thing that consistently helped was widening the hidden layer, which also scaled the result by 2, so I trained for many more epochs instead.
+
+The image classifier was a different story. On CIFAR-10, the loss started around 5×10¹⁹ and the accuracy sat at exactly 100% for both training and testing across all 1,000 epochs, which isn't something a real model does. I already knew the softmax layer's forward pass was summing across the batch instead of across the classes when I turned it in, and I told my professor at the time. After the class was over, I went back through it with Claude, and it turned out the backward pass was wrong too. It used the raw inputs where it should have used the softmax probabilities, and my tests passed anyway because they came from the same hand derivation as the code. Both are fixed now, with the gradients checked against PyTorch's autograd.
 
 ## What Could Be Improved
 
