@@ -19,22 +19,25 @@ const AboutMe = () => {
                             of Science in Software Engineering (December 2025)
                             and a Master's of Science in Machine Learning
                             (August 2026), both from the{' '}
-                            <a className='link'>
+                            <a
+                                className='link'
+                                target='_blank'
+                                href='https://www.msoe.edu/'>
                                 Milwaukee School of Engineering
                                 <i className='tiny'>open_in_new</i>
                             </a>
-                            .{' '}Before I returned to academia to finish my B.S. from
-                            before covid, I worked full time developing full
-                            stack systems which I've now paired with a focus on
-                            Machine Learning through obtaining an M.S., meaning
-                            developing both the model and the infrastructure
-                            putting it into production. I'm looking for roles
-                            where I can continue that combination, a role where
-                            the engineer is both building and shipping the ML
-                            system end-to-end. Take a look at the projects I've
-                            built, the places I've worked, or my resume for the
-                            details, and reach out if you think I'd be the right
-                            fit for you!
+                            . Before I returned to academia to finish my B.S.
+                            from before covid, I worked full time developing
+                            full stack systems which I've now paired with a
+                            focus on Machine Learning through obtaining an M.S.,
+                            meaning developing both the model and the
+                            infrastructure putting it into production. I'm
+                            looking for roles where I can continue that
+                            combination, a role where the engineer is both
+                            building and shipping the ML system end-to-end. Take
+                            a look at the projects I've built, the places I've
+                            worked, or my resume for the details, and reach out
+                            if you think I'd be the right fit for you!
                         </p>
                         <button className='button' data-ui='#contact-form'>
                             GET IN TOUCH

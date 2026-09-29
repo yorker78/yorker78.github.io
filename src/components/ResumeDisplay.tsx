@@ -181,7 +181,7 @@ class ResumeDisplay extends Component {
                 <div className='s5 m6 l6 right-align'>
                     <a
                         className='button'
-                        href='/assets/resume.pdf'
+                        href='/assets/pdf/resume.pdf'
                         download='BillyYorkResume.pdf'>
                         Download<i>download</i>
                     </a>

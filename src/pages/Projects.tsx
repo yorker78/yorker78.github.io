@@ -43,6 +43,11 @@ const Projects = (props: ProjectProps) => {
     const className = active ? 'page active' : 'page'
 
     const filterProjects = () => {
+        // back to the grid, or an open card that doesn't match the new filter
+        // leaves the page blank
+        projects.forEach((project) => {
+            project.active = undefined
+        })
         setActiveProjects(
             projects.filter((project) => {
                 let filtered = false

@@ -7,7 +7,7 @@
         "nuke": "rm -rf node_modules && rm -rf package-lock.json && npm cache clean --force && npm install",
         "dev": "vite",
         "format": "prettier --check src/*",
-        "lint": "eslint --max-warnings=0 --config eslint.config.js --no-warn-ignored src/*",
+        "lint": "eslint --max-warnings=0 --config eslint.config.js src",
         "test": "vitest",
         "build": "tsc -b && vite build",
         "preview": "vite preview",

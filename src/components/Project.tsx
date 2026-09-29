@@ -38,7 +38,9 @@ const Project = (props: ProjectProps) => {
                 }}>
                 <article className='border round'>
                     <div className='row'>
-                        <img className='circle large' src={project.img} />
+                        {project.img && (
+                            <img className='circle large' src={project.img} />
+                        )}
                         <div className='s4 m4 l4'>
                             <h5>{project.name}</h5>
                             <p>{project.subtitle}</p>
@@ -67,19 +69,21 @@ const Project = (props: ProjectProps) => {
                             )
                         })}
                     </ul>
-                    <div className='s1 m1 l1'>
-                        <a
-                            className='button'
-                            target='_blank'
-                            href={project.linkURL}
-                            style={{ zIndex: '7' }}
-                            onClick={(e) => {
-                                e.stopPropagation()
-                            }}>
-                            {project.linkText}
-                            <i className='right'>open_in_new</i>
-                        </a>
-                    </div>
+                    {project.linkURL && (
+                        <div className='s1 m1 l1'>
+                            <a
+                                className='button'
+                                target='_blank'
+                                href={project.linkURL}
+                                style={{ zIndex: '7' }}
+                                onClick={(e) => {
+                                    e.stopPropagation()
+                                }}>
+                                {project.linkText}
+                                <i className='right'>open_in_new</i>
+                            </a>
+                        </div>
+                    )}
                 </article>
             </div>
         )
@@ -100,12 +104,14 @@ const Project = (props: ProjectProps) => {
                                     </i>
                                 </div>
                                 <div className='s11'>
-                                    <aside className='left padding'>
-                                        <img
-                                            className='circle extra'
-                                            src={project.img}
-                                        />
-                                    </aside>
+                                    {project.img && (
+                                        <aside className='left padding'>
+                                            <img
+                                                className='circle extra'
+                                                src={project.img}
+                                            />
+                                        </aside>
+                                    )}
                                     <h2>{project.name}</h2>
                                     <p>{project.subtitle}</p>
                                 </div>
@@ -114,38 +120,40 @@ const Project = (props: ProjectProps) => {
                         <div className='l1'></div>
                         <div className='s12 m5 l4 no-line right'>
                             <table>
-                                <tr>
-                                    <td className='right-align'>
-                                        <strong>Context:</strong>
-                                    </td>
-                                    <td className='left-align'>
-                                        {project.context}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td className='right-align'>
-                                        <strong>Time Frame:</strong>
-                                    </td>
-                                    <td className='left-align'>
-                                        {project.timeFrame}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td className='right-align'>
-                                        <strong>Team Size:</strong>
-                                    </td>
-                                    <td className='left-align'>
-                                        {project.teamSize}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td className='right-align'>
-                                        <strong>My Role:</strong>
-                                    </td>
-                                    <td className='left-align'>
-                                        {project.role}
-                                    </td>
-                                </tr>
+                                <tbody>
+                                    <tr>
+                                        <td className='right-align'>
+                                            <strong>Context:</strong>
+                                        </td>
+                                        <td className='left-align'>
+                                            {project.context}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td className='right-align'>
+                                            <strong>Time Frame:</strong>
+                                        </td>
+                                        <td className='left-align'>
+                                            {project.timeFrame}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td className='right-align'>
+                                            <strong>Team Size:</strong>
+                                        </td>
+                                        <td className='left-align'>
+                                            {project.teamSize}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td className='right-align'>
+                                            <strong>My Role:</strong>
+                                        </td>
+                                        <td className='left-align'>
+                                            {project.role}
+                                        </td>
+                                    </tr>
+                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -184,17 +192,19 @@ const Project = (props: ProjectProps) => {
                             )
                         })}
                     </ul>
-                    <a
-                        className='button'
-                        target='_blank'
-                        href={project.linkURL}
-                        style={{ zIndex: '7' }}
-                        onClick={(e) => {
-                            e.stopPropagation()
-                        }}>
-                        {project.linkText}
-                        <i className='right'>open_in_new</i>
-                    </a>
+                    {project.linkURL && (
+                        <a
+                            className='button'
+                            target='_blank'
+                            href={project.linkURL}
+                            style={{ zIndex: '7' }}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                            }}>
+                            {project.linkText}
+                            <i className='right'>open_in_new</i>
+                        </a>
+                    )}
                 </article>
             </div>
         )
