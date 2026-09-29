@@ -1,0 +1,38 @@
+<!--
+    The link-preview image (public/assets/img/og-image.jpg) that LinkedIn,
+    Slack, and texts show when someone shares the site. To change it, edit
+    this page, then from the repo root run:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+        --hide-scrollbars --window-size=1200,630 --screenshot=og.png \
+        "file://$PWD/design/og-card.html"
+    sips -s format jpeg -s formatOptions 85 og.png --out public/assets/img/og-image.jpg
+    rm og.png
+-->
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; }
+  .card {
+    width: 1200px; height: 630px; display: flex; overflow: hidden;
+    background: #0a2011; color: #fffef6;
+  }
+  .photo { width: 520px; height: 630px; flex: none; object-fit: cover; object-position: 50% 30%; }
+  .text {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding: 0 60px; border-left: 10px solid #007A33;
+  }
+  .badge { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 36px; }
+  h1 { font: 400 92px/1 Didot, "Bodoni 72", serif; margin: 0 0 28px; letter-spacing: 1px; }
+  .tagline { font: 500 30px/1.35 system-ui, -apple-system, sans-serif; margin: 0 0 44px; color: #f0ece0; }
+  .url { font: 600 28px/1 system-ui, -apple-system, sans-serif; color: #ddb8ff; letter-spacing: .5px; }
+</style>
+<div class="card">
+  <img class="photo" src="../public/assets/img/billy.jpg" alt="">
+  <div class="text">
+    <img class="badge" src="../public/favicon-192.png" alt="">
+    <h1>Billy York</h1>
+    <p class="tagline">Software Engineer<br>Machine Learning · Full-Stack · DevOps</p>
+    <div class="url">billyyork.com</div>
+  </div>
+</div>
