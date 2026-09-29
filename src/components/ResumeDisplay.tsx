@@ -20,7 +20,12 @@ declare global {
     }
 }
 
-const ADOBE_CLIENT_ID = 'a36b76507eb34773a2b006fda7862d78'
+// Adobe ties each client ID to one domain. These are public by design (the
+// browser needs them) and only work on the domain they were issued for.
+const ADOBE_CLIENT_ID =
+    window.location.hostname === 'localhost'
+        ? 'a36b76507eb34773a2b006fda7862d78'
+        : 'ab5c14ac89e24fe4b5aa7bc1141deca5'
 const RESUME_URL = '/assets/pdf/resume.pdf'
 const VIEWER_DIV = 'adobe-dc-view'
 
