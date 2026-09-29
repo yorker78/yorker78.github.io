@@ -32,6 +32,26 @@ article.extra-large {
     color: inherit;
 }
 
+/* A section's image keeps its own shape rather than being cropped to a
+   square, floats beside the text on wider screens, and takes the full width
+   on a phone, where a floated chart would be too small to read. */
+.section-image {
+    inline-size: min(20rem, 40%);
+}
+
+.section-image img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+
+@media (max-width: 600px) {
+    aside.section-image {
+        float: none;
+        inline-size: 100%;
+    }
+}
+
 /* keeps a section's floated image from spilling into the next section */
 .project-section {
     display: flow-root;

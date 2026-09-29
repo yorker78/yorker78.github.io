@@ -74,12 +74,8 @@ const Prose = (props: ProseProps) => {
                     return (
                         <aside
                             key={index}
-                            className={`${props.imageSide ?? 'right'} small-width small-height padding`}>
-                            <img
-                                className='responsive'
-                                src={image[2]}
-                                alt={image[1]}
-                            />
+                            className={`${props.imageSide ?? 'right'} section-image padding`}>
+                            <img src={image[2]} alt={image[1]} />
                         </aside>
                     )
                 }

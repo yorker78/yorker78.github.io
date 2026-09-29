@@ -30,7 +30,7 @@ I derived each layer's gradients by hand on paper first, then wrote the unit tes
 
 ## Results
 
-![](/assets/img/softmax.png)
+![Softmax probabilities for three classes, A, B, and C, as A's logit rises from -6 to 6, with B's logit fixed at 1 and C's at 0. A's probability climbs in an S-curve toward 1 while B's and C's fall toward 0, and the three always sum to 1](/assets/img/softmax.svg)
 
 The library worked on the rotation lab. The network's two weight matrices multiplied out to within a few thousandths of the actual rotation matrix. I tried to push it further by tuning hyperparameters, but the only thing that consistently helped was widening the hidden layer, which also scaled the result by 2, so I trained for many more epochs instead.
 
