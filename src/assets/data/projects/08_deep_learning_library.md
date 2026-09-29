@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '8 Weeks'
 teamSize: 'Solo Project'
 role: 'ML Engineer'
-thumbnail: '../assets/img/pytorch.svg'
+thumbnail: '/assets/img/pytorch.svg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/nn-lib'
 draft: true
@@ -14,7 +14,7 @@ draft: true
 
 ## Project Overview
 
-![](../assets/img/deeplearning.jpg)
+![](/assets/img/deeplearning.jpg)
 
 This is a small neural network library I built over a series of labs in MSOE's Deep Learning course, which was my first real experience with neural networks and with PyTorch. It runs on PyTorch tensors but doesn't use autograd or any of PyTorch's layers. Every layer, including linear, ReLU, MSE loss, L2 regularization, and a combined softmax and cross-entropy loss, implements its own forward and backward pass, and a network class chains them together and trains them with stochastic gradient descent.
 
@@ -24,13 +24,13 @@ The point of the labs was to understand what autograd is doing by doing it yours
 
 ## Process & Solution
 
-![](../assets/img/backprop.png)
+![](/assets/img/backprop.png)
 
 I derived each layer's gradients by hand on paper first, then wrote the unit tests from those same derivations, which is why most of the tests use a single sample and small, easy numbers I could work out myself. The library stores samples as columns rather than rows, so every sum and mean has to run along the right axis, and the assignment combined softmax with cross-entropy into one layer, since their derivatives are much simpler together than apart.
 
 ## Results
 
-![](../assets/img/softmax.png)
+![](/assets/img/softmax.png)
 
 The library worked on the rotation lab. The network's two weight matrices multiplied out to within a few thousandths of the actual rotation matrix. I tried to push it further by tuning hyperparameters, but the only thing that consistently helped was widening the hidden layer, which also scaled the result by 2, so I trained for many more epochs instead.
 

@@ -6,7 +6,7 @@ context: 'Multi-Class Project'
 timeFrame: '1 Year'
 teamSize: '4 People'
 role: 'DevOps Engineer & Backend Developer'
-thumbnail: '../assets/img/canvascapture.png'
+thumbnail: '/assets/img/canvascapture.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/canvas-capture'
 draft: true

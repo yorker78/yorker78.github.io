@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '14 Weeks'
 teamSize: '4 People'
 role: 'Requirements Engineer & Developer'
-thumbnail: '../assets/img/nutrition.jpg'
+thumbnail: '/assets/img/nutrition.jpg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/fill-my-fridge'
 draft: true

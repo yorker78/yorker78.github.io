@@ -5,7 +5,7 @@
         "subtitle": "API Integration with Google & Alexa",
         "linkURL": "https://www.adt.com/",
         "linkText": "ADT",
-        "img": "../assets/img/adt.png",
+        "img": "/assets/img/adt.png",
         "skills": [
             {
                 "name": "Java",
@@ -36,7 +36,7 @@
         "subtitle": "API Development & New Product Creation",
         "linkURL": "https://www.equifax.com/",
         "linkText": "Equifax",
-        "img": "../assets/img/oneview.png",
+        "img": "/assets/img/oneview.png",
         "skills": [
             {
                 "name": "Java",
@@ -67,7 +67,7 @@
         "subtitle": "FinTech Microservice Development",
         "linkURL": "https://www.enova.com/",
         "linkText": "Enova",
-        "img": "../assets/img/enova.png",
+        "img": "/assets/img/enova.png",
         "skills": [
             {
                 "name": "Ruby",
@@ -98,7 +98,7 @@
         "subtitle": "Creating Better Quality Assurance Tools",
         "linkURL": "https://www.genesys.com/",
         "linkText": "Genesys",
-        "img": "../assets/img/intint.png",
+        "img": "/assets/img/intint.png",
         "skills": [
             {
                 "name": "Java",
@@ -125,7 +125,7 @@
         "subtitle": "Smart Farming Computer Vision Project",
         "linkURL": "https://www.rhventures.org/",
         "linkText": "RH Ventures",
-        "img": "../assets/img/rhit.png",
+        "img": "/assets/img/rhit.png",
         "skills": [
             {
                 "name": "C++",

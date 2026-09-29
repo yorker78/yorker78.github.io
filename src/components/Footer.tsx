@@ -22,7 +22,7 @@ const Footer = (props: FooterProps) => {
                             href='https://msoe.joinhandshake.com/stu/users/55266622'>
                             <i className='tiny'>
                                 <img
-                                    src={`../assets/img/handshake-${iconTheme}.png`}
+                                    src={`/assets/img/handshake-${iconTheme}.png`}
                                 />
                             </i>
                         </a>
@@ -35,7 +35,7 @@ const Footer = (props: FooterProps) => {
                             href='https://www.linkedin.com/in/billy-york/'>
                             <i className='tiny'>
                                 <img
-                                    src={`../assets/img/linkedin-${iconTheme}.png`}
+                                    src={`/assets/img/linkedin-${iconTheme}.png`}
                                 />
                             </i>
                         </a>
@@ -46,7 +46,7 @@ const Footer = (props: FooterProps) => {
                         <a target='_blank' href='https://github.com/yorker78'>
                             <i className='tiny'>
                                 <img
-                                    src={`./assets/img/github-${iconTheme}.png`}
+                                    src={`/assets/img/github-${iconTheme}.png`}
                                 />
                             </i>
                         </a>

@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '11 Weeks'
 teamSize: 'Solo Project'
 role: 'ML Engineer'
-thumbnail: '../assets/img/mlops.png'
+thumbnail: '/assets/img/mlops.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/home-price-ml-pipeline'
 draft: true
@@ -16,7 +16,7 @@ A home price prediction system that retrains itself on new data, built as a set 
 
 ## Project Overview
 
-![](../assets/img/pipeline.png)
+![](/assets/img/pipeline.png)
 
 This is a home sale price prediction system I built one piece at a time across seven projects in MSOE's Machine Learning Production Systems course over the summer. My professor provided a simulator that writes synthetic home sale events, based on the King County house sales dataset, into PostgreSQL. Everything downstream of it was mine: a scheduled job that validates and cleans the raw events and joins in population and school data, the model itself, a prediction service, an evaluation job that scores predictions against the actual sale prices, and a training job that retrains the model on new data and stores it in the database. It all ran as Docker containers on a single VM behind the school's firewall.
 
@@ -34,12 +34,12 @@ The most interesting design problem came after the training job was done. Once t
 
 ## Results
 
-![MAPE by day for the first and retrained models, with the first model jumping from about 3.7% to 4.3% in mid-July while the retrained model stays near 4%](../assets/img/mlprod_graph.png)
+![MAPE by day for the first and retrained models, with the first model jumping from about 3.7% to 4.3% in mid-July while the retrained model stays near 4%](/assets/img/mlprod_graph.png)
 
 The first model's MAPE held around 3.6 to 3.8% until the economic conditions shifted in mid-July, then it jumped to around 4.2 to 4.4% and stayed there. The retrained model, evaluated across the same events, stayed around 4% the whole time, a little worse than the original before the shift and noticeably better after it. On the last day both were climbing, which I'm not sure what to make of, but my best guess is it was only a partial day of data from the simulator. It's not a dramatic gap, but it's the thing the course was built around: models don't stay accurate over time and need to be retrained on fresh data as the real-world behavior changes.
 
 ## What Could Be Improved
 
-![](../assets/img/batch_v_stream_3.png)
+![](/assets/img/batch_v_stream.png)
 
 The deployment is the weakest part. This course was the direct follow-up to Microservices and Cloud Computing, where we'd deployed to Kubernetes on Cloud Infrastructure, so going back to plain Docker on one VM, with database credentials passed in as environment variables, felt like a step down. Moving it to Kubernetes with real secrets management would be the first thing I'd change. The "dynamic" prediction service also only loads the newest model when it starts, so the only way to put a new model into use is to restart its container, and a scheduled job to pull the latest model each day would fix that. I'd like to have explored streaming as well. Scheduled batch jobs were the right call for getting a working system out the door, and streaming would have been overkill for this project, but it's the part of the course I wish we'd had time to go deeper on.

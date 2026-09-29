@@ -1,5 +1,4 @@
 import { useSubmit } from '@formspree/react'
-import 'beercss'
 
 type FormInputs = {
     name: string

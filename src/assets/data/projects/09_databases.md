@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '1 Month'
 teamSize: 'Solo Project'
 role: 'Developer'
-thumbnail: '../assets/img/databases.jpg'
+thumbnail: '/assets/img/databases.jpg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/mysql-mongodb'
 ---
@@ -21,7 +21,7 @@ The MySQL portion felt incredibly easy, and it's mostly supposed to be simple, s
 
 ## Process & Solution
 
-![](../assets/img/mysql.png)
+![](/assets/img/mysql.png)
 
 MongoDB was the real challenge. The project instructions were a little out of date, giving tips for MongoDB's Map/Reduce framework, which had since been deprecated in favor of its Aggregation Pipeline. For the data model, each person kept a list of their acting and directing credits, and I added a genres collection holding the movies in each genre, which made the pipeline much more useful. My first working solution took more than five minutes per query. Some optimization got that down to about 15 seconds, and I was stuck there for a while until I found good documentation for using the pipeline from Java, since most of what I could find favored JavaScript.
 
@@ -29,7 +29,7 @@ The two functions that made it work were `match()`, a simple filter, and `lookup
 
 ## Results
 
-![](../assets/img/mongodb.png)
+![](/assets/img/mongodb.png)
 
 My solution showed the expected results. It's possible to get both databases to be efficient, with every MongoDB query finishing in under half a second, but the SQL solution will be much faster until the dataset requires horizontal scaling. We weren't working with a dataset that large, so SQL was the clear winner, with simpler queries finishing in under a hundredth of a second. The Aggregation Pipeline was easily the most interesting part of the project for me, and I was surprised at how much faster the database worked once I was using it, though part of me still wonders if a less obtuse API could achieve most of the same functionality without creating a whole DSL.
 

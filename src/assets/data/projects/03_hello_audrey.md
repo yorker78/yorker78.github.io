@@ -6,7 +6,7 @@ context: 'Senior Design Project'
 timeFrame: '1 Year'
 teamSize: '5 People'
 role: 'Architect & DevOps Engineer'
-thumbnail: '../assets/img/trt.svg'
+thumbnail: '/assets/img/trt.svg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/hello-audrey'
 draft: true

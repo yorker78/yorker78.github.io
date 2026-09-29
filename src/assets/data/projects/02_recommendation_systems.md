@@ -28,13 +28,13 @@ The baselines were the average rating for an item, how many ratings it has as a 
 
 kNN is where most of the semester went. Finding each user's neighbors with scikit-learn was the easy part. Joining those neighbors back to their ratings in the training set produced DataFrames well over 100GB, which crashed the Python kernel and a few times my whole computer, and on Rosie I got up to about 360GB even with a full T4 node reserved to myself. Since it was a memory problem and not a GPU problem, there wasn't much point in trying for time on the DGX nodes either, so I started looking for another way. Part of that was my own implementation, and part of it was Polars' memory allocator, which is configured to hold onto memory so it can reuse it but won't reuse memory it considers fragmented, so it just keeps allocating more. I tried configuring the allocator to release memory immediately, running Polars in subprocesses, using lazy frames with the streaming engine to spill to disk, and restructuring the runs to finish one dataset before starting the next. What actually fixed it was batching, which took me three attempts to get right, because I was batching on the training user's id instead of the query user's. It ended up being the story of my time in that class, even though it had very little to do with recommendation systems.
 
-![R² by number of SVD components for each dataset, with MovieLens peaking near 50, Yahoo! Music still rising at 450, and Netflix Prize and BoardGameGeek falling almost from the start](../assets/img/recsys_svd_r2.png)
+![R² by number of SVD components for each dataset, with MovieLens peaking near 50, Yahoo! Music still rising at 450, and Netflix Prize and BoardGameGeek falling almost from the start](/assets/img/recsys_svd_r2.png)
 
 SVD was much cheaper to compute. I used scikit-learn's truncated SVD with anywhere from 5 to 500 components, and the best number of components varied wildly between datasets: Netflix peaked at 5, while Yahoo! Music was still improving at 450. My best guess at the time was that it comes down to how dense each dataset's user-item matrix is. Netflix is the densest, so reducing it loses more information than the latent features add, while Yahoo! Music is the sparsest and has much less to lose.
 
 ## Results
 
-![kNN R² by number of neighbors for each dataset, rising quickly until about 100 neighbors and flattening out toward 500](../assets/img/recsys_knn_r2.png)
+![kNN R² by number of neighbors for each dataset, rising quickly until about 100 neighbors and flattening out toward 500](/assets/img/recsys_knn_r2.png)
 
 kNN beat every baseline on every dataset, with its best R² between 0.22 and 0.27 at 500 neighbors, though the improvement flattened out around 100. SVD had the best result of anything on MovieLens at 0.287 and did well on Yahoo! Music at 0.242, but kNN beat it on Netflix and BoardGameGeek, and on BoardGameGeek SVD did worse than simply predicting the average rating. It's also limited in what it can offer, since my SVD models only produced about 100 predicted ratings per user.
 

@@ -1,4 +1,3 @@
-import 'beercss'
 const AboutMe = () => {
     return (
         <article className='border round'>
@@ -6,7 +5,7 @@ const AboutMe = () => {
                 <div className='s12 l6'>
                     <img
                         className='max-width auto-height'
-                        src='../assets/img/billy.jpg'
+                        src='/assets/img/billy.jpg'
                     />
                 </div>
                 <div className='s12 l6'>

@@ -6,7 +6,7 @@ context: 'Professional Project'
 timeFrame: '6 Months'
 teamSize: '1 PM & 3 Devs'
 role: 'API & React Developer'
-thumbnail: '../assets/img/oneview.png'
+thumbnail: '/assets/img/oneview.png'
 linkText: 'Equifax'
 linkURL: 'https://www.equifax.com/business/product/oneview/'
 ---
@@ -21,7 +21,7 @@ We were tasked with making a "Customizable Consumer Credit Report", letting the 
 
 ## Process & Solution
 
-![](../assets/img/oneview_learned.jpg)
+![](/assets/img/oneview_learned.jpg)
 
 We started by working on three separate parts. The other backend developer started the API the front end would use, the front-end developer started the drag-and-drop framework so that by the time we finished the backend we could contribute by implementing individual modules for the report, and I worked on a translation layer for the data coming from the mainframe. The mainframe team uploaded their output files to a GCP bucket, and my layer pulled them in whenever it restarted or every 24 hours and translated them into the data models the rest of OneView used. With those initial parts completed, everyone on the team moved on to finishing the modules.
 
@@ -29,12 +29,12 @@ The final piece was the printable PDF. A teammate came up with the idea of a new
 
 ## Results
 
-![](../assets/img/oneview_analysis.png)
+![](/assets/img/oneview_analysis.png)
 
 We had a small team that formed and stormed fairly quickly and moved on to performing for the majority of the project's run time. We were able to push multiple builds per day, essentially getting work out as soon as we'd QA'd each other's changes, so it could be integrated with the cloud platform and that team could start running full integration simulations and usability tests sooner. OneView is still the project I'm proudest of, because it's the one where I can point at a real product and say "I did that", rather than a string of smaller tasks like upgrading Java versions or fixing a specific bug. Once the product was complete, I stayed on to hand the codebase over to the team taking it over.
 
 ## What Could Be Improved
 
-![](../assets/img/oneview_improvement.png)
+![](/assets/img/oneview_improvement.png)
 
 The original front-end developer left midway through for a better offer elsewhere, and we needed to bring in someone new. Getting them up to speed while I was still learning React myself was a challenge. That experience led me to try to understand more than just the immediate codebase I'm working in, and to document what I do so that the knowledge isn't only in my head. It paid off when it came time to train the team taking over OneView. Before this project I'd only done minimal enterprise-level API work in Java, and my front-end experience was patchy, since I'd always learned just enough to finish whatever I was working on, so I decided to dedicate myself to learning React properly for the rest of the project and beyond.

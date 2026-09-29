@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '3 Weeks'
 teamSize: '2 People'
 role: 'Character & Controller Developer'
-thumbnail: '../assets/img/xeno.png'
+thumbnail: '/assets/img/xeno.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/hunt-the-xenomorph'
 draft: true
@@ -32,4 +32,4 @@ The game worked, including the debug mode the assignment required, which shows t
 
 ## What Could Be Improved
 
-The moving Alien was the most fun part to build, and it was against the rules. I'd read the spec more carefully before building anything, and hold the cool ideas up against it before committing to them. 
+The moving Alien was the most fun part to build, and it was against the rules. I'd read the spec more carefully before building anything, and hold the cool ideas up against it before committing to them.

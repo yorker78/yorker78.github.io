@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '2 Weeks'
 teamSize: 'Solo Project'
 role: 'ML Engineer'
-thumbnail: '../assets/img/af_thumb.png'
+thumbnail: '/assets/img/af_thumb.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/af-detection'
 draft: true
@@ -18,7 +18,7 @@ This was the fourth mini project for MSOE's Applied Machine Learning course, cla
 
 ## Problem Statement
 
-![Example 9-second ECG traces for each of the four classes: normal, atrial fibrillation, other rhythm, and noisy](../assets/img/af_ecg_classes.png)
+![Example 9-second ECG traces for each of the four classes: normal, atrial fibrillation, other rhythm, and noisy](/assets/img/af_ecg_classes.png)
 
 The data is messy in two ways. The recordings range from about 9 to 60 seconds, and the classes are badly imbalanced: of 8,528 recordings, almost 60% are normal and less than 12% are atrial fibrillation, which is the class that actually matters. That imbalance is what makes accuracy misleading here, since a model that predicts "normal" for everything scores about 59% while never catching a single case of AF.
 

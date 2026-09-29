@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '6 Weeks'
 teamSize: 'Solo Project'
 role: 'Developer'
-thumbnail: '../assets/img/btree.png'
+thumbnail: '/assets/img/btree.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/on-disk-b-tree'
 draft: true
@@ -32,13 +32,13 @@ My roommate, an embedded engineer, found most of my C++ issues almost immediatel
 
 ## Results
 
-![](../assets/img/btree-analysis.png)
+![](/assets/img/btree-analysis.png)
 
 The benchmark harness runs random reads and writes with unique keys at sizes from 100 up to 1,000,000, and I did a full system restart between the write and read passes of each trial so the disk cache couldn't make the reads look better than they really were. As the data grew, reads pulled further ahead of writes, and at a million operations on 4KB pages the most common write took about three times as long as the most common read. Between page sizes, 16KB writes were faster on average but less consistent, while 4KB writes almost always stayed under 0.2ms. Reads were clearer, with 4KB consistently faster. My best explanation is that on a machine with 16KB pages, reading one 4KB node pulls the next three nodes in the file into the cache without being asked.
 
 ## What Could Be Improved
 
-![](../assets/img/c++.svg)
+![](/assets/img/c++.svg)
 
 My C++ was a lot rustier than I expected. I'd taken MSOE's object-oriented C++ course a year or two before, but going back to my notes from it didn't help much, and most of my trouble came down to pointers. Odd node widths like 31 kept causing off-by-one errors, and rather than track them down I forced the width to always be even, which wastes some space in every page. The tree also isn't crash safe. Splitting a node takes four separate writes, for the parent, the child, the new node, and the header, so a crash partway through could leave the file corrupted. A GraphViz render would probably show the damage, but there's nothing in place to recover from it.
 

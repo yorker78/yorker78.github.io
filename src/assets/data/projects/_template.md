@@ -6,7 +6,7 @@ context: 'Class Project'
 timeFrame: '12 Weeks'
 teamSize: 'Solo Project'
 role: 'Your Role'
-thumbnail: '../assets/img/placeholder.png'
+thumbnail: '/assets/img/placeholder.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/example'
 draft: true
@@ -26,7 +26,7 @@ above the first section.
 Plain paragraphs, separated by a blank line. Supports **bold**, *italic*,
 `inline code`, and [links](https://example.com).
 
-![Alt text](../assets/img/example.png)
+![Alt text](/assets/img/example.png)
 
 A paragraph that is only an image, like the one above, floats beside the
 section text. Sides alternate from section to section.
