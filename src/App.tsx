@@ -13,9 +13,9 @@ import { useRoute, type Route } from './utils/route'
 
 const PAGE_TITLES = {
     about: 'Billy York',
-    projects: 'Projects · Billy York',
-    work: 'Work Experience · Billy York',
-    resume: 'Resume · Billy York',
+    projects: 'Projects | Billy York',
+    work: 'Work Experience | Billy York',
+    resume: 'Resume | Billy York',
 }
 
 const titleFor = (route: Route): string => {
@@ -25,7 +25,7 @@ const titleFor = (route: Route): string => {
             : route.page === 'work'
               ? jobs.find((job) => job.slug === route.slug)?.title
               : undefined
-    return name ? `${name} · Billy York` : PAGE_TITLES[route.page]
+    return name ? `${name} | Billy York` : PAGE_TITLES[route.page]
 }
 
 function App() {
