@@ -29,7 +29,8 @@
     },
     {
         "name": "Expo Router",
-        "className": "devicon-expo-original"
+        "className": "devicon-expo-original",
+        "darkInvert": true
     },
     {
         "name": "Tailwind",
@@ -41,11 +42,13 @@
     },
     {
         "name": "Node Express",
-        "className": "devicon-express-original"
+        "className": "devicon-express-original",
+        "darkInvert": true
     },
     {
         "name": "Prisma",
-        "className": "devicon-prisma-original"
+        "className": "devicon-prisma-original",
+        "darkInvert": true
     },
     {
         "name": "Phaser",
@@ -113,7 +116,8 @@
     },
     {
         "name": "Flask",
-        "className": "devicon-flask-original"
+        "className": "devicon-flask-original",
+        "darkInvert": true
     },
     {
         "name": "PyTest",
@@ -125,11 +129,13 @@
     },
     {
         "name": "Pandas",
-        "className": "devicon-pandas-plain"
+        "className": "devicon-pandas-plain",
+        "darkInvert": true
     },
     {
         "name": "Polars",
-        "className": "ndevicon-polars-plain"
+        "className": "ndevicon-polars-plain",
+        "darkInvert": true
     },
     {
         "name": "Scikit-Learn",
@@ -145,7 +151,8 @@
     },
     {
         "name": "MatPlotLib",
-        "className": "devicon-matplotlib-plain"
+        "className": "devicon-matplotlib-plain",
+        "darkInvert": true
     },
     {
         "name": "Jupyter Notebook",
@@ -157,7 +164,8 @@
     },
     {
         "name": "Black",
-        "className": "ndevicon-black-plain"
+        "className": "ndevicon-black-plain",
+        "darkInvert": true
     },
     {
         "name": "PostgreSQL",
@@ -165,7 +173,8 @@
     },
     {
         "name": "MySQL",
-        "className": "devicon-mysql-original"
+        "className": "devicon-mysql-original",
+        "darkInvert": true
     },
     {
         "name": "SQLite",
@@ -181,7 +190,8 @@
     },
     {
         "name": "C++",
-        "className": "devicon-cplusplus-plain"
+        "className": "devicon-cplusplus-plain",
+        "darkInvert": true
     },
     {
         "name": "CMake",
@@ -221,15 +231,18 @@
     },
     {
         "name": "Travis CI",
-        "className": "devicon-travis-plain"
+        "className": "devicon-travis-plain",
+        "darkInvert": true
     },
     {
         "name": "Debian-like Linux",
-        "className": "devicon-debian-plain"
+        "className": "devicon-debian-plain",
+        "darkInvert": true
     },
     {
         "name": "TailScale",
-        "className": "ndevicon-tailscale-original"
+        "className": "ndevicon-tailscale-original",
+        "darkInvert": true
     },
     {
         "name": "Postman",

@@ -1,4 +1,5 @@
 import type { SkillData } from '../pages/Projects'
+import { skillIconClass } from '../utils/skillIcon'
 
 interface SkillFilterProps {
     skillData: readonly SkillData[]
@@ -28,7 +29,7 @@ const SkillFilter = (props: SkillFilterProps) => {
                     const buttonClass = skill.active
                         ? 'chip round fill tiny-margin'
                         : 'chip round tiny-margin'
-                    const iconClass = `${skill.className} colored`
+                    const iconClass = skillIconClass(skill.className)
                     return (
                         <button
                             key={`filter-${skill.name}-${index}`}

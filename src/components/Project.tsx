@@ -1,5 +1,6 @@
 import Prose from './Prose'
 import type { ProjectData, SkillData } from '../pages/Projects'
+import { skillIconClass } from '../utils/skillIcon'
 
 interface ProjectProps {
     project: ProjectData
@@ -32,7 +33,7 @@ const Project = (props: ProjectProps) => {
     if (project.active === undefined || project.active === 0) {
         return (
             <div
-                className='s12 m12 l6 round wave'
+                className='s12 m12 l6 round wave card-cell'
                 onClick={() => {
                     handleSelectProject(project.name)
                 }}>
@@ -54,7 +55,7 @@ const Project = (props: ProjectProps) => {
                             const buttonClass = skillActive
                                 ? 'chip round tiny-margin fill'
                                 : 'chip round tiny-margin'
-                            const iconClass = `${skill.className} colored`
+                            const iconClass = skillIconClass(skill.className)
                             return (
                                 <button
                                     key={`${project.name}-skill-${index}`}
@@ -177,7 +178,7 @@ const Project = (props: ProjectProps) => {
                             const buttonClass = skillActive
                                 ? 'chip round fill tiny-margin'
                                 : 'chip round tiny-margin'
-                            const iconClass = `${skill.className} colored`
+                            const iconClass = skillIconClass(skill.className)
                             return (
                                 <button
                                     key={`${project.name}-skill-${index}`}

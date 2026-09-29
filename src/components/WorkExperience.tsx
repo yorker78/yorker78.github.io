@@ -1,4 +1,5 @@
 import type { WorkData } from '../pages/Work'
+import { skillIconClass } from '../utils/skillIcon'
 
 interface WorkExperienceProps {
     experience: WorkData
@@ -11,7 +12,7 @@ const WorkExperience = (props: WorkExperienceProps) => {
     if (experience.active === undefined || experience.active === 0) {
         return (
             <div
-                className='s12 m12 l6 round wave'
+                className='s12 m12 l6 round wave card-cell'
                 onClick={() => {
                     handleSelectExperience(experience.title)
                 }}>
@@ -30,7 +31,9 @@ const WorkExperience = (props: WorkExperienceProps) => {
                                     key={`${experience.title}-skill-${index}`}
                                     className='chip round tiny-margin'>
                                     <i
-                                        className={`${skill.className} colored`}></i>
+                                        className={skillIconClass(
+                                            skill.className
+                                        )}></i>
                                     <span>{skill.name}</span>
                                 </button>
                             )
@@ -133,7 +136,9 @@ const WorkExperience = (props: WorkExperienceProps) => {
                                     key={`${experience.title}-skill-${index}`}
                                     className='chip round tiny-margin'>
                                     <i
-                                        className={`${skill.className} colored`}></i>
+                                        className={skillIconClass(
+                                            skill.className
+                                        )}></i>
                                     <span>{skill.name}</span>
                                 </button>
                             )

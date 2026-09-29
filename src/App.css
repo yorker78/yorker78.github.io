@@ -2,9 +2,34 @@ article.extra-large {
     block-size: 48rem;
 }
 
+/* the grid stretches both cards in a row to the taller one's height; make the
+   card fill that and keep the link button pinned to the bottom so rows line up
+   no matter how many skills each card lists */
+.card-cell > article {
+    block-size: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-cell > article > :last-child {
+    margin-block-start: auto;
+}
+
 /* keeps a section's floated image from spilling into the next section */
 .project-section {
     display: flow-root;
+}
+
+/* icons flagged darkInvert in skills.json are dark-on-dark in dark mode:
+   invert flips them light, and the hue rotation puts the colors back */
+body.dark i.dark-invert {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Electron's teal is a mid-tone, which inverting leaves just as dim; use the
+   light cyan from Electron's own logo instead */
+body.dark i.devicon-electron-original.colored {
+    color: #9feaf9;
 }
 
 i.ndevicon-phaser-original.colored {
@@ -18,6 +43,24 @@ i.ndevicon-prettier-plain.colored {
     background-image: url('/assets/img/prettier.svg');
     background-color: transparent;
     background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-polars-plain.colored {
+    background-image: url('/assets/img/polars.svg');
+    background-color: transparent;
+    background-size: 100%;
+    /* the logo is twice as wide as it is tall */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-black-plain.colored {
+    background-image: url('/assets/img/black.png');
+    background-color: transparent;
+    background-size: 100%;
+    /* the logo is twice as wide as it is tall */
+    background-position: center;
     background-repeat: no-repeat;
 }
 
