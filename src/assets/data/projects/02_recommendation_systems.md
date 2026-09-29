@@ -8,7 +8,7 @@ teamSize: 'Solo Project'
 role: 'ML Engineer'
 thumbnail: ''
 linkText: 'GitHub'
-linkURL: 'https://github.com/yorkwmsoe/recommendation-systems'
+linkURL: 'https://github.com/yorker78/traditional-recommenders'
 draft: true
 ---
 

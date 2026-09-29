@@ -8,7 +8,7 @@ teamSize: '4 People'
 role: 'DevOps Engineer & Backend Developer'
 thumbnail: '../assets/img/canvascapture.png'
 linkText: 'GitHub'
-linkURL: 'https://github.com/canvas-capture-v2'
+linkURL: 'https://github.com/yorker78/canvas-capture'
 draft: true
 ---
 
@@ -32,7 +32,7 @@ For the microservices course I rebuilt it solo, copying only the types file from
 
 ## Results
 
-A few professors used Canvas Capture. This past school year was meant to be a larger release to get it in front of more of them for testing and feedback, with no development planned so it could get real use first. My rebuild got to a working state, including a front end the course didn't require, but it never reached feature parity with the team's app, still missing quizzes, GitHub README's, and charts. I meant to return to it, but my grad schoolwork took time priority over it.
+A few professors used Canvas Capture. This past school year was meant to be a larger release to get it in front of more of them for testing and feedback, with no development planned so it could get real use first. My rebuild got to a working state, including a front end the course didn't require. I ran into a networking issue right before the demo, though, so I switched its Canvas client over to sample data, which is how I demoed it and how it still runs. It also never reached feature parity with the team's app, still missing quizzes, GitHub README's, and charts. I meant to return to it, but my grad schoolwork took time priority over it.
 
 ## What Could Be Improved
 

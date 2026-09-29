@@ -7,8 +7,8 @@ timeFrame: '3 Weeks'
 teamSize: '2 People'
 role: 'Character & Controller Developer'
 thumbnail: '../assets/img/xeno.png'
-linkText: ''
-linkURL: ''
+linkText: 'GitHub'
+linkURL: 'https://github.com/yorker78/hunt-the-xenomorph'
 draft: true
 ---
 

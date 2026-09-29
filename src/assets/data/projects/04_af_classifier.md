@@ -7,8 +7,8 @@ timeFrame: '2 Weeks'
 teamSize: 'Solo Project'
 role: 'ML Engineer'
 thumbnail: '../assets/img/af_thumb.png'
-linkText: ''
-linkURL: ''
+linkText: 'GitHub'
+linkURL: 'https://github.com/yorker78/af-detection'
 draft: true
 ---
 
@@ -34,8 +34,8 @@ This was the last assignment of my time at MSOE, across both degrees, and the fi
 
 ## Results
 
-During tuning, the RNN actually had the lowest accuracy of the three networks, and it was also the only one that caught AF with any regularity. After the longer training run, the final network's accuracy was about 60%, barely above what predicting "normal" for everything would get, but its AUC rose to 0.74 and its F1 score for AF went to 0.44, compared with 0.08 for the tuned DNN, 0 for the tuned CNN, and 0.16 for the tuned RNN before that run. It also got its noisy-recording F1 up to 0.43 from essentially zero for the first two networks. It still has trouble telling "other" rhythms apart from normal ones, though less than the other networks did.
+During tuning, the RNN actually had the lowest accuracy of the three networks, and it was also the only one that caught AF with any regularity. After the longer training run, the final network's accuracy was about 60%, barely above what predicting "normal" for everything would get, but its AUC rose to 0.74, its macro F1 across all four classes rose to 0.48, and its F1 score for AF went to 0.44, compared with 0.08 for the tuned DNN, 0 for the tuned CNN, and 0.16 for the tuned RNN before that run. It also got its noisy-recording F1 up to 0.43 from essentially zero for the first two networks. It still has trouble telling "other" rhythms apart from normal ones, though less than the other networks did.
 
 ## What Could Be Improved
 
-The blockwise search saved a lot of time, but it means the dense block was tuned on the raw ECG signal rather than on the output of the convolutional or recurrent layers it actually ended up behind, so the final network may have been held back by it. A full search over the combined space, with enough epochs for early stopping to matter, would almost certainly do better. Several of the best hyperparameter values also landed on the edge of the ranges I searched, so I'd widen those ranges before trusting them. And I'd like to try padding or sampling windows instead of only keeping the first 9 seconds, maybe sampling the longest stretches where the amplitude barely changes.
+The blockwise search saved a lot of time, but it means the dense block was tuned on the raw ECG signal rather than on the output of the convolutional or recurrent layers it actually ended up behind, so the final network may have been held back by it. A full search over the combined space, with enough epochs for early stopping to matter, would almost certainly do better. Several of the best hyperparameter values also landed on the edge of the ranges I searched, so I'd widen those ranges before trusting them. The biggest problem, though, is the trimming, as my professor pointed out in his feedback on the assignment. Keeping only the first 9 seconds threw away 70 to 85% of the longer recordings, along with most of the heartbeats whose irregularity is what identifies AF. The approach I'd try first is multiple-window aggregation, splitting each recording into fixed-length windows, classifying each window, and combining the predictions for the whole recording, with the training and test sets split by recording before windowing so no recording ends up in both.

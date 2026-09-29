@@ -1,14 +1,14 @@
 ---
 name: 'MySQL vs. MongoDB'
 subtitle: 'SQL vs. NoSQL Database Performance'
-skills: [Java, MySQL, MongoDB, Spring Boot]
+skills: [Java, MySQL, MongoDB, Maven]
 context: 'Class Project'
 timeFrame: '1 Month'
 teamSize: 'Solo Project'
 role: 'Developer'
 thumbnail: '../assets/img/databases.jpg'
 linkText: 'GitHub'
-linkURL: 'https://github.com/yorkwmsoe/db-final-project'
+linkURL: 'https://github.com/yorker78/mysql-mongodb'
 ---
 
 ## Project Overview

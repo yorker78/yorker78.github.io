@@ -7,8 +7,8 @@ timeFrame: '14 Weeks'
 teamSize: '4 People'
 role: 'Requirements Engineer & Developer'
 thumbnail: '../assets/img/nutrition.jpg'
-linkText: ''
-linkURL: ''
+linkText: 'GitHub'
+linkURL: 'https://github.com/yorker78/fill-my-fridge'
 draft: true
 ---
 

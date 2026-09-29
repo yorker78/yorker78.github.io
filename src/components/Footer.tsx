@@ -43,7 +43,7 @@ const Footer = (props: FooterProps) => {
                     </span>
                     &nbsp;
                     <span>
-                        <a target='_blank' href='https://github.com/yorkwmsoe/'>
+                        <a target='_blank' href='https://github.com/yorker78'>
                             <i className='tiny'>
                                 <img
                                     src={`./assets/img/github-${iconTheme}.png`}

@@ -8,7 +8,7 @@ teamSize: '5 People'
 role: 'Architect & DevOps Engineer'
 thumbnail: '../assets/img/trt.svg'
 linkText: 'GitHub'
-linkURL: ''
+linkURL: 'https://github.com/yorker78/hello-audrey'
 draft: true
 ---
 

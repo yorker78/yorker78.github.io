@@ -7,8 +7,8 @@ timeFrame: '3 Weeks'
 teamSize: '3 People'
 role: 'Feature Engineer'
 thumbnail: '../assets/img/airbnb.svg'
-linkText: ''
-linkURL: ''
+linkText: 'GitHub'
+linkURL: 'https://github.com/yorker78/airbnb-price-prediction'
 draft: true
 ---
 

@@ -8,7 +8,7 @@ teamSize: 'Solo Project'
 role: 'Your Role'
 thumbnail: '../assets/img/placeholder.png'
 linkText: 'GitHub'
-linkURL: 'https://github.com/yorkwmsoe/example'
+linkURL: 'https://github.com/yorker78/example'
 draft: true
 ---
 

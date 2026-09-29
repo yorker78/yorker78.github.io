@@ -7,8 +7,8 @@ timeFrame: '8 Weeks'
 teamSize: 'Solo Project'
 role: 'ML Engineer'
 thumbnail: '../assets/img/pytorch.svg'
-linkText: ''
-linkURL: ''
+linkText: 'GitHub'
+linkURL: 'https://github.com/yorker78/nn-lib'
 draft: true
 ---
 
@@ -34,7 +34,7 @@ I derived each layer's gradients by hand on paper first, then wrote the unit tes
 
 The library worked on the rotation lab. The network's two weight matrices multiplied out to within a few thousandths of the actual rotation matrix. I tried to push it further by tuning hyperparameters, but the only thing that consistently helped was widening the hidden layer, which also scaled the result by 2, so I trained for many more epochs instead.
 
-The image classifier was a different story. On CIFAR-10, the loss started around 5×10¹⁹ and the accuracy sat at exactly 100% for both training and testing across all 1,000 epochs, which isn't something a real model does. I already knew the softmax layer's forward pass was summing across the batch instead of across the classes when I turned it in, and I told my professor at the time. After the class was over, I went back through it with Claude, and it turned out the backward pass was wrong too. It used the raw inputs where it should have used the softmax probabilities, and my tests passed anyway because they came from the same hand derivation as the code. Both are fixed now, with the gradients checked against PyTorch's autograd.
+The image classifier was a different story. On CIFAR-10, the loss started around 5×10¹⁹ and the accuracy sat at exactly 100% for both training and testing across all 1,000 epochs, which isn't something a real model does. I already knew the softmax layer's forward pass was summing across the batch instead of across the classes when I turned it in, and I told my professor at the time. After the class was over, I went back through it with Claude, and it turned out the backward pass was wrong too. It used the raw inputs where it should have used the softmax probabilities, and my tests passed anyway because they came from the same hand derivation as the code. Both are fixed now, with the gradients checked against PyTorch's autograd, but re-running the classifier afterward showed they weren't the whole story. The network was collapsing to the same output for every image. Its weights started at a scale far too large for the number of inputs, so the first few steps blew up the loss and switched off every ReLU, and the accuracy calculation counted the resulting ties as correct, which is where the 100% came from. The layers were also overwriting each other's gradients instead of adding them together, so the regularization never took effect. With all of that fixed, the same network reaches 83% test accuracy on Fashion-MNIST and 49% on CIFAR-10 after 50 epochs.
 
 ## What Could Be Improved
 

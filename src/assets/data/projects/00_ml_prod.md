@@ -8,7 +8,7 @@ teamSize: 'Solo Project'
 role: 'ML Engineer'
 thumbnail: '../assets/img/mlops.png'
 linkText: 'GitHub'
-linkURL: ''
+linkURL: 'https://github.com/yorker78/home-price-ml-pipeline'
 draft: true
 ---
 

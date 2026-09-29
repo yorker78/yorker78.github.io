@@ -7,8 +7,8 @@ timeFrame: '6 Weeks'
 teamSize: 'Solo Project'
 role: 'Developer'
 thumbnail: '../assets/img/btree.png'
-linkText: ''
-linkURL: ''
+linkText: 'GitHub'
+linkURL: 'https://github.com/yorker78/on-disk-b-tree'
 draft: true
 ---
 
