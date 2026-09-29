@@ -82,7 +82,7 @@ const ResumeDisplay = () => {
                     className='button'
                     href={RESUME_URL}
                     download='BillyYorkResume.pdf'>
-                    Download<i>download</i>
+                    Download<i aria-hidden>download</i>
                 </a>
             </div>
             <div className='m2 l3'></div>

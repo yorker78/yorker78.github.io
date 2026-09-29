@@ -6,6 +6,7 @@ const AboutMe = () => {
                     <img
                         className='max-width auto-height'
                         src='/assets/img/billy.jpg'
+                        alt='Billy York'
                     />
                 </div>
                 <div className='s12 l6'>
@@ -23,7 +24,9 @@ const AboutMe = () => {
                                 target='_blank'
                                 href='https://www.msoe.edu/'>
                                 Milwaukee School of Engineering
-                                <i className='tiny'>open_in_new</i>
+                                <i className='tiny' aria-hidden>
+                                    open_in_new
+                                </i>
                             </a>
                             . Before I returned to academia to finish my B.S.
                             from before covid, I worked full time developing

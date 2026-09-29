@@ -30,7 +30,9 @@ const CompanyLink = (props: { experience: WorkData }) => {
                     e.stopPropagation()
                 }}>
                 {experience.linkText}
-                <i className='right'>open_in_new</i>
+                <i className='right' aria-hidden>
+                    open_in_new
+                </i>
             </a>
         </div>
     )
@@ -55,7 +57,11 @@ const WorkExperience = (props: WorkExperienceProps) => {
                 }}>
                 <article className='border round'>
                     <div className='row'>
-                        <img className='circle large' src={experience.img} />
+                        <img
+                            className='circle large'
+                            src={experience.img}
+                            alt=''
+                        />
                         <div className='s4 m4 l4'>
                             <h5>
                                 {/* the card's keyboard target; a click
@@ -90,7 +96,9 @@ const WorkExperience = (props: WorkExperienceProps) => {
                                     className='wave round middle'
                                     href={href('work')}
                                     aria-label='Back to all work experience'>
-                                    <i className='extra'>arrow_back</i>
+                                    <i className='extra' aria-hidden>
+                                        arrow_back
+                                    </i>
                                 </a>
                             </div>
                             <div className='s11'>
@@ -98,6 +106,7 @@ const WorkExperience = (props: WorkExperienceProps) => {
                                     <img
                                         className='circle extra'
                                         src={experience.img}
+                                        alt=''
                                     />
                                 </aside>
                                 <h4>{experience.title}</h4>

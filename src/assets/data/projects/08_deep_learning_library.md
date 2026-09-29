@@ -24,7 +24,7 @@ The point of the labs was to understand what autograd is doing by doing it yours
 
 ## Process & Solution
 
-![](/assets/img/backprop.png)
+![Diagram of a fully connected network with three inputs, hidden layers of four, four, and three nodes, and one output, with an arrow pointing from the output back to the inputs](/assets/img/backprop.png)
 
 I derived each layer's gradients by hand on paper first, then wrote the unit tests from those same derivations, which is why most of the tests use a single sample and small, easy numbers I could work out myself. The library stores samples as columns rather than rows, so every sum and mean has to run along the right axis, and the assignment combined softmax with cross-entropy into one layer, since their derivatives are much simpler together than apart.
 

@@ -23,7 +23,7 @@ const ContactForm = () => {
                 <div className='grid'>
                     <div className='s12 m12 l6'>
                         <div className='field label prefix round border'>
-                            <i>account_circle</i>
+                            <i aria-hidden>account_circle</i>
                             <input
                                 type='text'
                                 id='form-name'
@@ -35,7 +35,7 @@ const ContactForm = () => {
                     </div>
                     <div className='s12 m12 l6'>
                         <div className='field label prefix round border'>
-                            <i>mail</i>
+                            <i aria-hidden>mail</i>
                             <input
                                 type='email'
                                 id='form-email'
@@ -47,7 +47,7 @@ const ContactForm = () => {
                     </div>
                     <div className='s12 m12 l12'>
                         <div className='field label prefix round border extra'>
-                            <i>message</i>
+                            <i aria-hidden>message</i>
                             <textarea
                                 id='form-message'
                                 name='message'
@@ -65,7 +65,7 @@ const ContactForm = () => {
                     </button>
                     <span className='max'></span>
                     <button className='transparent link right'>
-                        Submit<i>send</i>
+                        Submit<i aria-hidden>send</i>
                     </button>
                 </nav>
             </form>

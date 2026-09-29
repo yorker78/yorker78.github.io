@@ -51,7 +51,9 @@ const ProjectLink = (props: { project: ProjectData }) => {
                 e.stopPropagation()
             }}>
             {project.linkText}
-            <i className='right'>open_in_new</i>
+            <i className='right' aria-hidden>
+                open_in_new
+            </i>
         </a>
     )
 }
@@ -78,7 +80,11 @@ const Project = (props: ProjectProps) => {
                 <article className='border round'>
                     <div className='row'>
                         {project.img && (
-                            <img className='circle large' src={project.img} />
+                            <img
+                                className='circle large'
+                                src={project.img}
+                                alt=''
+                            />
                         )}
                         <div className='s4 m4 l4'>
                             <h5>
@@ -122,7 +128,9 @@ const Project = (props: ProjectProps) => {
                                     className='wave round middle'
                                     href={href('projects')}
                                     aria-label='Back to all projects'>
-                                    <i className='extra'>arrow_back</i>
+                                    <i className='extra' aria-hidden>
+                                        arrow_back
+                                    </i>
                                 </a>
                             </div>
                             <div className='s11'>
@@ -131,6 +139,7 @@ const Project = (props: ProjectProps) => {
                                         <img
                                             className='circle extra'
                                             src={project.img}
+                                            alt=''
                                         />
                                     </aside>
                                 )}

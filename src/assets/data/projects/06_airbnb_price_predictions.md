@@ -30,12 +30,12 @@ I also built a reviews-per-stay feature, estimating how often a guest leaves a r
 
 ## Results
 
-![](/assets/img/rfr_diagram.png)
+![Diagram of a random forest: one input feeds three decision trees, each takes its own path to a leaf, and their outputs combine into a single prediction](/assets/img/rfr_diagram.png)
 
 The team's final model roughly halved the error of the baseline, going from a mean absolute percentage error of about 63% down to 31% and raising the R² from 0.41 to 0.54. Most of that came from my teammates' work, switching to a tuned Random Forest and adding NYPD complaint data around each listing. My own features added much less. Against the linear regression baseline, which had an R² of 0.410, polar coordinates from the city's center actually made it slightly worse at 0.405, the borough-center version was slightly better at 0.415, and reviews per stay barely changed anything. Polar coordinates did look more useful once they were reintroduced alongside the Random Forest.
 
 ## What Could Be Improved
 
-![](/assets/img/walkable.png)
+![Illustration of a walkable neighborhood, with shops, parks, a school, a doctor, and transit all a short walk or bike ride from home](/assets/img/walkable.png)
 
 I tested every feature against the linear regression baseline, but the model we actually ended up using was a Random Forest, which can pick up on location in ways a linear model can't. Given more time, I'd have re-run the feature experiments against the final model type and tuned it alongside them. The reviews-per-stay feature is the other thing I'd revisit. It rested on enough assumptions that I should have validated it on its own before adding it to the combined feature set.

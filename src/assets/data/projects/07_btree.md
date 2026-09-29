@@ -32,7 +32,7 @@ My roommate, an embedded engineer, found most of my C++ issues almost immediatel
 
 ## Results
 
-![](/assets/img/btree-analysis.png)
+![Histogram of write times with 4 KB and 16 KB pages. The 4 KB writes cluster tightly around 0.18 to 0.20 milliseconds, while the 16 KB writes split into two peaks near 0.17 and 0.23 milliseconds](/assets/img/btree-analysis.png)
 
 The benchmark harness runs random reads and writes with unique keys at sizes from 100 up to 1,000,000, and I did a full system restart between the write and read passes of each trial so the disk cache couldn't make the reads look better than they really were. As the data grew, reads pulled further ahead of writes, and at a million operations on 4KB pages the most common write took about three times as long as the most common read. Between page sizes, 16KB writes were faster on average but less consistent, while 4KB writes almost always stayed under 0.2ms. Reads were clearer, with 4KB consistently faster. My best explanation is that on a machine with 16KB pages, reading one 4KB node pulls the next three nodes in the file into the cache without being asked.
 

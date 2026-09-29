@@ -21,7 +21,7 @@ We were tasked with making a "Customizable Consumer Credit Report", letting the 
 
 ## Process & Solution
 
-![](/assets/img/oneview_learned.jpg)
+![OneView's report builder: a list of available report sections on the left that can be added to the report layout on the right](/assets/img/oneview_learned.jpg)
 
 We started by working on three separate parts. The other backend developer started the API the front end would use, the front-end developer started the drag-and-drop framework so that by the time we finished the backend we could contribute by implementing individual modules for the report, and I worked on a translation layer for the data coming from the mainframe. The mainframe team uploaded their output files to a GCP bucket, and my layer pulled them in whenever it restarted or every 24 hours and translated them into the data models the rest of OneView used. With those initial parts completed, everyone on the team moved on to finishing the modules.
 
@@ -29,7 +29,7 @@ The final piece was the printable PDF. A teammate came up with the idea of a new
 
 ## Results
 
-![](/assets/img/oneview_analysis.png)
+![Sample OneView credit report for a fictional consumer, with sections for identity details, alerts, bankruptcies, collections, and an account overview pie chart](/assets/img/oneview_analysis.png)
 
 We had a small team that formed and stormed fairly quickly and moved on to performing for the majority of the project's run time. We were able to push multiple builds per day, essentially getting work out as soon as we'd QA'd each other's changes, so it could be integrated with the cloud platform and that team could start running full integration simulations and usability tests sooner. OneView is still the project I'm proudest of, because it's the one where I can point at a real product and say "I did that", rather than a string of smaller tasks like upgrading Java versions or fixing a specific bug. Once the product was complete, I stayed on to hand the codebase over to the team taking it over.
 

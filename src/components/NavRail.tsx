@@ -63,7 +63,7 @@ const NavRail = (props: NavRailProps) => {
             className={activePage === item.page ? 'active' : ''}
             href={href(item.page)}
             aria-current={activePage === item.page ? 'page' : undefined}>
-            <i>{item.icon}</i>
+            <i aria-hidden>{item.icon}</i>
             <span>{item.label}</span>
         </a>
     ))
@@ -75,7 +75,7 @@ const NavRail = (props: NavRailProps) => {
             onClick={() => {
                 handleChangeTheme()
             }}>
-            <i>{themeIcon}</i>
+            <i aria-hidden>{themeIcon}</i>
         </button>
     )
 
@@ -91,7 +91,7 @@ const NavRail = (props: NavRailProps) => {
                         className='extra circle transparent'
                         aria-label={expanded ? 'Collapse menu' : 'Expand menu'}
                         onClick={handleExpand}>
-                        <i>{menuIcon}</i>
+                        <i aria-hidden>{menuIcon}</i>
                     </button>
                     {themeButton}
                 </header>

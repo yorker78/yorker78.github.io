@@ -19,10 +19,13 @@ const Footer = (props: FooterProps) => {
                     <span>
                         <a
                             target='_blank'
+                            aria-label='Handshake'
+                            rel='noreferrer'
                             href='https://msoe.joinhandshake.com/stu/users/55266622'>
                             <i className='tiny'>
                                 <img
                                     src={`/assets/img/handshake-${iconTheme}.png`}
+                                    alt=''
                                 />
                             </i>
                         </a>
@@ -32,10 +35,13 @@ const Footer = (props: FooterProps) => {
                     <span>
                         <a
                             target='_blank'
+                            aria-label='LinkedIn'
+                            rel='noreferrer'
                             href='https://www.linkedin.com/in/billy-york/'>
                             <i className='tiny'>
                                 <img
                                     src={`/assets/img/linkedin-${iconTheme}.png`}
+                                    alt=''
                                 />
                             </i>
                         </a>
@@ -43,10 +49,15 @@ const Footer = (props: FooterProps) => {
                     </span>
                     &nbsp;
                     <span>
-                        <a target='_blank' href='https://github.com/yorker78'>
+                        <a
+                            target='_blank'
+                            aria-label='GitHub'
+                            rel='noreferrer'
+                            href='https://github.com/yorker78'>
                             <i className='tiny'>
                                 <img
                                     src={`/assets/img/github-${iconTheme}.png`}
+                                    alt=''
                                 />
                             </i>
                         </a>
