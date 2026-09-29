@@ -29,7 +29,10 @@ Plain paragraphs, separated by a blank line. Supports **bold**, *italic*,
 ![Alt text](/assets/img/example.png)
 
 A paragraph that is only an image, like the one above, floats beside the
-section text. Sides alternate from section to section.
+section text at up to 288px wide. Sides alternate from section to section.
+Add a width in pixels after a pipe, the same as Obsidian, to make one
+smaller, like ![Alt text|120](/assets/img/example.png) for a logo. Leave the
+alt text empty (![|120](...)) for an image that's only decoration.
 
 ## Problem Statement
 

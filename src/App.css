@@ -36,7 +36,8 @@ article.extra-large {
    square, floats beside the text on wider screens, and takes the full width
    on a phone, where a floated chart would be too small to read. */
 .section-image {
-    inline-size: min(20rem, 40%);
+    /* --image-width comes from ![alt|120](src); the 2rem is the padding */
+    inline-size: min(calc(var(--image-width, 18rem) + 2rem), 40%);
 }
 
 .section-image img {
@@ -49,6 +50,11 @@ article.extra-large {
     aside.section-image {
         float: none;
         inline-size: 100%;
+    }
+
+    /* a sized image, like a logo, keeps its size beside the text */
+    aside.section-image.sized {
+        inline-size: calc(var(--image-width) + 2rem);
     }
 }
 

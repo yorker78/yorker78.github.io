@@ -40,6 +40,6 @@ The first model's MAPE held around 3.6 to 3.8% until the economic conditions shi
 
 ## What Could Be Improved
 
-![](/assets/img/batch_v_stream.png)
+![Illustration comparing batch processing, a stack of data waiting on a clock, with stream processing, records flowing one at a time through a gear](/assets/img/batch_v_stream.png)
 
 The deployment is the weakest part. This course was the direct follow-up to Microservices and Cloud Computing, where we'd deployed to Kubernetes on Cloud Infrastructure, so going back to plain Docker on one VM, with database credentials passed in as environment variables, felt like a step down. Moving it to Kubernetes with real secrets management would be the first thing I'd change. The "dynamic" prediction service also only loads the newest model when it starts, so the only way to put a new model into use is to restart its container, and a scheduled job to pull the latest model each day would fix that. I'd like to have explored streaming as well. Scheduled batch jobs were the right call for getting a working system out the door, and streaming would have been overkill for this project, but it's the part of the course I wish we'd had time to go deeper on.

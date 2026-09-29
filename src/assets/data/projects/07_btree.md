@@ -38,7 +38,7 @@ The benchmark harness runs random reads and writes with unique keys at sizes fro
 
 ## What Could Be Improved
 
-![](/assets/img/c++.svg)
+![|120](/assets/img/c++.svg)
 
 My C++ was a lot rustier than I expected. I'd taken MSOE's object-oriented C++ course a year or two before, but going back to my notes from it didn't help much, and most of my trouble came down to pointers. Odd node widths like 31 kept causing off-by-one errors, and rather than track them down I forced the width to always be even, which wastes some space in every page. The tree also isn't crash safe. Splitting a node takes four separate writes, for the parent, the child, the new node, and the header, so a crash partway through could leave the file corrupted. A GraphViz render would probably show the damage, but there's nothing in place to recover from it.
 

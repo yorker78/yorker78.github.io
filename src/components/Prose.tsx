@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 
 // Order matters: code first (so markup inside `...` isn't touched by the
 // bold/italic/link passes), then links, then bold, then italic.
@@ -51,11 +51,15 @@ interface ProseProps {
 }
 
 const IMAGE = /^!\[([^\]]*)]\(([^)]+)\)$/
+// "alt text|120" or "alt text|120x80"
+const IMAGE_WIDTH = /^(.*?)\|(\d+)(?:x\d+)?$/
 
 /**
  * Renders plain-prose markdown: paragraphs separated by a blank line, with
  * inline `code`, **bold**, *italic*, and [links](url). A paragraph that is
- * only `![alt](src)` becomes a floated image beside the text. No headings or
+ * only `![alt](src)` becomes a floated image beside the text, and
+ * `![alt|120](src)` sets its width in pixels, the same syntax Obsidian uses
+ * (a height, as in `|120x80`, is ignored so the image keeps its shape). No headings or
  * lists - project bodies don't use them, and Project.tsx renders each
  * "## Heading" section's own <h6> separately before this ever sees the text.
  */
@@ -71,11 +75,20 @@ const Prose = (props: ProseProps) => {
             {paragraphs.map((paragraph, index) => {
                 const image = IMAGE.exec(paragraph)
                 if (image) {
+                    const sized = IMAGE_WIDTH.exec(image[1])
+                    const alt = sized ? sized[1].trim() : image[1]
+                    // read by .section-image in App.css
+                    const style = sized
+                        ? ({
+                              '--image-width': `${sized[2]}px`,
+                          } as CSSProperties)
+                        : undefined
                     return (
                         <aside
                             key={index}
-                            className={`${props.imageSide ?? 'right'} section-image padding`}>
-                            <img src={image[2]} alt={image[1]} />
+                            className={`${props.imageSide ?? 'right'} section-image padding${sized ? ' sized' : ''}`}
+                            style={style}>
+                            <img src={image[2]} alt={alt} />
                         </aside>
                     )
                 }
