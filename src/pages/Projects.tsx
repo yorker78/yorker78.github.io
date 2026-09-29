@@ -1,116 +1,115 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import SkillFilter from '../components/SkillFilter'
 import skills from '../assets/data/skills.json'
 import Project from '../components/Project'
-import { loadProjects } from '../utils/loadProjects'
-import type { ProjectSection } from '../utils/sections'
+import { projects, type LoadedProject } from '../utils/loadProjects'
+import { navigate } from '../utils/route'
 
-interface ProjectProps {
+interface ProjectsProps {
     active: boolean
+    // the project opened from the grid, from #/projects/<slug>
+    slug?: string
 }
 
 export interface SkillData {
     name: string
     className: string
-    active?: boolean
 }
 
-export interface ProjectData {
-    name: string
-    subtitle: string
-    skills: SkillData[]
-    context: string
-    timeFrame: string
-    teamSize: string
-    role: string
-    img: string
-    linkText: string
-    linkURL: string
-    intro: string
-    sections: ProjectSection[]
-    active?: number
-}
+export type ProjectData = LoadedProject
 
-const projects: ProjectData[] = loadProjects()
+const Projects = (props: ProjectsProps) => {
+    const { active, slug } = props
 
-const Projects = (props: ProjectProps) => {
-    const { active } = props
+    const [activeSkills, setActiveSkills] = useState<ReadonlySet<string>>(
+        new Set()
+    )
+    // an unknown slug falls back to the grid
+    const selected = projects.find((project) => project.slug === slug)
 
-    const [skillData, setSkillData] = useState<readonly SkillData[]>(skills)
-    const [activeProjects, setActiveProjects] =
-        useState<readonly ProjectData[]>(projects)
+    // Opening a project scrolls to it, past the skill filter (several
+    // screens tall on a phone); closing it scrolls the grid back to the card
+    // it was opened from. Both use the same element id.
+    const lastSelected = useRef<string | undefined>(undefined)
+    useEffect(() => {
+        if (!active) return
+        if (selected) {
+            document
+                .getElementById(`project-${selected.slug}`)
+                ?.scrollIntoView({ block: 'start' })
+            lastSelected.current = selected.slug
+        } else if (lastSelected.current) {
+            document
+                .getElementById(`project-${lastSelected.current}`)
+                ?.scrollIntoView({ block: 'center' })
+            lastSelected.current = undefined
+        }
+    }, [active, selected])
+
+    const toggleSkill = (skillName: string) => {
+        setActiveSkills((previous) => {
+            const next = new Set(previous)
+            if (next.has(skillName)) {
+                next.delete(skillName)
+            } else {
+                next.add(skillName)
+            }
+            return next
+        })
+        // filtering from an open project goes back to the filtered grid
+        if (selected) {
+            navigate('projects')
+        }
+    }
+
+    const visibleProjects =
+        activeSkills.size === 0
+            ? projects
+            : projects.filter((project) =>
+                  project.skills.some((skill) => activeSkills.has(skill.name))
+              )
 
     const className = active ? 'page active' : 'page'
-
-    const filterProjects = () => {
-        // back to the grid, or an open card that doesn't match the new filter
-        // leaves the page blank
-        projects.forEach((project) => {
-            project.active = undefined
-        })
-        setActiveProjects(
-            projects.filter((project) => {
-                let filtered = false
-                project.skills.map((skill) => {
-                    skillData.map((dataSkill) => {
-                        if (skill.name === dataSkill.name) {
-                            filtered = filtered || !!dataSkill.active
-                        }
-                    })
-                })
-                filtered =
-                    filtered ||
-                    skillData.filter((skill) => !!skill.active).length == 0
-                return filtered
-            })
-        )
-    }
-
-    /**
-     * project.active === 1: Project is Expanded
-     * project.active === 0: Project is Preview
-     * project.active === -1: Project is Hidden
-     * @param projectName name of selected project
-     */
-    const handleSelectProject = (projectName: string) => {
-        const newProjects = activeProjects.slice()
-        newProjects.map((project) => {
-            const selectedProject = project.name === projectName
-            const activeProject =
-                project.active === undefined || project.active === 0
-            if (selectedProject && activeProject) {
-                project.active = 1
-            } else if (activeProject) {
-                project.active = -1
-            } else {
-                project.active = 0
-            }
-        })
-        setActiveProjects(newProjects)
-    }
 
     return (
         <div className={className} id='projects-page'>
             <h1 className='s center-align'>Projects</h1>
             <h1 className='m l'>Projects</h1>
+            {/* A button rather than an #id link: the URL hash is the router.
+                Hidden until it has keyboard focus. */}
+            <button
+                className='skip-link'
+                onClick={() => {
+                    document
+                        .querySelector<HTMLElement>('#projects-grid a')
+                        ?.focus()
+                }}>
+                Skip to projects
+            </button>
             <SkillFilter
-                skillData={skillData}
-                setSkillData={setSkillData}
-                filterProjects={filterProjects}
+                skills={skills}
+                activeSkills={activeSkills}
+                onToggleSkill={toggleSkill}
             />
-            <div className='grid'>
-                {activeProjects.map((project, index) => {
-                    return (
+            <div className='grid' id='projects-grid'>
+                {selected ? (
+                    <Project
+                        project={selected}
+                        expanded
+                        activeSkills={activeSkills}
+                        onToggleSkill={toggleSkill}
+                    />
+                ) : (
+                    visibleProjects.map((project) => (
                         <Project
+                            key={project.slug}
                             project={project}
-                            skillData={skillData}
-                            setSkillData={setSkillData}
-                            filterProjects={filterProjects}
-                            handleSelectProject={handleSelectProject}
-                            key={`projects-${project.name}-${index}`}
+                            expanded={false}
+                            activeSkills={activeSkills}
+                            onToggleSkill={toggleSkill}
                         />
-                    )
-                })}
+                    ))
+                )}
             </div>
         </div>
     )

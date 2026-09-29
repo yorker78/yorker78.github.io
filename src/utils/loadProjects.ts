@@ -1,6 +1,7 @@
 import { parseFrontmatter } from './frontmatter'
 import skills from '../assets/data/skills.json'
 import { splitSections } from './sections'
+import { slugify } from './route'
 import type { ProjectSection } from './sections'
 import type { SkillData } from '../pages/Projects'
 
@@ -20,6 +21,8 @@ interface ProjectFrontmatter {
 
 export interface LoadedProject {
     name: string
+    // URL name, from the project name: #/projects/<slug>
+    slug: string
     subtitle: string
     skills: SkillData[]
     context: string
@@ -62,6 +65,7 @@ export const loadProjects = (): LoadedProject[] =>
                 draft: !!attributes.draft,
                 project: {
                     name: attributes.name,
+                    slug: slugify(attributes.name),
                     subtitle: attributes.subtitle,
                     skills: (attributes.skills ?? []).map((name) =>
                         lookUpSkill(name, file)
@@ -81,3 +85,5 @@ export const loadProjects = (): LoadedProject[] =>
         // drafts show up while running `npm run dev`, never in a build
         .filter(({ draft }) => !draft || import.meta.env.DEV)
         .map(({ project }) => project)
+
+export const projects: readonly LoadedProject[] = loadProjects()

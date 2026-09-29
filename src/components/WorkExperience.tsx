@@ -1,168 +1,159 @@
-import type { WorkData } from '../pages/Work'
+import type { WorkData } from '../utils/loadWork'
+import type { SkillData } from '../pages/Projects'
 import { skillIconClass } from '../utils/skillIcon'
+import { href, navigate } from '../utils/route'
+
+// Labels rather than buttons: the work page has no skill filter, so a
+// button here would be a Tab stop that does nothing.
+const SkillChips = (props: { skills: readonly SkillData[] }) => (
+    <ul>
+        {props.skills.map((skill) => (
+            <span key={skill.name} className='chip round tiny-margin'>
+                <i className={skillIconClass(skill.className)} />
+                <span>{skill.name}</span>
+            </span>
+        ))}
+    </ul>
+)
+
+const CompanyLink = (props: { experience: WorkData }) => {
+    const { experience } = props
+    return (
+        <div className='s1 m1 l1'>
+            <a
+                className='button'
+                target='_blank'
+                rel='noreferrer'
+                href={experience.linkURL}
+                style={{ zIndex: '7' }}
+                onClick={(e) => {
+                    e.stopPropagation()
+                }}>
+                {experience.linkText}
+                <i className='right'>open_in_new</i>
+            </a>
+        </div>
+    )
+}
 
 interface WorkExperienceProps {
     experience: WorkData
-    handleSelectExperience: (experienceTitle: string) => void
+    // the full summary, rather than a card in the grid
+    expanded: boolean
 }
 
 const WorkExperience = (props: WorkExperienceProps) => {
-    const { experience, handleSelectExperience } = props
+    const { experience, expanded } = props
 
-    if (experience.active === undefined || experience.active === 0) {
+    if (!expanded) {
         return (
             <div
+                id={`work-${experience.slug}`}
                 className='s12 m12 l6 round wave card-cell'
                 onClick={() => {
-                    handleSelectExperience(experience.title)
+                    navigate('work', experience.slug)
                 }}>
                 <article className='border round'>
                     <div className='row'>
                         <img className='circle large' src={experience.img} />
                         <div className='s4 m4 l4'>
-                            <h5>{experience.previewTitle}</h5>
+                            <h5>
+                                {/* the card's keyboard target; a click
+                                    anywhere on the card does the same */}
+                                <a
+                                    className='card-title'
+                                    href={href('work', experience.slug)}
+                                    onClick={(e) => {
+                                        e.stopPropagation()
+                                    }}>
+                                    {experience.previewTitle}
+                                </a>
+                            </h5>
                             <p>{experience.subtitle}</p>
                         </div>
                     </div>
-                    <ul>
-                        {experience.skills.map((skill, index) => {
-                            return (
-                                <button
-                                    key={`${experience.title}-skill-${index}`}
-                                    className='chip round tiny-margin'>
-                                    <i
-                                        className={skillIconClass(
-                                            skill.className
-                                        )}></i>
-                                    <span>{skill.name}</span>
-                                </button>
-                            )
-                        })}
-                    </ul>
-                    <div className='s1 m1 l1'>
-                        <a
-                            className='button'
-                            target='_blank'
-                            href={experience.linkURL}
-                            style={{ zIndex: '7' }}
-                            onClick={(e) => {
-                                e.stopPropagation()
-                            }}>
-                            {experience.linkText}
-                            <i className='right'>open_in_new</i>
-                        </a>
-                    </div>
+                    <SkillChips skills={experience.skills} />
+                    <CompanyLink experience={experience} />
                 </article>
             </div>
         )
-    } else if (experience.active === 1) {
-        return (
-            <div className='s12'>
-                <article className='border round responsive'>
-                    <div className='grid'>
-                        <div className='s12 m6 l7'>
-                            <div className='grid'>
-                                <div className='s1'>
-                                    <i
-                                        className='extra round wave middle'
-                                        onClick={() => {
-                                            handleSelectExperience(
-                                                experience.title
-                                            )
-                                        }}>
-                                        arrow_back
-                                    </i>
-                                </div>
-                                <div className='s11'>
-                                    <aside className='left padding'>
-                                        <img
-                                            className='circle extra'
-                                            src={experience.img}
-                                        />
-                                    </aside>
-                                    <h4>{experience.title}</h4>
-                                    <p>{experience.subtitle}</p>
-                                </div>
+    }
+
+    return (
+        <div className='s12'>
+            <article className='border round responsive'>
+                <div className='grid'>
+                    <div className='s12 m6 l7'>
+                        <div className='grid'>
+                            <div className='s1'>
+                                <a
+                                    className='wave round middle'
+                                    href={href('work')}
+                                    aria-label='Back to all work experience'>
+                                    <i className='extra'>arrow_back</i>
+                                </a>
+                            </div>
+                            <div className='s11'>
+                                <aside className='left padding'>
+                                    <img
+                                        className='circle extra'
+                                        src={experience.img}
+                                    />
+                                </aside>
+                                <h4>{experience.title}</h4>
+                                <p>{experience.subtitle}</p>
                             </div>
                         </div>
-                        <div className='l1'></div>
-                        <div className='s12 m5 l4 no-line right'>
-                            <table>
-                                <tbody>
-                                    <tr>
-                                        <td className='right-align'>
-                                            <strong>Start Date:</strong>
-                                        </td>
-                                        <td className='left-align'>
-                                            {experience.startDate}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td className='right-align'>
-                                            <strong>End Date:</strong>
-                                        </td>
-                                        <td className='left-align'>
-                                            {experience.endDate}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td className='right-align'>
-                                            <strong>Team:</strong>
-                                        </td>
-                                        <td className='left-align'>
-                                            {experience.team}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td className='right-align'>
-                                            <strong>Role:</strong>
-                                        </td>
-                                        <td className='left-align'>
-                                            {experience.role}
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
                     </div>
-                    <br />
-                    <div className='s12'>
-                        <p>{experience.summary}</p>
+                    <div className='l1'></div>
+                    <div className='s12 m5 l4 no-line right'>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td className='right-align'>
+                                        <strong>Start Date:</strong>
+                                    </td>
+                                    <td className='left-align'>
+                                        {experience.startDate}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td className='right-align'>
+                                        <strong>End Date:</strong>
+                                    </td>
+                                    <td className='left-align'>
+                                        {experience.endDate}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td className='right-align'>
+                                        <strong>Team:</strong>
+                                    </td>
+                                    <td className='left-align'>
+                                        {experience.team}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td className='right-align'>
+                                        <strong>Role:</strong>
+                                    </td>
+                                    <td className='left-align'>
+                                        {experience.role}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <ul>
-                        {experience.skills.map((skill, index) => {
-                            return (
-                                <button
-                                    key={`${experience.title}-skill-${index}`}
-                                    className='chip round tiny-margin'>
-                                    <i
-                                        className={skillIconClass(
-                                            skill.className
-                                        )}></i>
-                                    <span>{skill.name}</span>
-                                </button>
-                            )
-                        })}
-                    </ul>
-                    <div className='s1 m1 l1'>
-                        <a
-                            className='button'
-                            target='_blank'
-                            href={experience.linkURL}
-                            style={{ zIndex: '7' }}
-                            onClick={(e) => {
-                                e.stopPropagation()
-                            }}>
-                            {experience.linkText}
-                            <i className='right'>open_in_new</i>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        )
-    } else {
-        return
-    }
+                </div>
+                <br />
+                <div className='s12'>
+                    <p>{experience.summary}</p>
+                </div>
+                <SkillChips skills={experience.skills} />
+                <CompanyLink experience={experience} />
+            </article>
+        </div>
+    )
 }
 
 export default WorkExperience

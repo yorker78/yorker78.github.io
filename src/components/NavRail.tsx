@@ -1,22 +1,24 @@
 import { useState } from 'react'
+import { href, type Page } from '../utils/route'
+
+const NAV_ITEMS: { page: Page; icon: string; label: string }[] = [
+    { page: 'about', icon: 'person', label: 'About' },
+    { page: 'projects', icon: 'deployed_code', label: 'Projects' },
+    { page: 'work', icon: 'work', label: 'Work Experience' },
+    { page: 'resume', icon: 'article', label: 'Resume' },
+]
 
 interface NavRailProps {
-    activePage: string
-    setActivePage: (page: string) => void
+    activePage: Page
     mode: string | Promise<IBeerCssTheme> | undefined
     setMode: (mode: string) => void
 }
 
 const NavRail = (props: NavRailProps) => {
-    const { activePage, setActivePage, mode, setMode } = props
+    const { activePage, mode, setMode } = props
     const [expanded, setExpanded] = useState(false)
     const [navClass, setNavClass] = useState('m l left')
     const [menuIcon, setMenuIcon] = useState('menu')
-
-    const aboutActive = activePage === 'about' ? 'active' : ''
-    const projectsActive = activePage === 'projects' ? 'active' : ''
-    const workActive = activePage === 'work' ? 'active' : ''
-    const resumeActive = activePage === 'resume' ? 'active' : ''
 
     const handleExpand = () => {
         const medClass = expanded ? 'm l left' : 'm l left max'
@@ -55,98 +57,45 @@ const NavRail = (props: NavRailProps) => {
         }
     }
 
+    const navLinks = NAV_ITEMS.map((item) => (
+        <a
+            key={item.page}
+            className={activePage === item.page ? 'active' : ''}
+            href={href(item.page)}
+            aria-current={activePage === item.page ? 'page' : undefined}>
+            <i>{item.icon}</i>
+            <span>{item.label}</span>
+        </a>
+    ))
+
+    const themeButton = (
+        <button
+            className='extra circle transparent'
+            aria-label='Change color theme'
+            onClick={() => {
+                handleChangeTheme()
+            }}>
+            <i>{themeIcon}</i>
+        </button>
+    )
+
     return (
         <>
             <nav className='s bottom'>
-                <header>
-                    <button
-                        className='extra circle transparent'
-                        onClick={() => {
-                            handleChangeTheme()
-                        }}>
-                        <i>{themeIcon}</i>
-                    </button>
-                </header>
-                <a
-                    className={aboutActive}
-                    onClick={() => {
-                        setActivePage('about')
-                    }}>
-                    <i>person</i>
-                    <span>About</span>
-                </a>
-                <a
-                    className={projectsActive}
-                    onClick={() => {
-                        setActivePage('projects')
-                    }}>
-                    <i>deployed_code</i>
-                    <span>Projects</span>
-                </a>
-                <a
-                    className={workActive}
-                    onClick={() => {
-                        setActivePage('work')
-                    }}>
-                    <i>work</i>
-                    <span>Work Experience</span>
-                </a>
-                <a
-                    className={resumeActive}
-                    onClick={() => {
-                        setActivePage('resume')
-                    }}>
-                    <i>article</i>
-                    <span>Resume</span>
-                </a>
+                <header>{themeButton}</header>
+                {navLinks}
             </nav>
             <nav className={navClass}>
                 <header>
                     <button
                         className='extra circle transparent'
+                        aria-label={expanded ? 'Collapse menu' : 'Expand menu'}
                         onClick={handleExpand}>
                         <i>{menuIcon}</i>
                     </button>
-                    <button
-                        className='extra circle transparent'
-                        onClick={() => {
-                            handleChangeTheme()
-                        }}>
-                        <i>{themeIcon}</i>
-                    </button>
+                    {themeButton}
                 </header>
-                <a
-                    className={aboutActive}
-                    onClick={() => {
-                        setActivePage('about')
-                    }}>
-                    <i>person</i>
-                    <span>About</span>
-                </a>
-                <a
-                    className={projectsActive}
-                    onClick={() => {
-                        setActivePage('projects')
-                    }}>
-                    <i>deployed_code</i>
-                    <span>Projects</span>
-                </a>
-                <a
-                    className={workActive}
-                    onClick={() => {
-                        setActivePage('work')
-                    }}>
-                    <i>work</i>
-                    <span>Work Experience</span>
-                </a>
-                <a
-                    className={resumeActive}
-                    onClick={() => {
-                        setActivePage('resume')
-                    }}>
-                    <i>article</i>
-                    <span>Resume</span>
-                </a>
+                {navLinks}
             </nav>
         </>
     )

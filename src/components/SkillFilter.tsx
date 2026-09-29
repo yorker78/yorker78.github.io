@@ -2,42 +2,32 @@ import type { SkillData } from '../pages/Projects'
 import { skillIconClass } from '../utils/skillIcon'
 
 interface SkillFilterProps {
-    skillData: readonly SkillData[]
-    setSkillData: (skillData: SkillData[]) => void
-    filterProjects: () => void
+    skills: readonly SkillData[]
+    activeSkills: ReadonlySet<string>
+    onToggleSkill: (skillName: string) => void
 }
 
 const SkillFilter = (props: SkillFilterProps) => {
-    const { skillData, setSkillData, filterProjects } = props
-
-    const handleSkillChange = (skillName: string) => {
-        const newSkills = skillData.slice()
-        newSkills.map((dataSkill) => {
-            if (dataSkill.name == skillName) {
-                dataSkill.active = !dataSkill.active
-            }
-        })
-        setSkillData(newSkills)
-        filterProjects()
-    }
+    const { skills, activeSkills, onToggleSkill } = props
 
     return (
         <fieldset className='round'>
             <legend>Filter by Skill</legend>
             <div className='center-align'>
-                {skillData.map((skill, index) => {
-                    const buttonClass = skill.active
+                {skills.map((skill) => {
+                    const skillActive = activeSkills.has(skill.name)
+                    const buttonClass = skillActive
                         ? 'chip round fill tiny-margin'
                         : 'chip round tiny-margin'
-                    const iconClass = skillIconClass(skill.className)
                     return (
                         <button
-                            key={`filter-${skill.name}-${index}`}
+                            key={`filter-${skill.name}`}
                             className={buttonClass}
+                            aria-pressed={skillActive}
                             onClick={() => {
-                                handleSkillChange(skill.name)
+                                onToggleSkill(skill.name)
                             }}>
-                            <i className={iconClass} />
+                            <i className={skillIconClass(skill.className)} />
                             <span>{skill.name}</span>
                         </button>
                     )
