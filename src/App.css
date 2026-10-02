@@ -40,10 +40,16 @@ article.extra-large {
     inline-size: min(calc(var(--image-width, 18rem) + 2rem), 40%);
 }
 
-.section-image img {
+/* BeerCSS caps images inside buttons at icon size (1.5rem min and max) */
+.section-image .image-zoom > img {
     display: block;
     inline-size: 100%;
     block-size: auto;
+    min-inline-size: 0;
+    max-inline-size: none;
+    min-block-size: 0;
+    max-block-size: none;
+    margin: 0;
 }
 
 @media (max-width: 600px) {
@@ -56,6 +62,60 @@ article.extra-large {
     aside.section-image.sized {
         inline-size: calc(var(--image-width) + 2rem);
     }
+}
+
+/* a section image is a button that opens it full size */
+.image-zoom {
+    all: unset;
+    display: block;
+    inline-size: 100%;
+    cursor: zoom-in;
+    border-radius: 0.5rem;
+}
+
+.image-zoom:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgb(0 0 0 / 0.8);
+    cursor: zoom-out;
+}
+
+/* a solid backdrop so text behind a transparent diagram doesn't show through */
+.lightbox-frame {
+    display: flex;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: var(--surface);
+}
+
+.lightbox-frame img {
+    max-inline-size: 100%;
+    max-block-size: calc(100vh - 6rem);
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    color: #fff;
+}
+
+/* black-line diagrams marked |invert get light lines on the dark theme */
+body.dark img.dark-invert {
+    filter: invert(1) hue-rotate(180deg);
 }
 
 /* keeps a section's floated image from spilling into the next section */

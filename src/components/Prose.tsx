@@ -1,4 +1,5 @@
-import { Fragment, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
+import SectionImage from './SectionImage'
 
 // Order matters: code first (so markup inside `...` isn't touched by the
 // bold/italic/link passes), then links, then bold, then italic.
@@ -51,15 +52,26 @@ interface ProseProps {
 }
 
 const IMAGE = /^!\[([^\]]*)]\(([^)]+)\)$/
-// "alt text|120" or "alt text|120x80"
-const IMAGE_WIDTH = /^(.*?)\|(\d+)(?:x\d+)?$/
+
+// "alt text|120", "alt text|120x80", "alt text|invert", "alt text|invert|120"
+const parseImageAlt = (raw: string) => {
+    const [alt, ...options] = raw.split('|')
+    const width = options.find((o) => /^\d+(x\d+)?$/.test(o.trim()))
+    return {
+        alt: alt.trim(),
+        width: width ? parseInt(width) : undefined,
+        invert: options.some((o) => o.trim() === 'invert'),
+    }
+}
 
 /**
  * Renders plain-prose markdown: paragraphs separated by a blank line, with
  * inline `code`, **bold**, *italic*, and [links](url). A paragraph that is
- * only `![alt](src)` becomes a floated image beside the text, and
- * `![alt|120](src)` sets its width in pixels, the same syntax Obsidian uses
- * (a height, as in `|120x80`, is ignored so the image keeps its shape). No headings or
+ * only `![alt](src)` becomes a floated image beside the text that opens full
+ * size when clicked. Options go after pipes in the alt text: `|120` sets the
+ * width in pixels, the same syntax Obsidian uses (a height, as in `|120x80`,
+ * is ignored so the image keeps its shape), and `|invert` flips a black-line
+ * diagram to light lines in dark mode. No headings or
  * lists - project bodies don't use them, and Project.tsx renders each
  * "## Heading" section's own <h6> separately before this ever sees the text.
  */
@@ -75,21 +87,13 @@ const Prose = (props: ProseProps) => {
             {paragraphs.map((paragraph, index) => {
                 const image = IMAGE.exec(paragraph)
                 if (image) {
-                    const sized = IMAGE_WIDTH.exec(image[1])
-                    const alt = sized ? sized[1].trim() : image[1]
-                    // read by .section-image in App.css
-                    const style = sized
-                        ? ({
-                              '--image-width': `${sized[2]}px`,
-                          } as CSSProperties)
-                        : undefined
                     return (
-                        <aside
+                        <SectionImage
                             key={index}
-                            className={`${props.imageSide ?? 'right'} section-image padding${sized ? ' sized' : ''}`}
-                            style={style}>
-                            <img src={image[2]} alt={alt} />
-                        </aside>
+                            src={image[2]}
+                            side={props.imageSide ?? 'right'}
+                            {...parseImageAlt(image[1])}
+                        />
                     )
                 }
                 return (
