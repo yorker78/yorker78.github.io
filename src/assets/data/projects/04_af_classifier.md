@@ -1,7 +1,7 @@
 ---
 name: 'Atrial Fibrillation Detection'
 subtitle: 'Classifying ECG Recordings with DNNs, CNNs, and RNNs'
-skills: [Python, Keras, PyTorch, NumPy, Jupyter Notebook]
+skills: [Python, Keras, NumPy, Jupyter Notebook]
 context: 'Class Project'
 timeFrame: '2 Weeks'
 teamSize: 'Solo Project'
