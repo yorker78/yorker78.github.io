@@ -14,9 +14,15 @@ draft: true
 
 ## Project Overview
 
+
+![Map of 21,328 New York City Airbnb listings colored by nightly price, with Manhattan the brightest and most expensive and the outer boroughs mostly under $150](/assets/img/airbnb_map.png)
+
 This was the final project for my first machine learning course, predicting the nightly price of Airbnb listings in New York City from the data Airbnb publishes about them. The work was split across three roles: one teammate built the baseline model and gathered outside data, another compared model types and tuned the final model, and I did the feature engineering.
 
 ## Problem Statement
+
+
+![Histogram of nightly prices up to $1,000 in $25 bins, peaking around $75 with a long tail to the right and a median of $154; 2.8% of listings above $1,000 are not shown](/assets/img/airbnb_prices.svg)
 
 Airbnb's rental market is young enough that pricing is still pretty inconsistent, so the question was how much of a listing's price can be predicted from where it is and how it's listed. The dataset is large even limited to New York City, and location is obviously a big part of price, but raw latitude and longitude aren't a very useful way to hand location to a model.
 

@@ -20,6 +20,9 @@ This is a small neural network library I built over a series of labs in MSOE's D
 
 ## Problem Statement
 
+
+![Softmax probabilities for three classes, A, B, and C, as A's logit rises from -6 to 6, with B's logit fixed at 1 and C's at 0. A's probability climbs in an S-curve toward 1 while B's and C's fall toward 0, and the three always sum to 1](/assets/img/softmax.svg)
+
 The point of the labs was to understand what autograd is doing by doing it yourself. For each layer I had to derive the gradients, implement them, and test them, and at the end, use the finished library to redo two earlier labs that had originally been built with PyTorch's own tools: a simple network that learns to rotate points in 2D, and an image classifier.
 
 ## Process & Solution
@@ -30,7 +33,8 @@ I derived each layer's gradients by hand on paper first, then wrote the unit tes
 
 ## Results
 
-![Softmax probabilities for three classes, A, B, and C, as A's logit rises from -6 to 6, with B's logit fixed at 1 and C's at 0. A's probability climbs in an S-curve toward 1 while B's and C's fall toward 0, and the three always sum to 1](/assets/img/softmax.svg)
+
+![Training and testing accuracy on Fashion-MNIST over 50 epochs with the fixed library, climbing to about 85% on training data and 83% on test data](/assets/img/nn_fmnist_accuracy.png)
 
 The library worked on the rotation lab. The network's two weight matrices multiplied out to within a few thousandths of the actual rotation matrix. I tried to push it further by tuning hyperparameters, but the only thing that consistently helped was widening the hidden layer, which also scaled the result by 2, so I trained for many more epochs instead.
 

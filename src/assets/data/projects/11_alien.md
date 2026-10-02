@@ -14,6 +14,9 @@ draft: true
 
 ## Project Overview
 
+
+![The game's help screen in a terminal, introducing Ripley as the last survivor of the Nostromo trying to escape the Xenomorph](/assets/img/xeno_intro.png)
+
 This is a text-based take on the classic Hunt the Wumpus, reskinned around the Alien movies, that a classmate and I built for MSOE's procedural and object-oriented C++ course. You play Ripley, working your way through a ship to track down a Xenomorph using clues from the rooms around you, with items like a flamethrower, a loader suit, and a motion tracker, and hazards like airlocks to avoid.
 
 ## Problem Statement
@@ -27,6 +30,9 @@ I wrote the characters, Ripley and the Alien, and the game controller that runs 
 For handling input, I used the command pattern. Every action the player can take, from moving in each direction to firing the flamethrower or opening an airlock, is its own command class, and the controller just figures out which one the player typed and runs it. That meant adding a new action was a matter of writing one new class rather than growing a giant conditional in the game loop.
 
 ## Results
+
+
+![A terminal session in debug mode: after each move the game prints the full ship map, with R for Ripley and A for the Alien, along with clues like hearing a rush of air to the east](/assets/img/xeno_debug.png)
 
 The game worked, including the debug mode the assignment required, which shows the full map of the ship and updates it with every action. The Alien also moved toward the player every turn. The problem is that the spec said the monster wasn't supposed to move, and both of us missed that when we read it.
 
