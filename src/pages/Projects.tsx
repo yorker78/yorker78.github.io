@@ -18,6 +18,14 @@ export interface SkillData {
 
 export type ProjectData = LoadedProject
 
+// Only skills some published project uses, so a cut project or a draft
+// doesn't leave a filter chip that matches nothing. skills.json also keeps
+// dark-mode flags for icons on the Work page.
+const usedSkills = new Set(
+    projects.flatMap((project) => project.skills.map((skill) => skill.name))
+)
+const filterSkills = skills.filter((skill) => usedSkills.has(skill.name))
+
 const Projects = (props: ProjectsProps) => {
     const { active, slug } = props
 
@@ -87,7 +95,7 @@ const Projects = (props: ProjectsProps) => {
                 Skip to projects
             </button>
             <SkillFilter
-                skills={skills}
+                skills={filterSkills}
                 activeSkills={activeSkills}
                 onToggleSkill={toggleSkill}
             />

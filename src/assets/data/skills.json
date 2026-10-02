@@ -16,10 +16,6 @@
         "className": "devicon-electron-original"
     },
     {
-        "name": "Figma",
-        "className": "devicon-figma-plain"
-    },
-    {
         "name": "Storybook",
         "className": "devicon-storybook-plain"
     },
@@ -30,19 +26,6 @@
     {
         "name": "Expo Router",
         "className": "devicon-expo-original",
-        "darkInvert": true
-    },
-    {
-        "name": "Tailwind",
-        "className": "devicon-tailwindcss-original"
-    },
-    {
-        "name": "Bootstrap",
-        "className": "devicon-bootstrap-plain"
-    },
-    {
-        "name": "Node Express",
-        "className": "devicon-express-original",
         "darkInvert": true
     },
     {
@@ -93,14 +76,6 @@
     {
         "name": "Spring Boot",
         "className": "devicon-spring-original"
-    },
-    {
-        "name": "Hibernate",
-        "className": "devicon-hibernate-plain"
-    },
-    {
-        "name": "Cucumber",
-        "className": "devicon-cucumber-plain"
     },
     {
         "name": "Maven",
@@ -214,18 +189,6 @@
         "className": "devicon-kubernetes-plain"
     },
     {
-        "name": "AWS",
-        "className": "devicon-amazonwebservices-plain-wordmark"
-    },
-    {
-        "name": "DynamoDB",
-        "className": "devicon-dynamodb-plain"
-    },
-    {
-        "name": "Digital Ocean",
-        "className": "devicon-digitalocean-original"
-    },
-    {
         "name": "GitLab CI",
         "className": "devicon-gitlab-plain"
     },
@@ -243,9 +206,5 @@
         "name": "TailScale",
         "className": "ndevicon-tailscale-original",
         "darkInvert": true
-    },
-    {
-        "name": "Postman",
-        "className": "devicon-postman-plain"
     }
 ]
