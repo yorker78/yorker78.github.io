@@ -187,3 +187,10 @@ i.ndevicon-tailscale-original.colored {
     background-size: 100%;
     background-repeat: no-repeat;
 }
+
+i.ndevicon-tanstack-plain.colored {
+    background-image: url('/assets/img/tanstack.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}

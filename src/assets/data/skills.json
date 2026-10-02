@@ -12,6 +12,11 @@
         "className": "devicon-reactrouter-plain"
     },
     {
+        "name": "TanStack Router",
+        "className": "ndevicon-tanstack-plain",
+        "darkInvert": true
+    },
+    {
         "name": "Electron",
         "className": "devicon-electron-original"
     },
@@ -26,6 +31,11 @@
     {
         "name": "Expo Router",
         "className": "devicon-expo-original",
+        "darkInvert": true
+    },
+    {
+        "name": "Node Express",
+        "className": "devicon-express-original",
         "darkInvert": true
     },
     {

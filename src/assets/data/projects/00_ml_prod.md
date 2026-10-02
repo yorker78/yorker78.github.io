@@ -1,7 +1,7 @@
 ---
 name: 'Home Price ML Pipeline'
 subtitle: 'Self-Retraining Price Model with Drift Tracking'
-skills: [Python, Scikit-Learn, Docker, PostgreSQL, Flask, Jupyter Notebook]
+skills: [Python, Scikit-Learn, Pandas, Docker, PostgreSQL, Flask, Jupyter Notebook]
 context: 'Class Project'
 timeFrame: '11 Weeks'
 teamSize: 'Solo Project'
