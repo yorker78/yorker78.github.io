@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; bgcolor="transparent"; pad=0.3; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor="white", color="none", margin="0.18,0.1"]; edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=12, penwidth=1.6, arrowsize=0.8];
+  users [label="Students, guardians,\npathologists", shape=box, style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  gitlab [label="GitLab repo\n+ container registry", fillcolor="#8f9689"];
+  subgraph cluster_k8s { label="Kubernetes on a home server"; fontname="Helvetica"; fontcolor="#8f9689"; color="#8f9689"; style="rounded,dashed";
+    flux [label="Flux + GitLab agent\n(GitOps)", fillcolor="#9d6fd9"];
+    ts [label="Tailscale Funnel\ningress", fillcolor="#9d6fd9"];
+    fe [label="Frontend\nReact + Phaser, NGINX", fillcolor="#2e9b56"];
+    auth [label="Authentication\nFastAPI", fillcolor="#2e9b56"]; lp [label="Learning plan\nFastAPI", fillcolor="#2e9b56"]; audio [label="Audio websocket\nFastAPI + wav2vec2", fillcolor="#2e9b56"];
+    db [label="MySQL\nStatefulSet", shape=cylinder, style=filled, fillcolor="#c27a1a"];
+    ts -> fe; ts -> auth; ts -> lp; ts -> audio; auth -> db; lp -> db; audio -> db; }
+  users -> ts [label="HTTPS"]; gitlab -> flux [label="watches"]; flux -> fe [style=dashed, label="deploys"];
+}

@@ -23,12 +23,16 @@ Hello, Audrey! is a browser game meant to make speech therapy something kids wan
 
 ## Problem Statement
 
+
+![kubectl output showing the learning plan service's pod, service, deployment, and replica set running in the cluster](/assets/img/audrey_kubectl.png)
+
 The original scope was only the game. The sponsor was going to provide the speech recognition models and the backend for tracking a student's learning plan, and we would build the game on top of them. At the end of the first semester, the sponsor asked us to take on the backend as well, along with two new kinds of users: speech pathologists who create lessons and review progress, and guardians who could keep an eye on their kid's account. The AWS environment we'd been promised never arrived, and after that meeting the sponsor stopped responding, so we made the remaining product decisions ourselves, on a budget of zero dollars.
 
 ## Process & Solution
 
 
-![kubectl output showing the learning plan service's pod, service, deployment, and replica set running in the cluster](/assets/img/audrey_kubectl.png)
+
+![Cluster diagram: students, guardians, and pathologists reach a Tailscale Funnel ingress on a home server's Kubernetes cluster, which routes to the frontend and the authentication, learning plan, and audio websocket services backed by MySQL, while Flux and the GitLab agent deploy from the GitLab repository](/assets/img/audrey_cluster.svg)
 
 The first big decision was the game engine. I was in favor of PixiJS, but I was also the only one on the team with web experience, and PixiJS was too JavaScript-forward for everyone else to be productive in. Another team member found Phaser, which the rest of the team was much more comfortable with, so that's what we built on. On the front end I built the player character, with player-controlled movement and walking animations for all four directions plus an idle animation.
 

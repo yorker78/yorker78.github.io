@@ -1,0 +1,11 @@
+digraph G { rankdir=TB; bgcolor="transparent"; pad=0.3; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor="white", color="none", margin="0.18,0.1"]; edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=12, penwidth=1.6, arrowsize=0.8]; nodesep=0.5; ranksep=0.35;
+  x [label="Input x", fillcolor="#8f9689"];
+  l1 [label="Linear  W1, b1", fillcolor="#2e9b56"]; relu [label="ReLU", fillcolor="#2e9b56"]; l2 [label="Linear  W2, b2", fillcolor="#2e9b56"];
+  y [label="Labels y", fillcolor="#8f9689"]; sm [label="Softmax + cross-entropy", fillcolor="#2e9b56"];
+  reg [label="L2 regularization\non W1, W2", fillcolor="#2e9b56"]; sum [label="Sum = loss", fillcolor="#c27a1a"];
+  { rank=same; y; sm; }
+  { rank=same; reg; sum; }
+  x -> l1 -> relu -> l2 -> sm -> sum; y -> sm; reg -> sum;
+  edge [color="#9d6fd9", fontcolor="#9d6fd9", style=dashed, constraint=false];
+  sum:e -> sm:e [label=" gradients"]; sm:e -> l2:e; l2:e -> relu:e; relu:e -> l1:e;
+}

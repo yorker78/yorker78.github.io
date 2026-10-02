@@ -1,0 +1,9 @@
+digraph G { rankdir=TB; bgcolor="transparent"; pad=0.3; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor="white", color="none", margin="0.18,0.1"]; edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=12, penwidth=1.6, arrowsize=0.8]; ranksep=0.3;
+  in [label="ECG, first 9 s", shape=box, style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  conv [label="Conv1D x2, 4 filters", fillcolor="#2e9b56", width=2.8];
+  gru [label="Bidirectional GRU x3, 128 units", fillcolor="#9d6fd9", width=2.8];
+  dense [label="Dense 128 + dropout, x2", fillcolor="#c27a1a", width=2.8];
+  out [label="Softmax, 4 classes", fillcolor="#8f9689", width=2.8];
+  cls [label="Normal, AF, Other, Noisy", shape=box, style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  in -> conv -> gru -> dense -> out -> cls;
+}

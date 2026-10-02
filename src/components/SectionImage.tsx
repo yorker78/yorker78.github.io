@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 
 interface SectionImageProps {
     src: string
@@ -52,27 +53,31 @@ const SectionImage = (props: SectionImageProps) => {
                 onClick={() => setOpen(true)}>
                 <img src={src} alt={alt} className={imgClass} />
             </button>
-            {open && (
-                <div
-                    className='lightbox'
-                    role='dialog'
-                    aria-modal='true'
-                    aria-label={alt || 'Enlarged image'}
-                    onClick={() => setOpen(false)}>
-                    {/* the backdrop is on the frame, so the dark-mode
-                        invert filter on the image doesn't flip it too */}
-                    <div className='lightbox-frame'>
-                        <img src={src} alt={alt} className={imgClass} />
-                    </div>
-                    <button
-                        ref={close}
-                        className='circle transparent lightbox-close'
-                        aria-label='Close'
+            {/* rendered into <body> so nothing in the card, like the
+                link buttons' z-index, can stack on top of it */}
+            {open &&
+                createPortal(
+                    <div
+                        className='lightbox'
+                        role='dialog'
+                        aria-modal='true'
+                        aria-label={alt || 'Enlarged image'}
                         onClick={() => setOpen(false)}>
-                        <i aria-hidden>close</i>
-                    </button>
-                </div>
-            )}
+                        {/* the backdrop is on the frame, so the dark-mode
+                        invert filter on the image doesn't flip it too */}
+                        <div className='lightbox-frame'>
+                            <img src={src} alt={alt} className={imgClass} />
+                        </div>
+                        <button
+                            ref={close}
+                            className='circle transparent lightbox-close'
+                            aria-label='Close'
+                            onClick={() => setOpen(false)}>
+                            <i aria-hidden>close</i>
+                        </button>
+                    </div>,
+                    document.body
+                )}
         </aside>
     )
 }

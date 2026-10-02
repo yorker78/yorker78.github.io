@@ -24,6 +24,9 @@ The data is messy in two ways. The recordings range from about 9 to 60 seconds, 
 
 ## Process & Solution
 
+
+![The final network: the first 9 seconds of an ECG pass through two Conv1D layers with 4 filters, three bidirectional GRU layers of 128 units, two dense layers of 128 with dropout, and a softmax over normal, AF, other, and noisy](/assets/img/af_network.svg)
+
 I trimmed every recording to its first 9 seconds to get a uniform input. I chose that over padding or sampling windows because, looking at the plots, a lot of the important signal seemed to be early in the recording, and honestly because it was faster to implement. To counter the imbalance, each class was weighted by its inverse frequency raised to the 0.875 power, which I settled on after some tinkering as a middle ground between under- and over-representing the rarer classes.
 
 Tuning all three networks at once would have made the grid search space explode, so I tuned them in blocks. The DNN was searched first, its best dense layers became the dense block of the CNN, and the CNN's best convolutional layers were then built into the RNN. Even then the searches were large, 243 combinations for the DNN and 1,296 for the CNN, so each ran for only 5 epochs.

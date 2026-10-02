@@ -48,4 +48,7 @@ A few professors used Canvas Capture. This past school year was meant to be a la
 
 ## What Could Be Improved
 
+
+![CI diagram: every push runs a GitLab pipeline that builds Docker images, installs with pnpm, checks formatting, linting, and types, and runs Vitest with coverage; tags also build Windows, Linux, and documentation releases and run Stryker mutation tests, while Travis CI builds the macOS release and publishes the .dmg to GitHub](/assets/img/canvascapture_ci.svg)
+
 The pipeline is the thing I'd do differently. I'd been offered a Mac Mini to use as a local GitLab runner, but I went with the "official" and "recommended" tools instead. By the time I understood how much time Travis and the hosted runners were going to cost me, the Mac Mini wasn't available anymore. I think the bigger mistake was not giving myself a point where I'd stop trying to fix it and switch to manual releases, since that's where we ended up anyway, just a sprint and a half later. I'd also spend more time early on learning the tooling we inherited, since pnpm and the monorepo slowed down my first semester more than they should have. And I'd get the token storage solved before building on top of it, because without it the server-side version can't really be handed to a professor to connect to MSOE's Canvas.

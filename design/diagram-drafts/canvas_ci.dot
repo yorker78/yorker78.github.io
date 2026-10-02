@@ -1,0 +1,11 @@
+digraph G { rankdir=LR; bgcolor="transparent"; pad=0.3; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor="white", color="none", margin="0.18,0.1"]; edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=12, penwidth=1.6, arrowsize=0.8];
+  subgraph cluster_gl { label="GitLab pipeline (every push)"; fontname="Helvetica"; fontcolor="#8f9689"; color="#8f9689"; style="rounded,dashed";
+    docker [label="Docker\nbuild images", fillcolor="#8f9689"]; install [label="Install\npnpm", fillcolor="#8f9689"];
+    check [label="Check\nformat, lint,\ntypecheck", fillcolor="#2e9b56"]; test [label="Test\nVitest + coverage", fillcolor="#2e9b56"];
+    rel [label="Release (tags)\nWindows, Linux,\ndocs site", fillcolor="#c27a1a"]; mut [label="Mutation tests\nStryker (tags)", fillcolor="#9d6fd9"];
+    docker -> install -> check -> test -> rel -> mut; }
+  subgraph cluster_tr { label="Travis CI (tags on main)"; fontname="Helvetica"; fontcolor="#8f9689"; color="#8f9689"; style="rounded,dashed";
+    mac [label="macOS build", fillcolor="#2e9b56"]; gh [label="GitHub release\n.dmg", fillcolor="#c27a1a"]; mac -> gh; }
+  tag [label="git tag", shape=box, style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  tag -> rel [style=dashed]; tag -> mac [style=dashed];
+}

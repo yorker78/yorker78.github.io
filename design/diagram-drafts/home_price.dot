@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; bgcolor="transparent"; pad=0.3; nodesep=0.35; ranksep=0.45; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor="white", color="none", margin="0.18,0.1"]; edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=12, penwidth=1.6, arrowsize=0.8];
+  sim [label="Simulator\n(home sale events)", fillcolor="#8f9689"];
+  subgraph cluster_pg { label="PostgreSQL"; fontname="Helvetica"; fontcolor="#8f9689"; color="#8f9689"; style="rounded,dashed";
+    raw [label="raw events", shape=cylinder, style=filled, fillcolor="#9d6fd9"];
+    clean [label="cleaned events", shape=cylinder, style=filled, fillcolor="#9d6fd9"];
+    models [label="models", shape=cylinder, style=filled, fillcolor="#9d6fd9"];
+    preds [label="predictions", shape=cylinder, style=filled, fillcolor="#9d6fd9"]; }
+  cleanjob [label="Cleaning job\nevery 15 min\n+ population, schools", fillcolor="#2e9b56"];
+  train [label="Training job\nRandom Forest", fillcolor="#2e9b56"];
+  pred1 [label="Prediction service\nfirst model", fillcolor="#c27a1a"];
+  pred2 [label="Dynamic prediction\nservice, newest model", fillcolor="#c27a1a"];
+  evalp [label="Evaluation pipeline\nevery 15 min", fillcolor="#2e9b56"];
+  sim -> raw -> cleanjob -> clean; clean -> train -> models -> pred2;
+  clean -> evalp; evalp -> pred1 [label="batch"]; evalp -> pred2 [label="batch"]; evalp -> preds [label="predicted vs actual"];
+}

@@ -27,7 +27,7 @@ The point of the labs was to understand what autograd is doing by doing it yours
 
 ## Process & Solution
 
-![Diagram of a fully connected network with three inputs, hidden layers of four, four, and three nodes, and one output, with an arrow pointing from the output back to the inputs](/assets/img/backprop.png)
+![Diagram of a fully connected network with three inputs, hidden layers of four, four, and three nodes, and one output, with an arrow pointing from the output back to the inputs|invert](/assets/img/backprop.png)
 
 I derived each layer's gradients by hand on paper first, then wrote the unit tests from those same derivations, which is why most of the tests use a single sample and small, easy numbers I could work out myself. The library stores samples as columns rather than rows, so every sum and mean has to run along the right axis, and the assignment combined softmax with cross-entropy into one layer, since their derivatives are much simpler together than apart.
 
@@ -41,5 +41,8 @@ The library worked on the rotation lab. The network's two weight matrices multip
 The image classifier was a different story. On CIFAR-10, the loss started around 5×10¹⁹ and the accuracy sat at exactly 100% for both training and testing across all 1,000 epochs, which isn't something a real model does. I already knew the softmax layer's forward pass was summing across the batch instead of across the classes when I turned it in, and I told my professor at the time. After the class was over, I went back through it with Claude, and it turned out the backward pass was wrong too. It used the raw inputs where it should have used the softmax probabilities, and my tests passed anyway because they came from the same hand derivation as the code. Both are fixed now, with the gradients checked against PyTorch's autograd, but re-running the classifier afterward showed they weren't the whole story. The network was collapsing to the same output for every image. Its weights started at a scale far too large for the number of inputs, so the first few steps blew up the loss and switched off every ReLU, and the accuracy calculation counted the resulting ties as correct, which is where the 100% came from. The layers were also overwriting each other's gradients instead of adding them together, so the regularization never took effect. With all of that fixed, the same network reaches 83% test accuracy on Fashion-MNIST and 49% on CIFAR-10 after 50 epochs.
 
 ## What Could Be Improved
+
+
+![Computation graph of the image classifier: input, linear, ReLU, linear, and softmax with cross-entropy against the labels, summed with L2 regularization into the loss, with dashed arrows carrying gradients backward through each layer](/assets/img/nn_graph.svg)
 
 The tests are what I'd change. Tests I derived by hand from the same math as the implementation could only ever confirm that the code matched my derivation, not that the derivation was right, and single-sample tests with symmetric labels couldn't catch anything that depended on the batch dimension. Checking every layer against autograd or a numerical gradient from the start, with batches of more than one sample and labels that differ between them, would have caught both bugs before the image classifier ever ran.

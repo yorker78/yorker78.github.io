@@ -1,0 +1,15 @@
+digraph G { rankdir=TB; bgcolor="transparent"; pad=0.3; nodesep=0.25; ranksep=0.55;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor="white", color="none", margin="0.16,0.08"];
+  edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=12, penwidth=1.6];
+  gc [label="GameController\nactionMap: letter or word -> Command\nprints the allowed commands each turn,\nreads input, calls execute()", fillcolor="#8f9689"];
+  cmd [label="Command (abstract)\nisAllowed()\nexecute()\nprintCommand()", fillcolor="#c27a1a"];
+  gc -> cmd [arrowhead=vee, arrowtail=diamond, dir=both, label=" holds 12"];
+  subgraph cluster_move { label="Movement"; fontname="Helvetica"; fontcolor="#8f9689"; color="#8f9689"; style="rounded,dashed";
+    n [label="North", fillcolor="#2e9b56"]; s [label="South", fillcolor="#2e9b56"]; e [label="East", fillcolor="#2e9b56"]; w [label="West", fillcolor="#2e9b56"]; v [label="Vent", fillcolor="#2e9b56"]; }
+  subgraph cluster_items { label="Items"; fontname="Helvetica"; fontcolor="#8f9689"; color="#8f9689"; style="rounded,dashed";
+    f [label="Flamethrower", fillcolor="#9d6fd9"]; t [label="Tracker", fillcolor="#9d6fd9"]; c [label="Coolant", fillcolor="#9d6fd9"]; a [label="Airlock", fillcolor="#9d6fd9"]; }
+  subgraph cluster_game { label="Game"; fontname="Helvetica"; fontcolor="#8f9689"; color="#8f9689"; style="rounded,dashed";
+    q [label="Quit", fillcolor="#8f9689"]; h [label="Help", fillcolor="#8f9689"]; d [label="Debug", fillcolor="#8f9689"]; }
+  edge [arrowhead=empty, dir=back, arrowtail=empty];
+  cmd -> {n s e w v f t c a q h d} [dir=back];
+}

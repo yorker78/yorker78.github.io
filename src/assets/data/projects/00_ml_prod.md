@@ -26,6 +26,9 @@ The premise of the course is that a model trained once and deployed doesn't stay
 
 ## Process & Solution
 
+
+![Pipeline diagram: the simulator writes raw events to PostgreSQL, a cleaning job every 15 minutes adds population and school data, a training job stores new Random Forest models, a dynamic prediction service loads the newest model, and an evaluation pipeline sends batches to both prediction services and records predicted versus actual prices](/assets/img/home_price_pipeline.svg)
+
 I tested five regressors, and a Random Forest won by a wide margin, with an R² of 0.993 and a MAPE around 3.5%. That was too good to be true, and it was: the simulator re-samples the same ~21,000 King County sales, so test records were also showing up in the training data, which my professor confirmed to the class after the second project. It also made feature engineering hard to judge. Converting latitude and longitude to polar coordinates around the center of Seattle, scaling lot and living sizes against the 15 nearest neighbors, and a population to schools ratio all changed the R² somewhere around the sixth significant digit, so I kept all of them with the plan of re-testing once new data came in.
 
 The model and all of its preprocessing are bundled into a single scikit-learn Pipeline, which was the newest concept in the course for me, since I'd expected to write my own functions to transform the data before passing it to `model.predict()`. The pickled pipeline came out to at least 300MB, and Postgres simply rejected it when the training job tried to store it. I trimmed it down through trial and error on the Random Forest's hyperparameters, checking the error metrics and the size of the model after each change. In hindsight I think I may have been hitting a query size limit, since the job hex-encodes the pickle straight into the insert statement, which doubles its size, but I didn't think of that at the time.

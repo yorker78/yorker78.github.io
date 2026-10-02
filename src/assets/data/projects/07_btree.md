@@ -14,6 +14,9 @@ draft: true
 
 ## Project Overview
 
+
+![GraphViz render of a tree built from 30 random keys, three levels deep, with each node's keys between the pointers to its children|invert](/assets/img/btree_tree.svg)
+
 This is an on-disk B-tree storage engine I wrote in C++ for MSOE's Distributed Storage Systems course. It stores key/value pairs in fixed-size pages of a single file, with the page size and node width configurable from the command line, and it comes with a GTest unit test suite, a randomized read and write benchmark harness, and a GraphViz export for seeing the shape of the tree.
 
 ## Problem Statement
@@ -21,6 +24,9 @@ This is an on-disk B-tree storage engine I wrote in C++ for MSOE's Distributed S
 B-trees are how databases keep data on disk searchable without reading the whole file, and the assignment was to build one where every node is a page on disk rather than an object in memory. The standard page size is 4KB, but my laptop uses a 16KB page size, so I was also asked to find out whether there was a measurable difference in performance between the two.
 
 ## Process & Solution
+
+
+![Page layout to scale for a 4 KB page: page 0 holds the root page index and node count, and each node page holds 12 bytes of index, occupancy, and leaf flag, 30 child page indices, and 29 key/value pairs of 64 bytes each, with the rest padding](/assets/img/btree_page.svg)
 
 Each node takes up exactly one page. The file starts with a header page that was only supposed to hold the index of the root node, but I also stored the number of nodes there, since the rest of the page was going unused and it made allocating new nodes simple. The spec also called for each node to store its parent's index. I stored the node's own index instead, first for debugging and then because it was convenient, followed by its occupancy, whether it's a leaf, the indices of its children, and its key/value pairs.
 

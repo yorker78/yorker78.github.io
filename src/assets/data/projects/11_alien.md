@@ -25,6 +25,9 @@ The assignment had a lot of specific rules. The map had to have between 25 and 6
 
 ## Process & Solution
 
+
+![Class diagram of the Command pattern: the game controller maps each typed letter or word to one of 12 commands, all derived from an abstract Command with isAllowed, execute, and printCommand, grouped into movement, items, and game controls](/assets/img/xeno_commands.svg)
+
 I wrote the characters, Ripley and the Alien, and the game controller that runs the turn loop, while my classmate built the rooms and items. The map was the hardest part to get right. We wanted it to be essentially a 5x5 square, but with each row offset from the ones next to it, so a room's neighbors aren't the ones you'd expect from a normal grid. Generating that turned out to be more difficult than it needed to be, and I think the way we framed it is a big part of why.
 
 For handling input, I used the command pattern. Every action the player can take, from moving in each direction to firing the flamethrower or opening an airlock, is its own command class, and the controller just figures out which one the player typed and runs it. That meant adding a new action was a matter of writing one new class rather than growing a giant conditional in the game loop.
