@@ -35,5 +35,21 @@
         <div id="root"></div>
         <script src="https://acrobatservices.adobe.com/view-sdk/viewer.js"></script>
         <script type="module" src="/src/main.tsx"></script>
+        <!-- GoatCounter only counts the URL path, and every page here lives
+             in the hash (#/projects/<slug>), so each route is counted here
+             instead of on load. It skips localhost on its own. -->
+        <script>
+            const countRoute = () =>
+                window.goatcounter?.count?.({
+                    path: '/' + (location.hash || '#/about'),
+                })
+            window.addEventListener('hashchange', countRoute)
+        </script>
+        <script
+            data-goatcounter="https://yorker78.goatcounter.com/count"
+            data-goatcounter-settings='{"no_onload": true}'
+            async
+            src="//gc.zgo.at/count.js"
+            onload="countRoute()"></script>
     </body>
 </html>
