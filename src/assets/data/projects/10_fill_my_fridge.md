@@ -9,7 +9,6 @@ role: 'Requirements Engineer & Developer'
 thumbnail: '/assets/img/nutrition.jpg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/fill-my-fridge'
-draft: true
 ---
 
 ## Project Overview

@@ -9,7 +9,6 @@ role: 'ML Engineer'
 thumbnail: '/assets/img/pytorch.svg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/nn-lib'
-draft: true
 ---
 
 ## Project Overview

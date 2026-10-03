@@ -9,7 +9,6 @@ role: 'ML Engineer'
 thumbnail: '/assets/img/af_thumb.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/af-detection'
-draft: true
 ---
 
 ## Project Overview

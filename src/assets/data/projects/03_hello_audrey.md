@@ -9,7 +9,6 @@ role: 'Architect & DevOps Engineer'
 thumbnail: '/assets/img/trt.svg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/hello-audrey'
-draft: true
 ---
 
 A speech therapy browser game built for a startup sponsor by a team of five. I designed the architecture and handled all of the deployment, a Kubernetes cluster on my own home server that deployed every merge to our development branch automatically.

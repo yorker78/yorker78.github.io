@@ -9,7 +9,6 @@ role: 'Developer'
 thumbnail: '/assets/img/btree.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/on-disk-b-tree'
-draft: true
 ---
 
 ## Project Overview

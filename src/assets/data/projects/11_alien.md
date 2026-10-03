@@ -9,7 +9,6 @@ role: 'Character & Controller Developer'
 thumbnail: '/assets/img/xeno.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/hunt-the-xenomorph'
-draft: true
 ---
 
 ## Project Overview

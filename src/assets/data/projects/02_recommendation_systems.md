@@ -9,7 +9,6 @@ role: 'ML Engineer'
 thumbnail: '/assets/img/recsys_thumb.svg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/traditional-recommenders'
-draft: true
 ---
 
 kNN and SVD recommenders built and evaluated on four rating datasets of up to 76 million ratings. Getting kNN to run at that scale meant tracking down a memory problem that reached 360GB on MSOE's supercomputer, which I eventually solved with batching.

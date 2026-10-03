@@ -9,7 +9,6 @@ role: 'Feature Engineer'
 thumbnail: '/assets/img/airbnb.svg'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/airbnb-price-prediction'
-draft: true
 ---
 
 ## Project Overview

@@ -9,7 +9,6 @@ role: 'ML Engineer'
 thumbnail: '/assets/img/mlops.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/home-price-ml-pipeline'
-draft: true
 ---
 
 A home price prediction system that retrains itself on new data, built as a set of Docker services around PostgreSQL. When the simulated market shifted, the original model's error rose from about 3.7% to 4.3%, while the retrained model held steady near 4%.

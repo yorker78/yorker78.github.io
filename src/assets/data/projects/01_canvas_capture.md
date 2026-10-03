@@ -9,7 +9,6 @@ role: 'DevOps Engineer & Backend Developer'
 thumbnail: '/assets/img/canvascapture.png'
 linkText: 'GitHub'
 linkURL: 'https://github.com/yorker78/canvas-capture'
-draft: true
 ---
 
 A desktop app that turns a professor's Canvas course data into reports, used by a few MSOE professors. I was the team's DevOps engineer and Canvas API expert, then rebuilt its backend on my own as TypeScript microservices with GraphQL and PostgreSQL.
