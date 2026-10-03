@@ -14,7 +14,6 @@ draft: true
 
 ## Project Overview
 
-
 ![GraphViz render of a tree built from 30 random keys, three levels deep, with each node's keys between the pointers to its children|invert](/assets/img/btree_tree.svg)
 
 This is an on-disk B-tree storage engine I wrote in C++ for MSOE's Distributed Storage Systems course. It stores key/value pairs in fixed-size pages of a single file, with the page size and node width configurable from the command line, and it comes with a GTest unit test suite, a randomized read and write benchmark harness, and a GraphViz export for seeing the shape of the tree.

@@ -37,7 +37,6 @@ This was the last assignment of my time at MSOE, across both degrees, and the fi
 
 ## Results
 
-
 ![Bar chart of F1 score on atrial fibrillation for each network: tuned DNN 0.08, tuned CNN 0, tuned RNN 0.16, and the final RNN after the longer training run 0.44](/assets/img/af_f1.svg)
 
 During tuning, the RNN actually had the lowest accuracy of the three networks, and it was also the only one that caught AF with any regularity. After the longer training run, the final network's accuracy was about 60%, barely above what predicting "normal" for everything would get, but its AUC rose to 0.74, its macro F1 across all four classes rose to 0.48, and its F1 score for AF went to 0.44, compared with 0.08 for the tuned DNN, 0 for the tuned CNN, and 0.16 for the tuned RNN before that run. It also got its noisy-recording F1 up to 0.43 from essentially zero for the first two networks. It still has trouble telling "other" rhythms apart from normal ones, though less than the other networks did.
