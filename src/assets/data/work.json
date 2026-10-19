@@ -1,7 +1,7 @@
 [
     {
         "previewTitle": "ADT",
-        "title": "ADT | Full Time",
+        "title": "ADT | Contract-to-hire, then Full Time",
         "subtitle": "API Integration with Google & Alexa",
         "linkURL": "https://www.adt.com/",
         "linkText": "ADT",
@@ -27,12 +27,12 @@
         "team": "Platform Integration",
         "role": "It App Developer",
         "startDate": "April 2021",
-        "endDate": "December 2022",
+        "endDate": "November 2022",
         "summary": "In my most recent job, I was working at ADT for Blue by ADT legacy support and newer ADT+ platform by maintaining the API integrations with Google Home and Assistant, and to a lesser degree Alexa. I also spent a fair amount of time working on the transition from a self-hosted solution to using the Google Cloud Platform with Docker. I enjoyed my time there, but recognized that if I did not finish my Bachelor's degree soon, my credits would expire and I would have to start over from scratch."
     },
     {
         "previewTitle": "Equifax",
-        "title": "Equifax | Full Time",
+        "title": "Equifax | Contract (via KR Elixir)",
         "subtitle": "API Development & New Product Creation",
         "linkURL": "https://www.equifax.com/",
         "linkText": "Equifax",
