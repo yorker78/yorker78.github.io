@@ -1,0 +1,34 @@
+# Billy York
+
+> Software engineer who builds and ships machine learning systems end to end, with a background in full-stack development and DevOps. M.S. Machine Learning (August 2026) and B.S. Software Engineering from the Milwaukee School of Engineering; over two years of professional experience at ADT and Equifax.
+
+This site is a single-page app, so the pages below need JavaScript. The links here go to plain sources where they exist.
+
+## Pages
+
+- [About](https://www.billyyork.com/#/about): background and skills
+- [Projects](https://www.billyyork.com/#/projects): project write-ups
+- [Work](https://www.billyyork.com/#/work): work experience
+- [Resume (PDF)](https://www.billyyork.com/assets/pdf/resume.pdf)
+
+## Projects
+
+- [Board Game Recommender](https://www.billyyork.com/#/projects/board-game-recommender): a two-tower recommender in PyTorch, trained on about 19 million BoardGameGeek ratings; [live demo](https://www.billyyork.com/bgg-recommender/) runs the model in the browser, [code and report](https://github.com/yorker78/bgg-recommender)
+- [Canvas Capture](https://www.billyyork.com/#/projects/canvas-capture): Canvas course reports, rebuilt as microservices
+- [Home Price ML Pipeline](https://www.billyyork.com/#/projects/home-price-ml-pipeline): self-retraining price model with drift tracking
+- [Homelab](https://www.billyyork.com/#/projects/homelab): self-hosted services and Kubernetes on one Proxmox host
+- [OneView](https://www.billyyork.com/#/projects/oneview): Equifax modular credit report
+- [Atrial Fibrillation Detection](https://www.billyyork.com/#/projects/atrial-fibrillation-detection): classifying ECG recordings with DNNs, CNNs, and RNNs
+- [Hello, Audrey!](https://www.billyyork.com/#/projects/hello-audrey): speech therapy browser game
+- [Neural Network Library](https://www.billyyork.com/#/projects/neural-network-library): hand-written backpropagation on PyTorch tensors
+- [Traditional Recommenders](https://www.billyyork.com/#/projects/traditional-recommenders): kNN and SVD on four large rating datasets
+- [On-Disk B-Tree](https://www.billyyork.com/#/projects/on-disk-b-tree): B-tree storage engine in C++
+- [MySQL vs. MongoDB](https://www.billyyork.com/#/projects/mysql-vs-mongodb): SQL vs. NoSQL database performance
+- [Airbnb Price Predictions](https://www.billyyork.com/#/projects/airbnb-price-predictions): NYC listing price regression
+- [Fill My Fridge](https://www.billyyork.com/#/projects/fill-my-fridge): requirements engineering for a meal-planning app
+- [Hunt the Xenomorph](https://www.billyyork.com/#/projects/hunt-the-xenomorph): alien-themed Hunt the Wumpus in C++
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/billy-york/)
+- [GitHub](https://github.com/yorker78)

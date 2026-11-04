@@ -1,7 +1,7 @@
 ---
 name: 'Canvas Capture'
 subtitle: 'Canvas Course Reports, Rebuilt as Microservices'
-skills: [Electron, React, TanStack Router, TypeScript, AntD, Storybook, Vite, Vitest, ESLint, Prettier, Stryker, pnpm, Node Express, Docker, Kubernetes, Prisma, GraphQL, PostgreSQL, GitLab CI, Travis CI]
+skills: [Electron, React, TypeScript, Node Express, GraphQL, Prisma, PostgreSQL, Docker, Kubernetes, GitLab CI]
 context: 'Multi-Class Project'
 timeFrame: '1 Year'
 teamSize: '4 People'

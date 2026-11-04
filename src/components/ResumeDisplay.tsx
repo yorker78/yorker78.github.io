@@ -78,7 +78,7 @@ const ResumeDisplay = () => {
                 <p
                     className='border round left-padding center-align middle-align primary'
                     style={{ height: '40px' }}>
-                    <strong>Last Updated:</strong>&nbsp;October 2026
+                    <strong>Last Updated:</strong>&nbsp;November 2026
                 </p>
             </div>
             <div className='s1 m2 l3'></div>

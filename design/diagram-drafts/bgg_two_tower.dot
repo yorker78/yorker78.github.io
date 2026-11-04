@@ -1,0 +1,16 @@
+digraph G { rankdir=TB; bgcolor="transparent"; pad=0.3; nodesep=0.5; ranksep=0.4; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, fontcolor="white", color="none", margin="0.18,0.1", width=2.9]; edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=12, penwidth=1.6, arrowsize=0.8];
+  rated [label="Games a user has rated\n(rating-weighted average, plain average, count)", shape=box, style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  games [label="Every game in the catalog\n(features, description, family)", shape=box, style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  user [label="User tower\ntwo-layer network", fillcolor="#2e9b56"];
+  game [label="Game tower\nlinear layer + family vector", fillcolor="#9d6fd9"];
+  ideal [label="\"Ideal game\" vector", fillcolor="#2e9b56"];
+  vecs [label="Game vectors", fillcolor="#9d6fd9"];
+  score [label="Cosine similarity\nwith a learned temperature", fillcolor="#c27a1a"];
+  top [label="Top 10 closest games", shape=box, style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  rated -> user -> ideal -> score;
+  games -> game -> vecs -> score;
+  score -> top;
+  { rank=same; rated; games; }
+  { rank=same; user; game; }
+  { rank=same; ideal; vecs; }
+}

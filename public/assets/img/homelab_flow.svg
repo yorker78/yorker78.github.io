@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="908" viewBox="0 0 400 454" font-family="Helvetica,sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#8f9689"/></marker></defs>
+<rect x="50" y="6" width="300" height="52" rx="8" fill="#8f9689"/><text x="200.0" y="28" font-size="15" font-weight="bold" fill="white">Claude</text><text x="200.0" y="47" font-size="12.5" fill="white">its own account and scoped token</text>
+<path d="M200 58V82" fill="none" stroke="#8f9689" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="50" y="84" width="300" height="52" rx="8" fill="#8f9689"/><text x="200.0" y="106" font-size="15" font-weight="bold" fill="white">Branch and pull request</text><text x="200.0" y="125" font-size="12.5" fill="white">Forgejo</text>
+<path d="M200 136V160" fill="none" stroke="#8f9689" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="50" y="162" width="300" height="52" rx="8" fill="#8f9689"/><text x="200.0" y="184" font-size="15" font-weight="bold" fill="white">Automated checks</text><text x="200.0" y="203" font-size="12.5" fill="white">terraform plan, Home Assistant config check</text>
+<path d="M200 214V238" fill="none" stroke="#8f9689" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="50" y="240" width="300" height="52" rx="8" fill="#4f8f75"/><text x="200.0" y="262" font-size="15" font-weight="bold" fill="white">I review and merge</text><text x="200.0" y="281" font-size="12.5" fill="white">main is protected, only I can merge</text>
+<path d="M150 292V316" fill="none" stroke="#8f9689" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M250 292V316" fill="none" stroke="#8f9689" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="6" y="318" width="190" height="52" rx="8" fill="#8f9689"/><text x="101.0" y="340" font-size="15" font-weight="bold" fill="white">terraform apply</text><text x="101.0" y="359" font-size="12.5" fill="white">on the self-hosted runner</text>
+<rect x="204" y="318" width="190" height="52" rx="8" fill="#8f9689"/><text x="299.0" y="340" font-size="15" font-weight="bold" fill="white">Git pull add-on</text><text x="299.0" y="359" font-size="12.5" fill="white">checks main every 5 minutes</text>
+<path d="M101 370V394" fill="none" stroke="#8f9689" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M299 370V394" fill="none" stroke="#8f9689" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="6" y="396" width="190" height="52" rx="8" fill="#8f9689"/><text x="101.0" y="418" font-size="15" font-weight="bold" fill="white">Proxmox VMs</text><text x="101.0" y="437" font-size="12.5" fill="white">Talos Kubernetes cluster</text>
+<rect x="204" y="396" width="190" height="52" rx="8" fill="#8f9689"/><text x="299.0" y="418" font-size="15" font-weight="bold" fill="white">Home Assistant</text><text x="299.0" y="437" font-size="12.5" fill="white">live smart home config</text>
+</svg>

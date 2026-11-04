@@ -4,6 +4,10 @@
         "className": "devicon-typescript-plain"
     },
     {
+        "name": "JavaScript",
+        "className": "devicon-javascript-plain"
+    },
+    {
         "name": "React",
         "className": "devicon-react-original"
     },
@@ -203,12 +207,16 @@
         "className": "devicon-gitlab-plain"
     },
     {
+        "name": "GitHub Actions",
+        "className": "devicon-githubactions-plain"
+    },
+    {
         "name": "Travis CI",
         "className": "devicon-travis-plain",
         "darkInvert": true
     },
     {
-        "name": "Debian-like Linux",
+        "name": "Linux",
         "className": "devicon-debian-plain",
         "darkInvert": true
     },
@@ -216,5 +224,29 @@
         "name": "TailScale",
         "className": "ndevicon-tailscale-original",
         "darkInvert": true
+    },
+    {
+        "name": "Terraform",
+        "className": "devicon-terraform-plain"
+    },
+    {
+        "name": "Grafana",
+        "className": "devicon-grafana-plain"
+    },
+    {
+        "name": "Prometheus",
+        "className": "devicon-prometheus-plain"
+    },
+    {
+        "name": "Proxmox",
+        "className": "devicon-proxmox-plain-wordmark"
+    },
+    {
+        "name": "Forgejo",
+        "className": "devicon-forgejo-plain"
+    },
+    {
+        "name": "Talos",
+        "className": "devicon-talos-plain"
     }
 ]

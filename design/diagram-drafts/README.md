@@ -15,5 +15,7 @@ dot -Tsvg home_price.dot -o home_price.svg
 | `nn_graph.svg` | Neural Network Library | What Could Be Improved |
 | `btree_page.svg` | On-Disk B-Tree | Process & Solution (drawn by `btree_page.mjs`, run with `node`) |
 | `xeno_commands.svg` | Hunt the Xenomorph | Process & Solution |
+| `bgg_two_tower.svg` | Board Game Recommender | Process & Solution |
+| `bgg_results.svg` | Board Game Recommender | Results (drawn by `bgg_results.mjs`, run with `node`) |
 
 Colors match the site's chart palette (green `#2e9b56`, purple `#9d6fd9`, amber `#c27a1a`, gray `#8f9689`), which stays readable on both the light and dark themes.
