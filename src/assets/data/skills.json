@@ -8,6 +8,14 @@
         "className": "devicon-javascript-plain"
     },
     {
+        "name": "HTML",
+        "className": "devicon-html5-plain"
+    },
+    {
+        "name": "CSS",
+        "className": "devicon-css3-plain"
+    },
+    {
         "name": "React",
         "className": "devicon-react-original"
     },
@@ -92,6 +100,11 @@
         "className": "devicon-spring-original"
     },
     {
+        "name": "Hibernate",
+        "className": "devicon-hibernate-plain",
+        "darkInvert": true
+    },
+    {
         "name": "Maven",
         "className": "devicon-maven-plain"
     },
@@ -102,6 +115,15 @@
     {
         "name": "FastAPI",
         "className": "devicon-fastapi-plain"
+    },
+    {
+        "name": "SQLModel",
+        "className": "ndevicon-sqlmodel-plain"
+    },
+    {
+        "name": "SQLAlchemy",
+        "className": "devicon-sqlalchemy-plain",
+        "darkInvert": true
     },
     {
         "name": "Flask",
@@ -161,6 +183,10 @@
         "className": "devicon-postgresql-plain"
     },
     {
+        "name": "SQL",
+        "className": "ndevicon-sql-plain"
+    },
+    {
         "name": "MySQL",
         "className": "devicon-mysql-original",
         "darkInvert": true
@@ -197,6 +223,10 @@
     {
         "name": "Docker",
         "className": "devicon-docker-plain"
+    },
+    {
+        "name": "Google Cloud",
+        "className": "devicon-googlecloud-plain"
     },
     {
         "name": "Kubernetes",
@@ -248,5 +278,9 @@
     {
         "name": "Talos",
         "className": "devicon-talos-plain"
+    },
+    {
+        "name": "Flux",
+        "className": "ndevicon-flux-original"
     }
 ]

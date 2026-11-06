@@ -1,7 +1,7 @@
 ---
 name: 'Hello, Audrey!'
 subtitle: 'Speech Therapy Browser Game'
-skills: [Phaser, React, Python, FastAPI, PyTest, MySQL, Docker, Kubernetes, GitLab CI, TailScale]
+skills: [Phaser, React, Python, FastAPI, SQLModel, SQLAlchemy, PyTest, MySQL, Docker, Kubernetes, GitLab CI, TailScale, Flux, HTML, CSS]
 context: 'Senior Design Project'
 timeFrame: '1 Year'
 teamSize: '5 People'

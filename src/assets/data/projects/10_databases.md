@@ -1,7 +1,7 @@
 ---
 name: 'MySQL vs. MongoDB'
 subtitle: 'SQL vs. NoSQL Database Performance'
-skills: [Java, MySQL, MongoDB, Maven]
+skills: [Java, MySQL, MongoDB, Maven, SQL]
 context: 'Class Project'
 timeFrame: '1 Month'
 teamSize: 'Solo Project'

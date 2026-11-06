@@ -16,12 +16,20 @@
                 "className": "devicon-spring-original"
             },
             {
+                "name": "Hibernate",
+                "className": "devicon-hibernate-plain"
+            },
+            {
                 "name": "Couchbase",
                 "className": "devicon-couchbase-original"
             },
             {
                 "name": "Docker",
                 "className": "devicon-docker-plain"
+            },
+            {
+                "name": "Google Cloud",
+                "className": "devicon-googlecloud-plain"
             }
         ],
         "team": "Platform Integration",
@@ -53,6 +61,18 @@
             {
                 "name": "Storybook",
                 "className": "devicon-storybook-plain"
+            },
+            {
+                "name": "Google Cloud",
+                "className": "devicon-googlecloud-plain"
+            },
+            {
+                "name": "HTML",
+                "className": "devicon-html5-plain"
+            },
+            {
+                "name": "CSS",
+                "className": "devicon-css3-plain"
             }
         ],
         "team": "API Platform & OneView",
@@ -84,6 +104,14 @@
             {
                 "name": "GoLang",
                 "className": "devicon-go-plain"
+            },
+            {
+                "name": "HTML",
+                "className": "devicon-html5-plain"
+            },
+            {
+                "name": "CSS",
+                "className": "devicon-css3-plain"
             }
         ],
         "team": "UK Product Team",
@@ -111,6 +139,14 @@
             {
                 "name": "EmberJS",
                 "className": "devicon-ember-plain"
+            },
+            {
+                "name": "HTML",
+                "className": "devicon-html5-plain"
+            },
+            {
+                "name": "CSS",
+                "className": "devicon-css3-plain"
             }
         ],
         "team": "Quality Assurance Product Team",

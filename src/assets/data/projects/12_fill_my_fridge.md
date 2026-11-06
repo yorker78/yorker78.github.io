@@ -1,7 +1,7 @@
 ---
 name: 'Fill My Fridge'
 subtitle: 'Requirements Engineering for a Meal-Planning App'
-skills: [React Native, SQLite, Expo Router, TypeScript]
+skills: [React Native, SQLite, SQL, Expo Router, TypeScript]
 context: 'Class Project'
 timeFrame: '14 Weeks'
 teamSize: '4 People'

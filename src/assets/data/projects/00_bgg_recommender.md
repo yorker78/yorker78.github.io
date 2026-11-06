@@ -1,7 +1,7 @@
 ---
 name: 'Board Game Recommender'
 subtitle: 'A Two-Tower Recommender in PyTorch, Running in the Browser'
-skills: [PyTorch, Python, NumPy, Polars, Scikit-Learn, PyTest, JavaScript, GitHub Actions]
+skills: [PyTorch, Python, NumPy, Polars, Scikit-Learn, PyTest, JavaScript, GitHub Actions, HTML, CSS]
 context: 'Personal Project'
 timeFrame: '1 Month'
 teamSize: 'Solo Project'

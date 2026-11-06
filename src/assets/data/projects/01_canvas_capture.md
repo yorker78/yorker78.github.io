@@ -1,7 +1,7 @@
 ---
 name: 'Canvas Capture'
 subtitle: 'Canvas Course Reports, Rebuilt as Microservices'
-skills: [Electron, React, TypeScript, Node Express, GraphQL, Prisma, PostgreSQL, Docker, Kubernetes, GitLab CI]
+skills: [Electron, React, TypeScript, Node Express, GraphQL, Prisma, PostgreSQL, SQL, Docker, Kubernetes, GitLab CI, HTML, CSS]
 context: 'Multi-Class Project'
 timeFrame: '1 Year'
 teamSize: '4 People'

@@ -194,3 +194,26 @@ i.ndevicon-tanstack-plain.colored {
     background-size: 100%;
     background-repeat: no-repeat;
 }
+
+i.ndevicon-flux-original.colored {
+    background-image: url('/assets/img/flux.svg');
+    background-color: transparent;
+    background-size: contain;
+    /* the logo is taller than it is wide */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-sql-plain.colored {
+    background-image: url('/assets/img/sql.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-sqlmodel-plain.colored {
+    background-image: url('/assets/img/sqlmodel.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
