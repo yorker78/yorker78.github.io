@@ -1,9 +1,10 @@
 ---
 name: 'Homelab'
 subtitle: 'Self-Hosted Services and Kubernetes on One Proxmox Host'
-skills: [Proxmox, Kubernetes, Talos, Terraform, Forgejo, Prometheus, Grafana, PostgreSQL, Linux]
+skills: [Proxmox, Kubernetes, Talos, Terraform, Forgejo, Prometheus, Grafana, PostgreSQL, Linux, Claude Code]
 context: 'Personal Project'
 timeFrame: 'Ongoing'
+dates: 'Oct 2026 - Ongoing'
 teamSize: 'Solo Project'
 role: 'Infrastructure Engineer'
 thumbnail: '/assets/img/homelab_thumb.svg'

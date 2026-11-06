@@ -1,9 +1,10 @@
 ---
 name: 'Board Game Recommender'
 subtitle: 'A Two-Tower Recommender in PyTorch, Running in the Browser'
-skills: [PyTorch, Python, NumPy, Polars, Scikit-Learn, PyTest, JavaScript, GitHub Actions, HTML, CSS]
+skills: [PyTorch, Python, NumPy, Polars, Scikit-Learn, PyTest, JavaScript, GitHub Actions, HTML, CSS, Claude Code]
 context: 'Personal Project'
 timeFrame: '1 Month'
+dates: 'Oct - Nov 2026'
 teamSize: 'Solo Project'
 role: 'ML Engineer'
 thumbnail: '/assets/img/bgg_gem.svg'

@@ -1,7 +1,7 @@
 ---
 name: 'Traditional Recommenders'
 subtitle: 'kNN and SVD on Four Large Rating Datasets'
-skills: [Python, Polars, Scikit-Learn, NumPy, Jupyter Notebook]
+skills: [Python, Polars, Scikit-Learn, NumPy, Jupyter Notebook, Seaborn]
 context: 'Class Project'
 timeFrame: '15 Weeks'
 teamSize: 'Solo Project'

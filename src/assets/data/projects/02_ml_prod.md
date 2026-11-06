@@ -4,6 +4,7 @@ subtitle: 'Self-Retraining Price Model with Drift Tracking'
 skills: [Python, Scikit-Learn, Pandas, Docker, PostgreSQL, SQL, Flask, Jupyter Notebook]
 context: 'Class Project'
 timeFrame: '11 Weeks'
+dates: 'Jun - Aug 2026'
 teamSize: 'Solo Project'
 role: 'ML Engineer'
 thumbnail: '/assets/img/mlops.png'

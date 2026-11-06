@@ -4,6 +4,7 @@ subtitle: 'One-line subtitle shown under the name'
 skills: [Python, Docker, PostgreSQL]
 context: 'Class Project'
 timeFrame: '12 Weeks'
+dates: 'Sep - Dec 2024'
 teamSize: 'Solo Project'
 role: 'Your Role'
 thumbnail: '/assets/img/placeholder.png'
@@ -15,6 +16,8 @@ draft: true
 Files are named 00_name.md, 01_name.md, ... and the number sets the order on
 the page. Anything starting with _ (like this file) is ignored. draft: true
 shows the project under `npm run dev` but leaves it out of production builds.
+
+dates is optional: the month range the project ran, used by the resume builder.
 
 Skill names are looked up in skills.json (case doesn't matter) for their icon.
 

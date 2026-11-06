@@ -64,6 +64,10 @@
         "className": "devicon-antdesign-plain"
     },
     {
+        "name": "BeerCSS",
+        "className": "ndevicon-beercss-plain"
+    },
+    {
         "name": "npm",
         "className": "devicon-npm-plain"
     },
@@ -92,6 +96,10 @@
         "className": "ndevicon-prettier-plain"
     },
     {
+        "name": "Claude Code",
+        "className": "devicon-claudecode-original"
+    },
+    {
         "name": "Java",
         "className": "devicon-java-plain"
     },
@@ -107,6 +115,14 @@
     {
         "name": "Maven",
         "className": "devicon-maven-plain"
+    },
+    {
+        "name": "JUnit",
+        "className": "devicon-junit-plain"
+    },
+    {
+        "name": "Cucumber",
+        "className": "devicon-cucumber-plain"
     },
     {
         "name": "Python",
@@ -164,6 +180,10 @@
         "name": "MatPlotLib",
         "className": "devicon-matplotlib-plain",
         "darkInvert": true
+    },
+    {
+        "name": "Seaborn",
+        "className": "devicon-seaborn-plain"
     },
     {
         "name": "Jupyter Notebook",

@@ -106,6 +106,12 @@ article.extra-large {
     object-fit: contain;
 }
 
+/* SVGs (logos, diagrams) have no useful natural size, so give them room;
+   raster screenshots keep theirs and don't get upscaled into blur */
+.lightbox-frame img[src$='.svg'] {
+    inline-size: min(80vw, calc(100vh - 6rem));
+}
+
 .lightbox-close {
     position: absolute;
     inset-block-start: 1rem;
@@ -213,6 +219,13 @@ i.ndevicon-sql-plain.colored {
 
 i.ndevicon-sqlmodel-plain.colored {
     background-image: url('/assets/img/sqlmodel.svg');
+    background-color: transparent;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+i.ndevicon-beercss-plain.colored {
+    background-image: url('/assets/img/beercss.png');
     background-color: transparent;
     background-size: 100%;
     background-repeat: no-repeat;

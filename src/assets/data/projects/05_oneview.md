@@ -1,7 +1,7 @@
 ---
 name: 'OneView'
 subtitle: 'Equifax Modular Credit Report'
-skills: [Java, Spring Boot, React, Storybook, Google Cloud, HTML, CSS]
+skills: [Java, Spring Boot, React, Storybook, Google Cloud, HTML, CSS, JUnit, Cucumber]
 context: 'Professional Project'
 timeFrame: '6 Months'
 teamSize: '1 PM & 3 Devs'

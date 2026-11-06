@@ -4,6 +4,7 @@ subtitle: 'Requirements Engineering for a Meal-Planning App'
 skills: [React Native, SQLite, SQL, Expo Router, TypeScript]
 context: 'Class Project'
 timeFrame: '14 Weeks'
+dates: 'Sep - Dec 2024'
 teamSize: '4 People'
 role: 'Requirements Engineer & Developer'
 thumbnail: '/assets/img/nutrition.jpg'

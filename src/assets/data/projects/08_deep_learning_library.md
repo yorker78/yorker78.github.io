@@ -1,7 +1,7 @@
 ---
 name: 'Neural Network Library'
 subtitle: 'Hand-Written Backpropagation on PyTorch Tensors'
-skills: [Python, PyTorch, NumPy, Jupyter Notebook]
+skills: [Python, PyTorch, NumPy, Jupyter Notebook, Seaborn]
 context: 'Class Project'
 timeFrame: '8 Weeks'
 teamSize: 'Solo Project'

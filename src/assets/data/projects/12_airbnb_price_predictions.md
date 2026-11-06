@@ -1,7 +1,7 @@
 ---
 name: 'Airbnb Price Predictions'
 subtitle: 'NYC Listing Price Regression'
-skills: [Python, Scikit-Learn, Pandas, NumPy, MatPlotLib, Jupyter Notebook]
+skills: [Python, Scikit-Learn, Pandas, NumPy, MatPlotLib, Jupyter Notebook, Seaborn]
 context: 'Class Project'
 timeFrame: '3 Weeks'
 teamSize: '3 People'

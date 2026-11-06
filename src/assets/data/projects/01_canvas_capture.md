@@ -1,9 +1,10 @@
 ---
 name: 'Canvas Capture'
 subtitle: 'Canvas Course Reports, Rebuilt as Microservices'
-skills: [Electron, React, TypeScript, Node Express, GraphQL, Prisma, PostgreSQL, SQL, Docker, Kubernetes, GitLab CI, HTML, CSS]
+skills: [Electron, React, TypeScript, Node Express, GraphQL, Prisma, PostgreSQL, SQL, Docker, Kubernetes, GitLab CI, HTML, CSS, Vite, Vitest, Stryker]
 context: 'Multi-Class Project'
-timeFrame: '1 Year'
+timeFrame: '9 Months'
+dates: 'Sep 2024 - May 2025'
 teamSize: '4 People'
 role: 'DevOps Engineer & Backend Developer'
 thumbnail: '/assets/img/canvascapture.png'
