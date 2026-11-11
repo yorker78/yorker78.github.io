@@ -1,6 +1,98 @@
 import type { SkillData } from '../pages/Projects'
 import { skillIconClass } from '../utils/skillIcon'
 
+// Same groups and order as the resume's skill lines. Tool chips (editors,
+// linters, package managers) stay on the cards but not in the filter.
+const GROUPS: readonly (readonly [string, readonly string[]])[] = [
+    [
+        'Languages',
+        [
+            'Java',
+            'TypeScript',
+            'JavaScript',
+            'Python',
+            'C++',
+            'SQL',
+            'HTML',
+            'CSS',
+        ],
+    ],
+    [
+        'Machine Learning',
+        [
+            'Scikit-Learn',
+            'PyTorch',
+            'Keras',
+            'Pandas',
+            'NumPy',
+            'Polars',
+            'Seaborn',
+            'MatPlotLib',
+            'Jupyter Notebook',
+        ],
+    ],
+    [
+        'Back-End',
+        [
+            'Spring Boot',
+            'FastAPI',
+            'SQLModel',
+            'SQLAlchemy',
+            'Flask',
+            'Node Express',
+            'GraphQL',
+            'Prisma',
+        ],
+    ],
+    ['Databases', ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite']],
+    [
+        'Front-End',
+        [
+            'React',
+            'React Native',
+            'Expo Router',
+            'Vite',
+            'Electron',
+            'Storybook',
+            'Phaser',
+            'BeerCSS',
+        ],
+    ],
+    [
+        'DevOps',
+        [
+            'Docker',
+            'Kubernetes',
+            'Talos',
+            'Proxmox',
+            'Terraform',
+            'Flux',
+            'Prometheus',
+            'Grafana',
+            'GitLab CI',
+            'GitHub Actions',
+            'Forgejo',
+            'Google Cloud',
+            'TailScale',
+            'Linux',
+        ],
+    ],
+    [
+        'Testing & Tools',
+        [
+            'PyTest',
+            'JUnit',
+            'Cucumber',
+            'Vitest',
+            'Stryker',
+            'GTest',
+            'Claude Code',
+        ],
+    ],
+]
+const HIDDEN = new Set(['npm', 'ESLint', 'Prettier', 'CLion', 'CMake', 'Maven'])
+const GROUPED = new Set(GROUPS.flatMap(([, names]) => names))
+
 interface SkillFilterProps {
     skills: readonly SkillData[]
     activeSkills: ReadonlySet<string>
@@ -9,30 +101,49 @@ interface SkillFilterProps {
 
 const SkillFilter = (props: SkillFilterProps) => {
     const { skills, activeSkills, onToggleSkill } = props
+    const byName = new Map(skills.map((skill) => [skill.name, skill]))
+    // a new skill not yet given a group still shows up, under Other
+    const other = skills
+        .filter((s) => !GROUPED.has(s.name) && !HIDDEN.has(s.name))
+        .map((s) => s.name)
+    const groups = [...GROUPS, ['Other', other] as const]
 
     return (
         <fieldset className='round'>
             <legend>Filter by Skill</legend>
-            <div className='center-align'>
-                {skills.map((skill) => {
-                    const skillActive = activeSkills.has(skill.name)
-                    const buttonClass = skillActive
-                        ? 'chip round fill tiny-margin'
-                        : 'chip round tiny-margin'
-                    return (
-                        <button
-                            key={`filter-${skill.name}`}
-                            className={buttonClass}
-                            aria-pressed={skillActive}
-                            onClick={() => {
-                                onToggleSkill(skill.name)
-                            }}>
-                            <i className={skillIconClass(skill.className)} />
-                            <span>{skill.name}</span>
-                        </button>
-                    )
-                })}
-            </div>
+            {groups.map(([label, names]) => {
+                const present = names.flatMap((name) => byName.get(name) ?? [])
+                if (present.length === 0) return null
+                return (
+                    <div key={label} className='skill-group'>
+                        <span className='bold small-text'>{label}</span>
+                        <div>
+                            {present.map((skill) => {
+                                const skillActive = activeSkills.has(skill.name)
+                                const buttonClass = skillActive
+                                    ? 'chip round fill tiny-margin'
+                                    : 'chip round tiny-margin'
+                                return (
+                                    <button
+                                        key={`filter-${skill.name}`}
+                                        className={buttonClass}
+                                        aria-pressed={skillActive}
+                                        onClick={() => {
+                                            onToggleSkill(skill.name)
+                                        }}>
+                                        <i
+                                            className={skillIconClass(
+                                                skill.className
+                                            )}
+                                        />
+                                        <span>{skill.name}</span>
+                                    </button>
+                                )
+                            })}
+                        </div>
+                    </div>
+                )
+            })}
         </fieldset>
     )
 }

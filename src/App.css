@@ -230,3 +230,27 @@ i.ndevicon-beercss-plain.colored {
     background-size: 100%;
     background-repeat: no-repeat;
 }
+
+/* skill filter: one row per resume skill group, label in its own column
+   so wrapped chips line up under the first chip; stacked on a phone */
+.skill-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.skill-group > .small-text {
+    flex: 0 0 8.5rem;
+}
+
+@media (max-width: 600px) {
+    .skill-group {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .skill-group > .small-text {
+        flex: none;
+        margin-block-start: 0.5rem;
+    }
+}

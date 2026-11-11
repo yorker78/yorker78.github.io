@@ -42,7 +42,7 @@ const ProjectLink = (props: { project: ProjectData }) => {
     if (!project.linkURL) return null
     return (
         <a
-            className='button'
+            className='button border'
             target='_blank'
             rel='noreferrer'
             href={project.linkURL}
@@ -107,11 +107,21 @@ const Project = (props: ProjectProps) => {
                         activeSkills={activeSkills}
                         onToggleSkill={onToggleSkill}
                     />
-                    {project.linkURL && (
-                        <div className='s1 m1 l1'>
-                            <ProjectLink project={project} />
-                        </div>
-                    )}
+                    {/* a visible way in: nothing else on a phone says the
+                        card opens a write-up */}
+                    <nav className='wrap'>
+                        <a
+                            className='button'
+                            href={href('projects', project.slug)}
+                            aria-label={`Read more about ${project.name}`}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                            }}>
+                            <i aria-hidden>article</i>
+                            <span>Read more</span>
+                        </a>
+                        <ProjectLink project={project} />
+                    </nav>
                 </article>
             </div>
         )

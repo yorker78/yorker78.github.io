@@ -19,22 +19,20 @@ const SkillChips = (props: { skills: readonly SkillData[] }) => (
 const CompanyLink = (props: { experience: WorkData }) => {
     const { experience } = props
     return (
-        <div className='s1 m1 l1'>
-            <a
-                className='button'
-                target='_blank'
-                rel='noreferrer'
-                href={experience.linkURL}
-                style={{ zIndex: '7' }}
-                onClick={(e) => {
-                    e.stopPropagation()
-                }}>
-                {experience.linkText}
-                <i className='right' aria-hidden>
-                    open_in_new
-                </i>
-            </a>
-        </div>
+        <a
+            className='button border'
+            target='_blank'
+            rel='noreferrer'
+            href={experience.linkURL}
+            style={{ zIndex: '7' }}
+            onClick={(e) => {
+                e.stopPropagation()
+            }}>
+            {experience.linkText}
+            <i className='right' aria-hidden>
+                open_in_new
+            </i>
+        </a>
     )
 }
 
@@ -79,7 +77,19 @@ const WorkExperience = (props: WorkExperienceProps) => {
                         </div>
                     </div>
                     <SkillChips skills={experience.skills} />
-                    <CompanyLink experience={experience} />
+                    <nav className='wrap'>
+                        <a
+                            className='button'
+                            href={href('work', experience.slug)}
+                            aria-label={`Read more about ${experience.previewTitle}`}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                            }}>
+                            <i aria-hidden>article</i>
+                            <span>Read more</span>
+                        </a>
+                        <CompanyLink experience={experience} />
+                    </nav>
                 </article>
             </div>
         )
