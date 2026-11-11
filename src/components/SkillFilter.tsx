@@ -146,7 +146,7 @@ const SkillFilter = (props: SkillFilterProps) => {
                                 className={
                                     allOn
                                         ? 'chip round tiny-margin secondary group-label'
-                                        : 'chip round tiny-margin secondary-border secondary-text group-label'
+                                        : 'chip round tiny-margin secondary-container group-label'
                                 }
                                 aria-pressed={allOn}
                                 title={

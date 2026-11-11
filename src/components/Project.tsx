@@ -117,7 +117,7 @@ const Project = (props: ProjectProps) => {
                             onClick={(e) => {
                                 e.stopPropagation()
                             }}>
-                            <i aria-hidden>article</i>
+                            <i aria-hidden>read_more</i>
                             <span>Read more</span>
                         </a>
                         <ProjectLink project={project} />

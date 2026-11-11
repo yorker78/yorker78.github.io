@@ -85,7 +85,7 @@ const WorkExperience = (props: WorkExperienceProps) => {
                             onClick={(e) => {
                                 e.stopPropagation()
                             }}>
-                            <i aria-hidden>article</i>
+                            <i aria-hidden>read_more</i>
                             <span>Read more</span>
                         </a>
                         <CompanyLink experience={experience} />
