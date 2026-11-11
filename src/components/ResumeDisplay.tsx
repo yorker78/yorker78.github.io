@@ -105,7 +105,9 @@ const ResumeDisplay = () => {
                             className={[
                                 'button',
                                 ['left-round', 'no-round', 'right-round'][i],
-                                i === pick && 'active',
+                                i === pick
+                                    ? 'active'
+                                    : 'border secondary-border secondary-text',
                             ]
                                 .filter(Boolean)
                                 .join(' ')}
