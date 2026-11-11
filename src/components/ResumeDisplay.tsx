@@ -102,7 +102,13 @@ const ResumeDisplay = () => {
                     {RESUMES.map((r, i) => (
                         <button
                             key={r.label}
-                            className={i === pick ? 'button active' : 'button'}
+                            className={[
+                                'button',
+                                ['left-round', 'no-round', 'right-round'][i],
+                                i === pick && 'active',
+                            ]
+                                .filter(Boolean)
+                                .join(' ')}
                             aria-pressed={i === pick}
                             onClick={() => {
                                 setPick(i)
