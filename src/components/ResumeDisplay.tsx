@@ -29,14 +29,14 @@ const ADOBE_CLIENT_ID =
 // resume.pdf stays the blended one, so old links keep working
 const RESUMES = [
     {
-        label: 'Blended',
-        url: '/assets/pdf/resume.pdf',
-        file: 'BillyYorkResume.pdf',
-    },
-    {
         label: 'MLOps',
         url: '/assets/pdf/resume-mlops.pdf',
         file: 'BillyYorkResume-MLOps.pdf',
+    },
+    {
+        label: 'Blended',
+        url: '/assets/pdf/resume.pdf',
+        file: 'BillyYorkResume.pdf',
     },
     {
         label: 'Full Stack',
@@ -58,7 +58,7 @@ const adobeReady = () =>
     })
 
 const ResumeDisplay = () => {
-    const [pick, setPick] = useState(0)
+    const [pick, setPick] = useState(1) // Blended
     const resume = RESUMES[pick]
     useEffect(() => {
         adobeReady().then(() => {
@@ -93,34 +93,32 @@ const ResumeDisplay = () => {
 
     return (
         <div className='grid'>
-            <nav className='s12 center-align wrap'>
-                {RESUMES.map((r, i) => (
-                    <button
-                        key={r.label}
-                        className={
-                            i === pick ? 'chip round fill' : 'chip round'
-                        }
-                        aria-pressed={i === pick}
-                        onClick={() => {
-                            setPick(i)
-                        }}>
-                        {r.label}
-                    </button>
-                ))}
-            </nav>
-            <div className='s6 m4 l3 left'>
+            {/* one row on wide screens; on a phone the picks drop to their own row */}
+            <nav className='s12 row wrap'>
                 <p
-                    className='border round left-padding center-align middle-align primary'
+                    className='border round left-padding right-padding center-align middle-align primary no-margin'
                     style={{ height: '40px' }}>
                     <strong>Last Updated:</strong>&nbsp;November 2026
                 </p>
-            </div>
-            <div className='s1 m2 l3'></div>
-            <div className='s5 m6 l6 right-align'>
+                <div className='max center-align resume-picks'>
+                    {RESUMES.map((r, i) => (
+                        <button
+                            key={r.label}
+                            className={
+                                i === pick ? 'chip round fill' : 'chip round'
+                            }
+                            aria-pressed={i === pick}
+                            onClick={() => {
+                                setPick(i)
+                            }}>
+                            {r.label}
+                        </button>
+                    ))}
+                </div>
                 <a className='button' href={resume.url} download={resume.file}>
                     Download<i aria-hidden>download</i>
                 </a>
-            </div>
+            </nav>
             <div className='m2 l3'></div>
             <div className='s12 m8 l6'>
                 <article className='round large-width'>

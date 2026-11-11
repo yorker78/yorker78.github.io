@@ -275,3 +275,8 @@ i.ndevicon-beercss-plain.colored {
         margin-block-start: 0.75rem;
     }
 }
+
+@media (max-width: 600px) {
+    /* beats BeerCSS .row > .max (flex: 1 with a 0% basis) */
+    nav.row > .resume-picks { order: 3; flex: 1 0 100%; }
+}
