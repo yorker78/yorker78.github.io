@@ -106,8 +106,8 @@ const ResumeDisplay = () => {
                                 'button',
                                 ['left-round', 'no-round', 'right-round'][i],
                                 i === pick
-                                    ? 'active'
-                                    : 'secondary',
+                                    ? 'active secondary'
+                                    : 'secondary-container',
                             ]
                                 .filter(Boolean)
                                 .join(' ')}
