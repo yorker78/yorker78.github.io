@@ -241,7 +241,7 @@ i.ndevicon-beercss-plain.colored {
 
 .skill-group > .group-label {
     flex: 0 0 auto;
-    min-inline-size: 10rem;
+    min-inline-size: 11rem; /* fits "Machine Learning", the longest label */
     justify-content: space-between;
     font-weight: bold;
 }
@@ -299,4 +299,9 @@ i.ndevicon-beercss-plain.colored {
     /* too narrow for one row: stack them, centered */
     .resume-bar { grid-template-columns: auto; }
     .resume-bar > * { justify-self: center !important; }
+}
+
+/* BeerCSS drops the border on a filled chip, so it shrank 2px when picked */
+.chip.fill {
+    border: 1px solid transparent;
 }
