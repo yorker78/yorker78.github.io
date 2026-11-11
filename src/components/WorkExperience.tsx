@@ -100,25 +100,19 @@ const WorkExperience = (props: WorkExperienceProps) => {
             <article className='border round responsive'>
                 <div className='grid'>
                     <div className='s12 m6 l7'>
-                        <div className='grid'>
-                            <div className='s1'>
-                                <a
-                                    className='wave round middle'
-                                    href={href('work')}
-                                    aria-label='Back to all work experience'>
-                                    <i className='extra' aria-hidden>
-                                        arrow_back
-                                    </i>
-                                </a>
-                            </div>
-                            <div className='s11'>
-                                <aside className='left padding'>
-                                    <img
-                                        className='circle extra'
-                                        src={experience.img}
-                                        alt=''
-                                    />
-                                </aside>
+                        <a
+                            className='button border small round'
+                            href={href('work')}>
+                            <i aria-hidden>arrow_back</i>
+                            <span>All work</span>
+                        </a>
+                        <div className='row top-align'>
+                            <img
+                                className='circle large'
+                                src={experience.img}
+                                alt=''
+                            />
+                            <div className='max'>
                                 <h4>{experience.title}</h4>
                                 <p>{experience.subtitle}</p>
                             </div>
