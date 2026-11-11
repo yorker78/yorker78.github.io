@@ -164,7 +164,7 @@ const SkillFilter = (props: SkillFilterProps) => {
                                 }}>
                                 <span>{label}</span>
                                 <i className='small' aria-hidden>
-                                    {allOn ? 'remove_done' : 'done_all'}
+                                    {allOn ? 'remove' : 'add'}
                                 </i>
                             </button>
                             <div>
