@@ -240,11 +240,10 @@ i.ndevicon-beercss-plain.colored {
 }
 
 .skill-group > .group-label {
-    flex: 0 0 8.5rem;
-    justify-content: flex-start;
-    padding-inline: 0.5rem;
-    margin: 0;
-    color: inherit;
+    flex: 0 0 auto;
+    min-inline-size: 10rem;
+    justify-content: space-between;
+    font-weight: bold;
 }
 
 /* wide screens always show the filter, so no show/hide button */
@@ -272,6 +271,7 @@ i.ndevicon-beercss-plain.colored {
 
     .skill-group > .group-label {
         flex: none;
-        margin-block-start: 0.5rem;
+        align-self: flex-start;
+        margin-block-start: 0.75rem;
     }
 }

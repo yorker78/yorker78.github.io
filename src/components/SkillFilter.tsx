@@ -145,7 +145,11 @@ const SkillFilter = (props: SkillFilterProps) => {
                             {/* selects the whole group, or clears it once
                                 every chip in it is on */}
                             <button
-                                className='transparent small-text bold group-label'
+                                className={
+                                    allOn
+                                        ? 'chip round tiny-margin secondary group-label'
+                                        : 'chip round tiny-margin secondary-border secondary-text group-label'
+                                }
                                 aria-pressed={allOn}
                                 title={
                                     allOn
