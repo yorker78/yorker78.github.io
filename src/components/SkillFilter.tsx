@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { SkillData } from '../pages/Projects'
 import { skillIconClass } from '../utils/skillIcon'
 
@@ -97,10 +98,17 @@ interface SkillFilterProps {
     skills: readonly SkillData[]
     activeSkills: ReadonlySet<string>
     onToggleSkill: (skillName: string) => void
+    // select (true) or clear (false) a whole group at once
+    onSetSkills: (skillNames: readonly string[], on: boolean) => void
 }
 
+// Collapsed by default on a phone, where the chips run several screens.
+// Only phones can collapse it (CSS), so turning one sideways still shows it.
+const startOpen = () => !window.matchMedia('(max-width: 600px)').matches
+
 const SkillFilter = (props: SkillFilterProps) => {
-    const { skills, activeSkills, onToggleSkill } = props
+    const { skills, activeSkills, onToggleSkill, onSetSkills } = props
+    const [open, setOpen] = useState(startOpen)
     const byName = new Map(skills.map((skill) => [skill.name, skill]))
     // a new skill not yet given a group still shows up, under Other
     const other = skills
@@ -111,39 +119,80 @@ const SkillFilter = (props: SkillFilterProps) => {
     return (
         <fieldset className='round'>
             <legend>Filter by Skill</legend>
-            {groups.map(([label, names]) => {
-                const present = names.flatMap((name) => byName.get(name) ?? [])
-                if (present.length === 0) return null
-                return (
-                    <div key={label} className='skill-group'>
-                        <span className='bold small-text'>{label}</span>
-                        <div>
-                            {present.map((skill) => {
-                                const skillActive = activeSkills.has(skill.name)
-                                const buttonClass = skillActive
-                                    ? 'chip round fill tiny-margin'
-                                    : 'chip round tiny-margin'
-                                return (
-                                    <button
-                                        key={`filter-${skill.name}`}
-                                        className={buttonClass}
-                                        aria-pressed={skillActive}
-                                        onClick={() => {
-                                            onToggleSkill(skill.name)
-                                        }}>
-                                        <i
-                                            className={skillIconClass(
-                                                skill.className
-                                            )}
-                                        />
-                                        <span>{skill.name}</span>
-                                    </button>
-                                )
-                            })}
+            <button
+                className='s border small round'
+                aria-expanded={open}
+                onClick={() => {
+                    setOpen(!open)
+                }}>
+                <i aria-hidden>{open ? 'expand_less' : 'filter_list'}</i>
+                <span>
+                    {open ? 'Hide filters' : 'Show filters'}
+                    {activeSkills.size > 0 && ` (${activeSkills.size} on)`}
+                </span>
+            </button>
+            <div className={open ? 'skill-groups' : 'skill-groups closed'}>
+                {groups.map(([label, names]) => {
+                    const present = names.flatMap(
+                        (name) => byName.get(name) ?? []
+                    )
+                    if (present.length === 0) return null
+                    const allOn = present.every((skill) =>
+                        activeSkills.has(skill.name)
+                    )
+                    return (
+                        <div key={label} className='skill-group'>
+                            {/* selects the whole group, or clears it once
+                                every chip in it is on */}
+                            <button
+                                className='transparent small-text bold group-label'
+                                aria-pressed={allOn}
+                                title={
+                                    allOn
+                                        ? `Clear ${label}`
+                                        : `Select all ${label}`
+                                }
+                                onClick={() => {
+                                    onSetSkills(
+                                        present.map((skill) => skill.name),
+                                        !allOn
+                                    )
+                                }}>
+                                <span>{label}</span>
+                                <i className='small' aria-hidden>
+                                    {allOn ? 'remove_done' : 'done_all'}
+                                </i>
+                            </button>
+                            <div>
+                                {present.map((skill) => {
+                                    const skillActive = activeSkills.has(
+                                        skill.name
+                                    )
+                                    const buttonClass = skillActive
+                                        ? 'chip round fill tiny-margin'
+                                        : 'chip round tiny-margin'
+                                    return (
+                                        <button
+                                            key={`filter-${skill.name}`}
+                                            className={buttonClass}
+                                            aria-pressed={skillActive}
+                                            onClick={() => {
+                                                onToggleSkill(skill.name)
+                                            }}>
+                                            <i
+                                                className={skillIconClass(
+                                                    skill.className
+                                                )}
+                                            />
+                                            <span>{skill.name}</span>
+                                        </button>
+                                    )
+                                })}
+                            </div>
                         </div>
-                    </div>
-                )
-            })}
+                    )
+                })}
+            </div>
         </fieldset>
     )
 }

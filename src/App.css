@@ -239,8 +239,25 @@ i.ndevicon-beercss-plain.colored {
     gap: 0.5rem;
 }
 
-.skill-group > .small-text {
+.skill-group > .group-label {
     flex: 0 0 8.5rem;
+    justify-content: flex-start;
+    padding-inline: 0.5rem;
+    margin: 0;
+    color: inherit;
+}
+
+/* wide screens always show the filter, so no show/hide button */
+@media (min-width: 601px) {
+    fieldset > .s {
+        display: none;
+    }
+}
+
+/* a card's title column wraps its subtitle instead of running off the card */
+.card-cell .row > div {
+    min-inline-size: 0;
+    flex: 1;
 }
 
 @media (max-width: 600px) {
@@ -249,7 +266,11 @@ i.ndevicon-beercss-plain.colored {
         gap: 0;
     }
 
-    .skill-group > .small-text {
+    .skill-groups.closed {
+        display: none;
+    }
+
+    .skill-group > .group-label {
         flex: none;
         margin-block-start: 0.5rem;
     }
