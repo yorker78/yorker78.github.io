@@ -71,11 +71,11 @@ const GROUPS: readonly (readonly [string, readonly string[]])[] = [
             'Prometheus',
             'Grafana',
             'GitLab CI',
+            'Linux', // short; fills row 2 so DevOps fits 3 rows
             'GitHub Actions',
             'Forgejo',
             'Google Cloud',
             'TailScale',
-            'Linux',
         ],
     ],
     [
