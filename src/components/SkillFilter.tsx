@@ -102,13 +102,11 @@ interface SkillFilterProps {
     onSetSkills: (skillNames: readonly string[], on: boolean) => void
 }
 
-// Collapsed by default on a phone, where the chips run several screens.
-// Only phones can collapse it (CSS), so turning one sideways still shows it.
-const startOpen = () => !window.matchMedia('(max-width: 600px)').matches
-
 const SkillFilter = (props: SkillFilterProps) => {
     const { skills, activeSkills, onToggleSkill, onSetSkills } = props
-    const [open, setOpen] = useState(startOpen)
+    // Starts closed; only screens smaller than a full desktop (CSS) can hide
+    // it, so a full desktop always shows it and never needs the button.
+    const [open, setOpen] = useState(false)
     const byName = new Map(skills.map((skill) => [skill.name, skill]))
     // a new skill not yet given a group still shows up, under Other
     const other = skills
@@ -120,7 +118,7 @@ const SkillFilter = (props: SkillFilterProps) => {
         <fieldset className='round'>
             <legend>Filter by Skill</legend>
             <button
-                className='s border small round'
+                className='filter-toggle border small round'
                 aria-expanded={open}
                 onClick={() => {
                     setOpen(!open)

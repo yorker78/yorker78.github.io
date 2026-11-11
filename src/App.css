@@ -246,9 +246,23 @@ i.ndevicon-beercss-plain.colored {
     font-weight: bold;
 }
 
-/* wide screens always show the filter, so no show/hide button */
-@media (min-width: 601px) {
-    fieldset > .s {
+/* compact filter chips: keeps the first project card on screen
+   below an open filter on a 1440x900 laptop */
+.skill-groups .chip {
+    block-size: 1.75rem;
+    margin-block: 0.125rem;
+}
+
+/* full desktop screen: the filter is always open, so no show/hide button.
+   Narrower or shorter, it starts closed so a whole project card fits on
+   screen (900px tall is where an open filter still leaves one card whole). */
+@media (min-width: 993px) and (min-height: 900px) {
+    .filter-toggle {
+        display: none;
+    }
+}
+@media (max-width: 992px), (max-height: 899px) {
+    .skill-groups.closed {
         display: none;
     }
 }
@@ -263,10 +277,6 @@ i.ndevicon-beercss-plain.colored {
     .skill-group {
         flex-direction: column;
         gap: 0;
-    }
-
-    .skill-groups.closed {
-        display: none;
     }
 
     .skill-group > .group-label {
