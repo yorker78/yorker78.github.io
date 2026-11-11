@@ -93,18 +93,16 @@ const ResumeDisplay = () => {
 
     return (
         <div className='grid'>
-            {/* one row centered over the resume; on a phone the picks drop to their own row */}
-            <nav className='s12 row wrap center-align'>
+            {/* the picks sit centered over the resume, Download and the date at the ends */}
+            <div className='s12 resume-bar'>
                 <a className='button' href={resume.url} download={resume.file}>
                     Download<i aria-hidden>download</i>
                 </a>
-                <div className='resume-picks'>
+                <nav className='group connected resume-picks'>
                     {RESUMES.map((r, i) => (
                         <button
                             key={r.label}
-                            className={
-                                i === pick ? 'chip round fill' : 'chip round'
-                            }
+                            className={i === pick ? 'button active' : 'button'}
                             aria-pressed={i === pick}
                             onClick={() => {
                                 setPick(i)
@@ -112,13 +110,13 @@ const ResumeDisplay = () => {
                             {r.label}
                         </button>
                     ))}
-                </div>
+                </nav>
                 <p
                     className='border round left-padding right-padding center-align middle-align primary no-margin'
                     style={{ height: '40px' }}>
                     <strong>Last Updated:</strong>&nbsp;November 2026
                 </p>
-            </nav>
+            </div>
             <div className='m2 l3'></div>
             <div className='s12 m8 l6'>
                 <article className='round large-width'>
