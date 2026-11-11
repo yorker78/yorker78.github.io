@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 // The slice of Adobe's PDF Embed API (loaded by a <script> in index.html)
 // that this page uses
@@ -26,7 +26,24 @@ const ADOBE_CLIENT_ID =
     window.location.hostname === 'localhost'
         ? 'a36b76507eb34773a2b006fda7862d78'
         : 'ab5c14ac89e24fe4b5aa7bc1141deca5'
-const RESUME_URL = '/assets/pdf/resume.pdf'
+// resume.pdf stays the blended one, so old links keep working
+const RESUMES = [
+    {
+        label: 'Blended',
+        url: '/assets/pdf/resume.pdf',
+        file: 'BillyYorkResume.pdf',
+    },
+    {
+        label: 'MLOps',
+        url: '/assets/pdf/resume-mlops.pdf',
+        file: 'BillyYorkResume-MLOps.pdf',
+    },
+    {
+        label: 'Full Stack',
+        url: '/assets/pdf/resume-fullstack.pdf',
+        file: 'BillyYorkResume-FullStack.pdf',
+    },
+] as const
 const VIEWER_DIV = 'adobe-dc-view'
 
 const adobeReady = () =>
@@ -41,6 +58,8 @@ const adobeReady = () =>
     })
 
 const ResumeDisplay = () => {
+    const [pick, setPick] = useState(0)
+    const resume = RESUMES[pick]
     useEffect(() => {
         adobeReady().then(() => {
             const view = new window.AdobeDC!.View({
@@ -49,10 +68,10 @@ const ResumeDisplay = () => {
             })
             view.previewFile(
                 {
-                    content: { location: { url: RESUME_URL } },
+                    content: { location: { url: resume.url } },
                     metaData: {
-                        fileName: 'BillyYorkResume.pdf',
-                        id: '6d07d124-ac85-43b3-a867-36930f502ac6',
+                        fileName: resume.file,
+                        id: resume.url,
                     },
                 },
                 {
@@ -70,10 +89,25 @@ const ResumeDisplay = () => {
                 }
             )
         })
-    }, [])
+    }, [resume])
 
     return (
         <div className='grid'>
+            <nav className='s12 center-align wrap'>
+                {RESUMES.map((r, i) => (
+                    <button
+                        key={r.label}
+                        className={
+                            i === pick ? 'chip round fill' : 'chip round'
+                        }
+                        aria-pressed={i === pick}
+                        onClick={() => {
+                            setPick(i)
+                        }}>
+                        {r.label}
+                    </button>
+                ))}
+            </nav>
             <div className='s6 m4 l3 left'>
                 <p
                     className='border round left-padding center-align middle-align primary'
@@ -83,10 +117,7 @@ const ResumeDisplay = () => {
             </div>
             <div className='s1 m2 l3'></div>
             <div className='s5 m6 l6 right-align'>
-                <a
-                    className='button'
-                    href={RESUME_URL}
-                    download='BillyYorkResume.pdf'>
+                <a className='button' href={resume.url} download={resume.file}>
                     Download<i aria-hidden>download</i>
                 </a>
             </div>

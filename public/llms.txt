@@ -9,7 +9,9 @@ This site is a single-page app, so the pages below need JavaScript. The links he
 - [About](https://www.billyyork.com/#/about): background and skills
 - [Projects](https://www.billyyork.com/#/projects): project write-ups
 - [Work](https://www.billyyork.com/#/work): work experience
-- [Resume (PDF)](https://www.billyyork.com/assets/pdf/resume.pdf)
+- [Resume (PDF), blended](https://www.billyyork.com/assets/pdf/resume.pdf)
+- [Resume (PDF), MLOps](https://www.billyyork.com/assets/pdf/resume-mlops.pdf)
+- [Resume (PDF), full stack](https://www.billyyork.com/assets/pdf/resume-fullstack.pdf)
 
 ## Projects
 
