@@ -12,7 +12,7 @@ article.extra-large {
 }
 
 .card-cell > article > :last-child {
-    margin-block-start: auto;
+    margin-block-start: auto !important; /* beats BeerCSS sibling-spacing rule */
 }
 
 /* breathing room above a card scrolled into view */
