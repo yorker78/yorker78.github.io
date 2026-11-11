@@ -42,7 +42,7 @@ const ProjectLink = (props: { project: ProjectData }) => {
     if (!project.linkURL) return null
     return (
         <a
-            className='button'
+            className='button border'
             target='_blank'
             rel='noreferrer'
             href={project.linkURL}
@@ -107,11 +107,21 @@ const Project = (props: ProjectProps) => {
                         activeSkills={activeSkills}
                         onToggleSkill={onToggleSkill}
                     />
-                    {project.linkURL && (
-                        <div className='s1 m1 l1'>
-                            <ProjectLink project={project} />
-                        </div>
-                    )}
+                    {/* a visible way in: nothing else on a phone says the
+                        card opens a write-up */}
+                    <nav className='wrap'>
+                        <a
+                            className='button'
+                            href={href('projects', project.slug)}
+                            aria-label={`Read more about ${project.name}`}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                            }}>
+                            <i aria-hidden>read_more</i>
+                            <span>Read more</span>
+                        </a>
+                        <ProjectLink project={project} />
+                    </nav>
                 </article>
             </div>
         )
@@ -122,27 +132,21 @@ const Project = (props: ProjectProps) => {
             <article className='border round responsive'>
                 <div className='grid'>
                     <div className='s12 m6 l7'>
-                        <div className='grid'>
-                            <div className='s1'>
-                                <a
-                                    className='wave round middle'
-                                    href={href('projects')}
-                                    aria-label='Back to all projects'>
-                                    <i className='extra' aria-hidden>
-                                        arrow_back
-                                    </i>
-                                </a>
-                            </div>
-                            <div className='s11'>
-                                {project.img && (
-                                    <aside className='left padding'>
-                                        <img
-                                            className='circle extra'
-                                            src={project.img}
-                                            alt=''
-                                        />
-                                    </aside>
-                                )}
+                        <a
+                            className='button border small round'
+                            href={href('projects')}>
+                            <i aria-hidden>arrow_back</i>
+                            <span>All projects</span>
+                        </a>
+                        <div className='row top-align'>
+                            {project.img && (
+                                <img
+                                    className='circle large'
+                                    src={project.img}
+                                    alt=''
+                                />
+                            )}
+                            <div className='max'>
                                 <h2>{project.name}</h2>
                                 <p>{project.subtitle}</p>
                             </div>

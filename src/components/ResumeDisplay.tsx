@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 // The slice of Adobe's PDF Embed API (loaded by a <script> in index.html)
 // that this page uses
@@ -26,7 +26,24 @@ const ADOBE_CLIENT_ID =
     window.location.hostname === 'localhost'
         ? 'a36b76507eb34773a2b006fda7862d78'
         : 'ab5c14ac89e24fe4b5aa7bc1141deca5'
-const RESUME_URL = '/assets/pdf/resume.pdf'
+// resume.pdf stays the blended one, so old links keep working
+const RESUMES = [
+    {
+        label: 'MLOps',
+        url: '/assets/pdf/resume-mlops.pdf',
+        file: 'BillyYorkResume-MLOps.pdf',
+    },
+    {
+        label: 'Blended',
+        url: '/assets/pdf/resume.pdf',
+        file: 'BillyYorkResume.pdf',
+    },
+    {
+        label: 'Full Stack',
+        url: '/assets/pdf/resume-fullstack.pdf',
+        file: 'BillyYorkResume-FullStack.pdf',
+    },
+] as const
 const VIEWER_DIV = 'adobe-dc-view'
 
 const adobeReady = () =>
@@ -41,6 +58,8 @@ const adobeReady = () =>
     })
 
 const ResumeDisplay = () => {
+    const [pick, setPick] = useState(1) // Blended
+    const resume = RESUMES[pick]
     useEffect(() => {
         adobeReady().then(() => {
             const view = new window.AdobeDC!.View({
@@ -49,10 +68,10 @@ const ResumeDisplay = () => {
             })
             view.previewFile(
                 {
-                    content: { location: { url: RESUME_URL } },
+                    content: { location: { url: resume.url } },
                     metaData: {
-                        fileName: 'BillyYorkResume.pdf',
-                        id: '6d07d124-ac85-43b3-a867-36930f502ac6',
+                        fileName: resume.file,
+                        id: resume.url,
                     },
                 },
                 {
@@ -70,25 +89,41 @@ const ResumeDisplay = () => {
                 }
             )
         })
-    }, [])
+    }, [resume])
 
     return (
         <div className='grid'>
-            <div className='s6 m4 l3 left'>
+            {/* the picks sit centered over the resume, Download and the date at the ends */}
+            <div className='s12 resume-bar'>
+                <a className='button' href={resume.url} download={resume.file}>
+                    Download<i aria-hidden>download</i>
+                </a>
+                <nav className='group connected resume-picks'>
+                    {RESUMES.map((r, i) => (
+                        <button
+                            key={r.label}
+                            className={[
+                                'button',
+                                ['left-round', 'no-round', 'right-round'][i],
+                                i === pick
+                                    ? 'active secondary'
+                                    : 'secondary-container',
+                            ]
+                                .filter(Boolean)
+                                .join(' ')}
+                            aria-pressed={i === pick}
+                            onClick={() => {
+                                setPick(i)
+                            }}>
+                            {r.label}
+                        </button>
+                    ))}
+                </nav>
                 <p
-                    className='border round left-padding center-align middle-align primary'
+                    className='border round left-padding right-padding center-align middle-align primary no-margin'
                     style={{ height: '40px' }}>
                     <strong>Last Updated:</strong>&nbsp;November 2026
                 </p>
-            </div>
-            <div className='s1 m2 l3'></div>
-            <div className='s5 m6 l6 right-align'>
-                <a
-                    className='button'
-                    href={RESUME_URL}
-                    download='BillyYorkResume.pdf'>
-                    Download<i aria-hidden>download</i>
-                </a>
             </div>
             <div className='m2 l3'></div>
             <div className='s12 m8 l6'>

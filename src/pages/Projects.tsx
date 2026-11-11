@@ -70,6 +70,20 @@ const Projects = (props: ProjectsProps) => {
         }
     }
 
+    const setSkills = (skillNames: readonly string[], on: boolean) => {
+        setActiveSkills((previous) => {
+            const next = new Set(previous)
+            for (const name of skillNames) {
+                if (on) next.add(name)
+                else next.delete(name)
+            }
+            return next
+        })
+        if (selected) {
+            navigate('projects')
+        }
+    }
+
     const visibleProjects =
         activeSkills.size === 0
             ? projects
@@ -98,6 +112,7 @@ const Projects = (props: ProjectsProps) => {
                 skills={filterSkills}
                 activeSkills={activeSkills}
                 onToggleSkill={toggleSkill}
+                onSetSkills={setSkills}
             />
             <div className='grid' id='projects-grid'>
                 {selected ? (

@@ -19,22 +19,20 @@ const SkillChips = (props: { skills: readonly SkillData[] }) => (
 const CompanyLink = (props: { experience: WorkData }) => {
     const { experience } = props
     return (
-        <div className='s1 m1 l1'>
-            <a
-                className='button'
-                target='_blank'
-                rel='noreferrer'
-                href={experience.linkURL}
-                style={{ zIndex: '7' }}
-                onClick={(e) => {
-                    e.stopPropagation()
-                }}>
-                {experience.linkText}
-                <i className='right' aria-hidden>
-                    open_in_new
-                </i>
-            </a>
-        </div>
+        <a
+            className='button border'
+            target='_blank'
+            rel='noreferrer'
+            href={experience.linkURL}
+            style={{ zIndex: '7' }}
+            onClick={(e) => {
+                e.stopPropagation()
+            }}>
+            {experience.linkText}
+            <i className='right' aria-hidden>
+                open_in_new
+            </i>
+        </a>
     )
 }
 
@@ -79,7 +77,19 @@ const WorkExperience = (props: WorkExperienceProps) => {
                         </div>
                     </div>
                     <SkillChips skills={experience.skills} />
-                    <CompanyLink experience={experience} />
+                    <nav className='wrap'>
+                        <a
+                            className='button'
+                            href={href('work', experience.slug)}
+                            aria-label={`Read more about ${experience.previewTitle}`}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                            }}>
+                            <i aria-hidden>read_more</i>
+                            <span>Read more</span>
+                        </a>
+                        <CompanyLink experience={experience} />
+                    </nav>
                 </article>
             </div>
         )
@@ -90,25 +100,19 @@ const WorkExperience = (props: WorkExperienceProps) => {
             <article className='border round responsive'>
                 <div className='grid'>
                     <div className='s12 m6 l7'>
-                        <div className='grid'>
-                            <div className='s1'>
-                                <a
-                                    className='wave round middle'
-                                    href={href('work')}
-                                    aria-label='Back to all work experience'>
-                                    <i className='extra' aria-hidden>
-                                        arrow_back
-                                    </i>
-                                </a>
-                            </div>
-                            <div className='s11'>
-                                <aside className='left padding'>
-                                    <img
-                                        className='circle extra'
-                                        src={experience.img}
-                                        alt=''
-                                    />
-                                </aside>
+                        <a
+                            className='button border small round'
+                            href={href('work')}>
+                            <i aria-hidden>arrow_back</i>
+                            <span>All work</span>
+                        </a>
+                        <div className='row top-align'>
+                            <img
+                                className='circle large'
+                                src={experience.img}
+                                alt=''
+                            />
+                            <div className='max'>
                                 <h4>{experience.title}</h4>
                                 <p>{experience.subtitle}</p>
                             </div>
