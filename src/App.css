@@ -278,5 +278,5 @@ i.ndevicon-beercss-plain.colored {
 
 @media (max-width: 600px) {
     /* beats BeerCSS .row > .max (flex: 1 with a 0% basis) */
-    nav.row > .resume-picks { order: 3; flex: 1 0 100%; }
+    nav.row > .resume-picks { order: 3; flex: 1 0 100%; text-align: center; }
 }

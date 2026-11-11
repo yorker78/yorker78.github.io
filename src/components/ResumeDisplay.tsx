@@ -93,14 +93,12 @@ const ResumeDisplay = () => {
 
     return (
         <div className='grid'>
-            {/* one row on wide screens; on a phone the picks drop to their own row */}
-            <nav className='s12 row wrap'>
-                <p
-                    className='border round left-padding right-padding center-align middle-align primary no-margin'
-                    style={{ height: '40px' }}>
-                    <strong>Last Updated:</strong>&nbsp;November 2026
-                </p>
-                <div className='max center-align resume-picks'>
+            {/* one row centered over the resume; on a phone the picks drop to their own row */}
+            <nav className='s12 row wrap center-align'>
+                <a className='button' href={resume.url} download={resume.file}>
+                    Download<i aria-hidden>download</i>
+                </a>
+                <div className='resume-picks'>
                     {RESUMES.map((r, i) => (
                         <button
                             key={r.label}
@@ -115,9 +113,11 @@ const ResumeDisplay = () => {
                         </button>
                     ))}
                 </div>
-                <a className='button' href={resume.url} download={resume.file}>
-                    Download<i aria-hidden>download</i>
-                </a>
+                <p
+                    className='border round left-padding right-padding center-align middle-align primary no-margin'
+                    style={{ height: '40px' }}>
+                    <strong>Last Updated:</strong>&nbsp;November 2026
+                </p>
             </nav>
             <div className='m2 l3'></div>
             <div className='s12 m8 l6'>
