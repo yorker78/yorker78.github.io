@@ -107,7 +107,7 @@ const ResumeDisplay = () => {
                                 ['left-round', 'no-round', 'right-round'][i],
                                 i === pick
                                     ? 'active'
-                                    : 'border secondary-border secondary-text',
+                                    : 'secondary',
                             ]
                                 .filter(Boolean)
                                 .join(' ')}
