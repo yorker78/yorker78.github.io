@@ -305,3 +305,12 @@ i.ndevicon-beercss-plain.colored {
 .chip.fill {
     border: 1px solid transparent;
 }
+
+/* About's contact buttons: brand colors in light mode, the text color in dark
+   mode (LinkedIn blue and GitHub black are hard to see on the dark theme) */
+body.dark .contact-links i.colored {
+    color: inherit;
+}
+body:not(.dark) .contact-links i:not([class*='devicon']) {
+    color: var(--primary);
+}

@@ -41,7 +41,7 @@ const AboutMe = () => {
                             resume, and reach out if you think I'd be a good
                             fit!
                         </p>
-                        <nav className='wrap'>
+                        <nav className='wrap contact-links'>
                             <button className='button' data-ui='#contact-form'>
                                 GET IN TOUCH
                             </button>
@@ -51,7 +51,7 @@ const AboutMe = () => {
                                 rel='noreferrer'
                                 href='https://www.linkedin.com/in/billy-york/'>
                                 <i
-                                    className='devicon-linkedin-plain'
+                                    className='devicon-linkedin-plain colored'
                                     aria-hidden
                                 />
                                 <span>LinkedIn</span>
@@ -62,7 +62,7 @@ const AboutMe = () => {
                                 rel='noreferrer'
                                 href='https://github.com/yorker78'>
                                 <i
-                                    className='devicon-github-original'
+                                    className='devicon-github-original colored'
                                     aria-hidden
                                 />
                                 <span>GitHub</span>
