@@ -28,7 +28,7 @@ const filterSkills = skills.filter((skill) => usedSkills.has(skill.name))
 
 // The grid opens on the first few projects (file order); the rest sit behind
 // "Show more projects". A skill filter always shows every match.
-const FEATURED = 5
+const FEATURED = 6
 
 const Projects = (props: ProjectsProps) => {
     const { active, slug } = props
