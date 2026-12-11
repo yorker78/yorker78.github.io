@@ -36,6 +36,9 @@ const CompanyLink = (props: { experience: WorkData }) => {
     )
 }
 
+// "ADT | Contract-to-hire, then Full Time" -> "Contract-to-hire, then Full Time"
+const kind = (experience: WorkData) => experience.title.split(' | ')[1] ?? ''
+
 interface WorkExperienceProps {
     experience: WorkData
     // the full summary, rather than a card in the grid
@@ -74,6 +77,14 @@ const WorkExperience = (props: WorkExperienceProps) => {
                                 </a>
                             </h5>
                             <p>{experience.subtitle}</p>
+                            {/* title and dates on the card, so the timeline
+                                reads without opening each job */}
+                            <p className='small-text'>
+                                <strong>{experience.role}</strong>
+                                {kind(experience) && ` (${kind(experience)})`}
+                                <br />
+                                {experience.startDate} - {experience.endDate}
+                            </p>
                         </div>
                     </div>
                     <SkillChips skills={experience.skills} />

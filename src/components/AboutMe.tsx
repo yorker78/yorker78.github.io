@@ -41,9 +41,30 @@ const AboutMe = () => {
                             resume, and reach out if you think I'd be a good
                             fit!
                         </p>
-                        <button className='button' data-ui='#contact-form'>
-                            GET IN TOUCH
-                        </button>
+                        <nav className='wrap'>
+                            <button className='button' data-ui='#contact-form'>
+                                GET IN TOUCH
+                            </button>
+                            <a
+                                className='button border'
+                                target='_blank'
+                                rel='noreferrer'
+                                href='https://www.linkedin.com/in/billy-york/'>
+                                LinkedIn
+                            </a>
+                            <a
+                                className='button border'
+                                target='_blank'
+                                rel='noreferrer'
+                                href='https://github.com/yorker78'>
+                                GitHub
+                            </a>
+                            <a
+                                className='button border'
+                                href='mailto:billyyork@billyyork.com'>
+                                Email
+                            </a>
+                        </nav>
                     </div>
                 </div>
             </div>

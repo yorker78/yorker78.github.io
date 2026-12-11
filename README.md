@@ -18,7 +18,7 @@ npm run format   # prettier check
 
 ## Adding a project
 
-Each project card is a markdown file in [`src/assets/data/projects/`](src/assets/data/projects). Copy [`_template.md`](src/assets/data/projects/_template.md), which documents every field. The number at the start of the filename sets its position on the page, and files starting with `_` are skipped.
+Each project card is a markdown file in [`src/assets/data/projects/`](src/assets/data/projects). Copy [`_template.md`](src/assets/data/projects/_template.md), which documents every field. The number at the start of the filename sets its position on the page (the first 5 show by default, the rest behind "Show more projects"; `FEATURED` in `src/pages/Projects.tsx`), and files starting with `_` are skipped.
 
 The frontmatter is parsed by a small parser in [`src/utils/frontmatter.ts`](src/utils/frontmatter.ts) rather than a full YAML library, so keep the `skills` list on one line. Every skill must also be in [`skills.json`](src/assets/data/skills.json). Cards marked `draft: true` show up in `npm run dev` but not in a build.
 

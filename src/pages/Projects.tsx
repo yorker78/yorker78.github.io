@@ -26,6 +26,10 @@ const usedSkills = new Set(
 )
 const filterSkills = skills.filter((skill) => usedSkills.has(skill.name))
 
+// The grid opens on the first few projects (file order); the rest sit behind
+// "Show more projects". A skill filter always shows every match.
+const FEATURED = 5
+
 const Projects = (props: ProjectsProps) => {
     const { active, slug } = props
 
@@ -34,6 +38,17 @@ const Projects = (props: ProjectsProps) => {
     )
     // an unknown slug falls back to the grid
     const selected = projects.find((project) => project.slug === slug)
+    const tucked = (project?: LoadedProject) =>
+        !!project && projects.indexOf(project) >= FEATURED
+    const [showAll, setShowAll] = useState(tucked(selected))
+    // a link straight to a tucked-away project: keep its card in the grid,
+    // so closing it scrolls back to that card (state adjusted during render,
+    // React's pattern for state that follows a prop)
+    const [opened, setOpened] = useState(selected)
+    if (selected !== opened) {
+        setOpened(selected)
+        if (tucked(selected)) setShowAll(true)
+    }
 
     // Opening a project scrolls to it, past the skill filter (several
     // screens tall on a phone); closing it scrolls the grid back to the card
@@ -91,6 +106,11 @@ const Projects = (props: ProjectsProps) => {
                   project.skills.some((skill) => activeSkills.has(skill.name))
               )
 
+    const shownProjects =
+        showAll || activeSkills.size > 0
+            ? visibleProjects
+            : visibleProjects.slice(0, FEATURED)
+
     const className = active ? 'page active' : 'page'
 
     return (
@@ -123,7 +143,7 @@ const Projects = (props: ProjectsProps) => {
                         onToggleSkill={toggleSkill}
                     />
                 ) : (
-                    visibleProjects.map((project) => (
+                    shownProjects.map((project) => (
                         <Project
                             key={project.slug}
                             project={project}
@@ -134,6 +154,25 @@ const Projects = (props: ProjectsProps) => {
                     ))
                 )}
             </div>
+            {!selected && activeSkills.size === 0 && (
+                <nav className='center-align'>
+                    <button
+                        className='button border'
+                        aria-expanded={showAll}
+                        onClick={() => {
+                            setShowAll(!showAll)
+                        }}>
+                        <i aria-hidden>
+                            {showAll ? 'expand_less' : 'expand_more'}
+                        </i>
+                        <span>
+                            {showAll
+                                ? 'Show fewer projects'
+                                : `Show more projects (${projects.length - FEATURED})`}
+                        </span>
+                    </button>
+                </nav>
+            )}
         </div>
     )
 }
