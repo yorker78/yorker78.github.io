@@ -1,6 +1,7 @@
 ---
 name: 'Hello, Audrey!'
 subtitle: 'Speech Therapy Browser Game'
+highlight: 'Four Python services, deployed to Kubernetes on every merge'
 skills: [Phaser, React, Python, FastAPI, SQLModel, SQLAlchemy, PyTest, MySQL, Kubernetes, GitLab CI, TailScale, Flux]
 context: 'Senior Design Project'
 timeFrame: '1 Year'

@@ -8,6 +8,7 @@ import type { SkillData } from '../pages/Projects'
 interface ProjectFrontmatter {
     name: string
     subtitle: string
+    highlight?: string
     skills: string[]
     context: string
     timeFrame: string
@@ -24,6 +25,7 @@ export interface LoadedProject {
     // URL name, from the project name: #/projects/<slug>
     slug: string
     subtitle: string
+    highlight: string
     skills: SkillData[]
     context: string
     timeFrame: string
@@ -67,6 +69,7 @@ export const loadProjects = (): LoadedProject[] =>
                     name: attributes.name,
                     slug: slugify(attributes.name),
                     subtitle: attributes.subtitle,
+                    highlight: attributes.highlight ?? '',
                     skills: (attributes.skills ?? []).map((name) =>
                         lookUpSkill(name, file)
                     ),

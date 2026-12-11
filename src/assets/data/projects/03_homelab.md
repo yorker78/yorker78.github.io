@@ -1,6 +1,7 @@
 ---
 name: 'Homelab'
 subtitle: 'Self-Hosted Services and Kubernetes on One Proxmox Host'
+highlight: 'About 15 self-hosted services on one Proxmox host'
 skills: [Proxmox, Kubernetes, Talos, Terraform, Forgejo, Prometheus, Grafana, PostgreSQL, Linux, Claude Code]
 context: 'Personal Project'
 timeFrame: 'Ongoing'
