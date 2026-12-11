@@ -41,9 +41,39 @@ const AboutMe = () => {
                             resume, and reach out if you think I'd be a good
                             fit!
                         </p>
-                        <button className='button' data-ui='#contact-form'>
-                            GET IN TOUCH
-                        </button>
+                        <nav className='wrap contact-links'>
+                            <button className='button' data-ui='#contact-form'>
+                                GET IN TOUCH
+                            </button>
+                            <a
+                                className='button border'
+                                target='_blank'
+                                rel='noreferrer'
+                                href='https://www.linkedin.com/in/billy-york/'>
+                                <i
+                                    className='devicon-linkedin-plain colored'
+                                    aria-hidden
+                                />
+                                <span>LinkedIn</span>
+                            </a>
+                            <a
+                                className='button border'
+                                target='_blank'
+                                rel='noreferrer'
+                                href='https://github.com/yorker78'>
+                                <i
+                                    className='devicon-github-original colored'
+                                    aria-hidden
+                                />
+                                <span>GitHub</span>
+                            </a>
+                            <a
+                                className='button border'
+                                href='mailto:billyyork@billyyork.com'>
+                                <i aria-hidden>mail</i>
+                                <span>Email</span>
+                            </a>
+                        </nav>
                     </div>
                 </div>
             </div>
