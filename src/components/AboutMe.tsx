@@ -50,19 +50,28 @@ const AboutMe = () => {
                                 target='_blank'
                                 rel='noreferrer'
                                 href='https://www.linkedin.com/in/billy-york/'>
-                                LinkedIn
+                                <i
+                                    className='devicon-linkedin-plain'
+                                    aria-hidden
+                                />
+                                <span>LinkedIn</span>
                             </a>
                             <a
                                 className='button border'
                                 target='_blank'
                                 rel='noreferrer'
                                 href='https://github.com/yorker78'>
-                                GitHub
+                                <i
+                                    className='devicon-github-original'
+                                    aria-hidden
+                                />
+                                <span>GitHub</span>
                             </a>
                             <a
                                 className='button border'
                                 href='mailto:billyyork@billyyork.com'>
-                                Email
+                                <i aria-hidden>mail</i>
+                                <span>Email</span>
                             </a>
                         </nav>
                     </div>
