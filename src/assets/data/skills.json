@@ -276,6 +276,10 @@
         "darkInvert": true
     },
     {
+        "name": "AWS",
+        "className": "devicon-amazonwebservices-plain"
+    },
+    {
         "name": "Terraform",
         "className": "devicon-terraform-plain"
     },
