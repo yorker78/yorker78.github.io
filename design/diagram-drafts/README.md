@@ -17,5 +17,6 @@ dot -Tsvg home_price.dot -o home_price.svg
 | `xeno_commands.svg` | Hunt the Xenomorph | Process & Solution |
 | `bgg_two_tower.svg` | Board Game Recommender | Process & Solution |
 | `bgg_results.svg` | Board Game Recommender | Results (drawn by `bgg_results.mjs`, run with `node`) |
+| `weather_pipeline.svg` | Weather on AWS | Project Overview |
 
 Colors match the site's chart palette (green `#2e9b56`, purple `#9d6fd9`, amber `#c27a1a`, gray `#8f9689`), which stays readable on both the light and dark themes.

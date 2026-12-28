@@ -1,0 +1,21 @@
+digraph G { rankdir=TB; bgcolor="transparent"; pad=0.3; nodesep=0.35; ranksep=0.45; compound=true; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15, fontcolor="white", color="none", margin="0.16,0.1"]; edge [color="#8f9689", fontcolor="#8f9689", fontname="Helvetica", fontsize=13, penwidth=1.6, arrowsize=0.8];
+  nws [label="National Weather\nService API", style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  subgraph cluster_ec2 { label="EC2 server, Docker Compose"; labeljust=l; fontname="Helvetica"; fontsize=13; fontcolor="#8f9689"; color="#8f9689"; style="rounded"; margin=14;
+    loader [label="Python loader", fillcolor="#2e9b56"];
+    db [label="PostgreSQL", fillcolor="#2e9b56"];
+    api [label="FastAPI", fillcolor="#2e9b56"];
+    caddy [label="Caddy", fillcolor="#2e9b56"];
+  }
+  s3 [label="S3", fillcolor="#c27a1a"];
+  cw [label="CloudWatch\nalarm", fillcolor="#c27a1a"];
+  sns [label="SNS email", fillcolor="#c27a1a"];
+  browser [label="weather.billyyork.com", style="rounded", color="#8f9689", fontcolor="#8f9689"];
+  nws -> loader [label="  every hour"];
+  loader -> db;
+  db -> api [label="  read-only"];
+  api -> caddy;
+  caddy -> browser [label="  HTTPS"];
+  loader -> s3 [label="originals  "];
+  loader -> cw [label="  check-in"];
+  cw -> sns [label="  3 missed hours"];
+}

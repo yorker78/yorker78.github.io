@@ -66,6 +66,7 @@ const GROUPS: readonly (readonly [string, readonly string[]])[] = [
             'Kubernetes',
             'Talos',
             'Proxmox',
+            'AWS',
             'Terraform',
             'Flux',
             'Prometheus',
