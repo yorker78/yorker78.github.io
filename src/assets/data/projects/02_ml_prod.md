@@ -1,6 +1,7 @@
 ---
 name: 'Home Price ML Pipeline'
 subtitle: 'Self-Retraining Price Model with Drift Tracking'
+highlight: 'MAPE held near 4% through a simulated market shift'
 skills: [Python, Scikit-Learn, Pandas, Docker, PostgreSQL, SQL, Flask, Jupyter Notebook]
 context: 'Class Project'
 timeFrame: '11 Weeks'

@@ -1,6 +1,7 @@
 ---
 name: 'Project Name'
 subtitle: 'One-line subtitle shown under the name'
+highlight: 'Optional headline number shown on the card, e.g. 1.8x a baseline'
 skills: [Python, Docker, PostgreSQL]
 context: 'Class Project'
 timeFrame: '12 Weeks'

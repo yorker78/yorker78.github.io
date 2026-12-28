@@ -1,6 +1,7 @@
 ---
 name: 'Board Game Recommender'
 subtitle: 'A Two-Tower Recommender in PyTorch, Running in the Browser'
+highlight: '1.8x the liked games of a popularity baseline, from 18.9M ratings'
 skills: [PyTorch, Python, NumPy, Polars, Scikit-Learn, PyTest, JavaScript, GitHub Actions, HTML, CSS, Claude Code]
 context: 'Personal Project'
 timeFrame: '1 Month'

@@ -100,6 +100,11 @@ const Project = (props: ProjectProps) => {
                                 </a>
                             </h5>
                             <p>{project.subtitle}</p>
+                            {project.highlight && (
+                                <p className='bold primary-text'>
+                                    {project.highlight}
+                                </p>
+                            )}
                         </div>
                     </div>
                     <SkillChips

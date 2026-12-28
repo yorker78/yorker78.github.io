@@ -1,6 +1,7 @@
 ---
 name: 'Canvas Capture'
 subtitle: 'Canvas Course Reports, Rebuilt as Microservices'
+highlight: 'Backend rebuilt solo in about two weeks'
 skills: [Electron, React, TypeScript, Node Express, GraphQL, Prisma, PostgreSQL, SQL, Docker, Kubernetes, GitLab CI, HTML, CSS, Vite, Vitest, Stryker]
 context: 'Multi-Class Project'
 timeFrame: '9 Months'
